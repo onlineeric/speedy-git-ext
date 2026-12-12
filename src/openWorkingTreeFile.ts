@@ -1,12 +1,11 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { isPathInside } from './utils/repoIdentity.js';
 
 /** Absolute path of a repo-relative file, or undefined when it would fall outside the repository. */
 export function resolveRepoFilePath(repoPath: string, filePath: string): string | undefined {
   const resolvedPath = path.resolve(repoPath, filePath);
-  const relativePath = path.relative(repoPath, resolvedPath);
-  const isOutsideRepo = !relativePath || relativePath.startsWith('..') || path.isAbsolute(relativePath);
-  return isOutsideRepo ? undefined : resolvedPath;
+  return isPathInside(repoPath, resolvedPath) ? resolvedPath : undefined;
 }
 
 /**

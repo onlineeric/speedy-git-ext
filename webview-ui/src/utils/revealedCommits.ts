@@ -16,9 +16,9 @@ export interface MergedRevealedCommits {
 }
 
 /**
- * Insert each extra at its commit-date position (what `--date-order` sorts by), but never above a commit that
- * lists it as a parent nor below one of its own parents — topology needs
- * children before parents. Ties go after. An extra that has since been loaded
+ * Insert each extra at its commit-date position (what `--date-order` sorts by),
+ * but never above a commit that lists it as a parent nor below one of its own
+ * parents — topology needs children before parents. Ties go after. An extra that has since been loaded
  * normally is skipped and reported as no longer unloaded.
  */
 export function mergeRevealedExtraCommits(commits: Commit[], extras: readonly Commit[]): MergedRevealedCommits {

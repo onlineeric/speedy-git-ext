@@ -17,7 +17,11 @@ describe('resolveRepoFilePath', () => {
     expect(resolveRepoFilePath('/repos/a', 'src/index.ts')).toBe('/repos/a/src/index.ts');
   });
 
-  it.each(['../b/secret.txt', '/etc/passwd', '.'])('refuses %s, which is not inside the repository', (filePath) => {
+  it.each(['..env', '..cache/a.txt'])('resolves %s, whose name only starts with two dots', (filePath) => {
+    expect(resolveRepoFilePath('/repos/a', filePath)).toBe(`/repos/a/${filePath}`);
+  });
+
+  it.each(['..', '../b/secret.txt', '/etc/passwd', '.'])('refuses %s, which is not inside the repository', (filePath) => {
     expect(resolveRepoFilePath('/repos/a', filePath)).toBeUndefined();
   });
 });
