@@ -123,6 +123,24 @@ describe('PersistedUIStateStore', () => {
     expect(store).toBeDefined();
   });
 
+  it('keeps a layout saved before the Commit Date column existed, and adds the column beside Author Date', () => {
+    const { commitDate: _omitted, ...legacyColumns } = createDefaultCommitTableLayout().columns;
+    void _omitted;
+    legacyColumns.author.visible = false;
+    const { store } = createStore({
+      [repoLayoutKey('/repo-a')]: {
+        order: ['graph', 'date', 'message', 'hash', 'author', 'signature'],
+        columns: legacyColumns,
+      },
+    });
+
+    const { commitTableLayout } = store.loadPersistedUIState();
+
+    expect(commitTableLayout.order).toEqual(['graph', 'date', 'commitDate', 'message', 'hash', 'author', 'signature']);
+    expect(commitTableLayout.columns.author.visible).toBe(false);
+    expect(commitTableLayout.columns.commitDate.visible).toBe(false);
+  });
+
   it('heals impossible persisted column widths', () => {
     const layout = createDefaultCommitTableLayout();
     layout.columns.message.preferredWidth = 100_000;

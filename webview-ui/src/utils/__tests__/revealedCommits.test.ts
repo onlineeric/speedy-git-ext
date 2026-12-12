@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import type { Commit } from '@shared/types';
 import { mergeRevealedExtraCommits } from '../revealedCommits';
 
-function commit(hash: string, authorDate: number, parents: string[] = []): Commit {
-  return { hash, abbreviatedHash: hash, parents, author: 'A', authorEmail: 'a@x', authorDate, subject: hash, refs: [] };
+function commit(hash: string, committerDate: number, parents: string[] = []): Commit {
+  return { hash, abbreviatedHash: hash, parents, author: 'A', authorEmail: 'a@x', authorDate: committerDate, committerDate, subject: hash, refs: [] };
 }
 
 const loaded = [commit('d', 40, ['c']), commit('c', 30, ['b']), commit('b', 20, ['a'])];

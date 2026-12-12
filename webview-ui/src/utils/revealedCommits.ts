@@ -16,9 +16,9 @@ export interface MergedRevealedCommits {
 }
 
 /**
- * Insert each extra at its date-order position, but never above a commit that
- * lists it as a parent nor below one of its own parents — topology needs
- * children before parents. Ties go after. An extra that has since been loaded
+ * Insert each extra at its commit-date position (what `--date-order` sorts by),
+ * but never above a commit that lists it as a parent nor below one of its own
+ * parents — topology needs children before parents. Ties go after. An extra that has since been loaded
  * normally is skipped and reported as no longer unloaded.
  */
 export function mergeRevealedExtraCommits(commits: Commit[], extras: readonly Commit[]): MergedRevealedCommits {
@@ -30,7 +30,7 @@ export function mergeRevealedExtraCommits(commits: Commit[], extras: readonly Co
   if (pending.length === 0) return { commits, unloadedExtras };
 
   const merged = [...commits];
-  for (const extra of [...pending].sort((a, b) => b.authorDate - a.authorDate)) {
+  for (const extra of [...pending].sort((a, b) => b.committerDate - a.committerDate)) {
     merged.splice(insertionIndex(merged, extra), 0, extra);
   }
   return { commits: merged, unloadedExtras };
@@ -52,7 +52,7 @@ function insertionIndex(list: readonly Commit[], extra: Commit): number {
     }
   }
   for (let i = lowest; i < highest; i++) {
-    if (list[i].authorDate < extra.authorDate) return i;
+    if (list[i].committerDate < extra.committerDate) return i;
   }
   return highest;
 }

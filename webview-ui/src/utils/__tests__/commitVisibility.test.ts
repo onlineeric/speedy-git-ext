@@ -20,7 +20,7 @@ function commit(overrides: Partial<Commit>): Commit {
     parents: [],
     author: 'Alice',
     authorEmail: 'alice@example.com',
-    authorDate: 0,
+    authorDate: 0, committerDate: 0,
     subject: '',
     refs: [],
     ...overrides,

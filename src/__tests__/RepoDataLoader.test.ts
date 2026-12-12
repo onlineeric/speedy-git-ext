@@ -24,7 +24,7 @@ function makeCommit(hash: string, refs: Commit['refs'] = []): Commit {
     parents: [],
     author: 'Test',
     authorEmail: 'test@example.com',
-    authorDate: 0,
+    authorDate: 0, committerDate: 0,
     subject: `commit ${hash}`,
     refs,
   };

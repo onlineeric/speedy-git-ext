@@ -7,6 +7,7 @@ import type {
 } from '../../shared/types.js';
 import {
   COMMIT_TABLE_COLUMN_IDS,
+  completeCommitTableColumnOrder,
   COMMIT_TABLE_MIN_WIDTHS,
   DEFAULT_PERSISTED_UI_STATE,
   cloneCommitTableLayout,
@@ -80,8 +81,8 @@ export function validateCommitTableLayout(
         parsedOrder.push(item);
       }
 
-      nextOrder = parsedOrder.length === COMMIT_TABLE_COLUMN_IDS.length
-        ? parsedOrder
+      nextOrder = parsedOrder.length > 0
+        ? completeCommitTableColumnOrder(parsedOrder)
         : [...defaults.order];
     } else {
       nextOrder = [...defaults.order];

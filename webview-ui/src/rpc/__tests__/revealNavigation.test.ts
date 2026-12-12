@@ -5,7 +5,7 @@ import { useGraphStore } from '../../stores/graphStore';
 import { COMMIT_NAVIGATION_MESSAGES } from '../../utils/headNavigation';
 
 const commit = (hash: string, authorEmail = 'me@example.com', parents: string[] = []): Commit => ({
-  hash, abbreviatedHash: hash, parents, author: 'A', authorEmail, authorDate: 10, subject: hash, refs: [],
+  hash, abbreviatedHash: hash, parents, author: 'A', authorEmail, authorDate: 10, committerDate: 10, subject: hash, refs: [],
 });
 
 let sent: Array<{ type: string; payload: Record<string, unknown> }>;

@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-11-22**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-12**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -18,7 +18,10 @@ policy, performance invariants — see `CLAUDE.md`.
 ```
 src/
 ├── extension.ts                  # Entry point; telemetry service, the git-show content provider (registered once
-│                                 #   for the window), speedyGit.showGraph / openNewGraphTab / openForRepo
+│                                 #   for the window), speedyGit.showGraph / openNewGraphTab / openForRepo /
+│                                 #   openWorkingFile (the Open File button on git-show: editors)
+├── openWorkingTreeFile.ts        # Open a repo-relative file as it is on disk; shared by the details panel's "Open
+│                                 #   current version" and the diff editor's Open File
 ├── ExtensionController.ts        # Window-level surfaces (repo discovery, status bar, settings, session telemetry)
 │                                 #   plus the graph-tab collection: which tab an entry point reveals or creates,
 │                                 #   watcher routing, peer-busy broadcast, repo-removal retargeting
@@ -241,7 +244,7 @@ webview-ui/src/assets.d.ts        # `*.png` imports are `data:` URLs — vite.co
 │                                 #   survives row virtualization and works before any menu is opened
 ├── StashContextMenu.tsx          # Stash pseudo-commit menu
 ├── AuthorContextMenu.tsx         # Author cell menu
-├── DateContextMenu.tsx           # Date cell menu
+├── DateContextMenu.tsx           # Commit Date cell menu (git filters by commit date, so Author Date has none)
 ├── UncommittedContextMenu.tsx    # Uncommitted-changes node menu
 ├── LazyContextMenu.tsx           # Wraps a Radix menu so its heavy body (items/dialogs/store subscriptions)
 │                                 #   mounts only on first right-click — keeps virtualized rows cheap when scrolling.
@@ -322,6 +325,7 @@ All use `dialogStyles.ts` for sizing and `useDialogTelemetry` for outcome report
 ├── OpenChangesIllustration.tsx   # 5.22.0 hero: animated miniature of Open Changes opening the multi-file diff editor
 ├── GitTimeoutIllustration.tsx    # 5.23.0 hero: animated miniature of a slow push running past the old 60s limit
 ├── QuietMenusIllustration.tsx    # 5.25.0 hero: animated miniature of Copy Branch Name leaving the details panel closed
+├── CommitDateIllustration.tsx    # 5.26.0 hero: animated miniature of the Commit Date column and a diff's Open File button
 └── HelpDialog.tsx                # "Help & Feedback": Badge Legend + GitHub Issues + docs/changelog/marketplace + version
 ```
 

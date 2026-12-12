@@ -417,13 +417,13 @@ function renderColumn({
       );
     }
     case 'date':
+      // No date-filter menu here: git filters by commit date, so the filter items
+      // belong to the Commit Date cell. A right-click opens the row's menu.
+      return renderDateCell(dateFormatter(commit.authorDate));
+    case 'commitDate':
       return (
-        <DateContextMenu authorDate={commit.authorDate}>
-          <div className="flex h-full items-center">
-            <span className="truncate text-xs text-[var(--vscode-descriptionForeground)]">
-              {dateFormatter(commit.authorDate)}
-            </span>
-          </div>
+        <DateContextMenu committerDate={commit.committerDate}>
+          {renderDateCell(dateFormatter(commit.committerDate))}
         </DateContextMenu>
       );
     case 'signature':
@@ -433,6 +433,15 @@ function renderColumn({
     default:
       return null;
   }
+}
+
+/** Returns the element itself, not a component, so a context menu trigger can wrap it with `asChild`. */
+function renderDateCell(text: string) {
+  return (
+    <div className="flex h-full items-center">
+      <span className="truncate text-xs text-[var(--vscode-descriptionForeground)]">{text}</span>
+    </div>
+  );
 }
 
 function parseStashIndex(refs: Commit['refs']): number {

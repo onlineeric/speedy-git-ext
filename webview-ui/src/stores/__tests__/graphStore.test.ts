@@ -20,7 +20,7 @@ const makeCommit = (hash: string): Commit => ({
   parents: [],
   author: 'Test User',
   authorEmail: 'test@example.com',
-  authorDate: 1000000,
+  authorDate: 1000000, committerDate: 1000000,
   subject: `Commit ${hash}`,
   refs: [],
 });
@@ -620,7 +620,7 @@ describe('graphStore — revealed commits (GH #214)', () => {
     ['clearRevealedCommits', () => useGraphStore.getState().clearRevealedCommits()],
   ])('clears every reveal and bumps the generation on %s', (_name, clear) => {
     useGraphStore.getState().revealCommit('other00');
-    useGraphStore.getState().addRevealedExtraCommit(foreign('extra00', { authorDate: 1 }));
+    useGraphStore.getState().addRevealedExtraCommit(foreign('extra00', { authorDate: 1, committerDate: 1 }));
     const { revealGeneration } = useGraphStore.getState();
 
     clear();
@@ -641,9 +641,9 @@ describe('graphStore — revealed commits (GH #214)', () => {
   });
 
   it('drops an extra from the extras once it is loaded normally, keeping it revealed', () => {
-    useGraphStore.getState().addRevealedExtraCommit(foreign('extra00', { authorDate: 1 }));
+    useGraphStore.getState().addRevealedExtraCommit(foreign('extra00', { authorDate: 1, committerDate: 1 }));
 
-    useGraphStore.getState().appendCommits([foreign('extra00', { authorDate: 1 })], 1);
+    useGraphStore.getState().appendCommits([foreign('extra00', { authorDate: 1, committerDate: 1 })], 1);
 
     const state = useGraphStore.getState();
     expect(state.revealedExtraCommits).toEqual([]);
@@ -652,7 +652,7 @@ describe('graphStore — revealed commits (GH #214)', () => {
   });
 
   it('forgets extras a refresh no longer finds', () => {
-    useGraphStore.getState().addRevealedExtraCommit(foreign('gone000', { authorDate: 1 }));
+    useGraphStore.getState().addRevealedExtraCommit(foreign('gone000', { authorDate: 1, committerDate: 1 }));
 
     useGraphStore.getState().replaceRevealedExtraCommits(['gone000'], []);
 
@@ -663,8 +663,8 @@ describe('graphStore — revealed commits (GH #214)', () => {
   });
 
   it('keeps an extra revealed after the re-read was asked for', () => {
-    useGraphStore.getState().addRevealedExtraCommit(foreign('gone000', { authorDate: 2 }));
-    useGraphStore.getState().addRevealedExtraCommit(foreign('newer00', { authorDate: 1 }));
+    useGraphStore.getState().addRevealedExtraCommit(foreign('gone000', { authorDate: 2, committerDate: 2 }));
+    useGraphStore.getState().addRevealedExtraCommit(foreign('newer00', { authorDate: 1, committerDate: 1 }));
 
     useGraphStore.getState().replaceRevealedExtraCommits(['gone000'], []);
 

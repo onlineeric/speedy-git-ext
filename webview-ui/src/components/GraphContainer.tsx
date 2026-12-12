@@ -262,8 +262,11 @@ export function GraphContainer({ selectedCommit, onSelectCommit }: GraphContaine
     lastDateFormatKeyRef.current = dateFormatKey;
 
     const state = useGraphStore.getState();
-    const autoWidth = computeAutoFitWidth('date', state.mergedCommits, state.topology, state.userSettings);
-    const nextLayout = setCommitTableColumnPreferredWidth(state.commitTableLayout, 'date', autoWidth);
+    let nextLayout = state.commitTableLayout;
+    for (const columnId of ['date', 'commitDate'] as const) {
+      const autoWidth = computeAutoFitWidth(columnId, state.mergedCommits, state.topology, state.userSettings);
+      nextLayout = setCommitTableColumnPreferredWidth(nextLayout, columnId, autoWidth);
+    }
     state.updateCommitTableLayout(() => nextLayout);
     rpcClient.persistUIState({ commitTableLayout: nextLayout });
   }, [dateFormatKey, allCommitsCount]);

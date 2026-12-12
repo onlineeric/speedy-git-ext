@@ -47,6 +47,7 @@ export function mergeStashesIntoCommits(
         author: stash.author,
         authorEmail: stash.authorEmail,
         authorDate: stash.date,
+        committerDate: stash.date,
         subject: stash.message,
         refs: [{ name: `stash@{${stash.index}}`, type: 'stash' }],
       },
@@ -88,13 +89,15 @@ export function mergeUncommittedIntoCommits(
   // HEAD's commit is loaded.
   const headCommitHash = findHeadCommitHash(commits);
 
+  const now = Date.now();
   const syntheticCommit: Commit = {
     hash: UNCOMMITTED_HASH,
     abbreviatedHash: '---',
     parents: headCommitHash ? [headCommitHash] : [],
     author: '---',
     authorEmail: '',
-    authorDate: Date.now(),
+    authorDate: now,
+    committerDate: now,
     subject: buildUncommittedSubject(counts.stagedCount, counts.unstagedCount, counts.untrackedCount),
     refs: [{ name: 'Uncommitted Changes', type: 'uncommitted' }],
   };

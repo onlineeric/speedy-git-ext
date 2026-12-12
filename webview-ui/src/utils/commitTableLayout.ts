@@ -4,6 +4,7 @@ import {
   DEFAULT_COMMIT_TABLE_COLUMN_ORDER,
   DEFAULT_COMMIT_TABLE_LAYOUT,
   cloneCommitTableLayout,
+  completeCommitTableColumnOrder,
   type Commit,
   type CommitTableColumnId,
   type CommitTableLayout,
@@ -22,6 +23,7 @@ export const COMMIT_TABLE_DEFAULT_WIDTHS: Record<CommitTableColumnId, number> = 
   message: DEFAULT_COMMIT_TABLE_LAYOUT.columns.message.preferredWidth,
   author: DEFAULT_COMMIT_TABLE_LAYOUT.columns.author.preferredWidth,
   date: DEFAULT_COMMIT_TABLE_LAYOUT.columns.date.preferredWidth,
+  commitDate: DEFAULT_COMMIT_TABLE_LAYOUT.columns.commitDate.preferredWidth,
   signature: DEFAULT_COMMIT_TABLE_LAYOUT.columns.signature.preferredWidth,
 };
 
@@ -32,6 +34,7 @@ export const COMMIT_TABLE_OPTIONAL_COLUMN_IDS = COMMIT_TABLE_COLUMN_IDS.filter(
 const OPTIONAL_SHRINK_PRIORITY: CommitTableColumnId[] = [
   'author',
   'date',
+  'commitDate',
   'hash',
 ];
 
@@ -82,13 +85,7 @@ function sanitizeOrder(order: CommitTableLayout['order']): CommitTableColumnId[]
     seen.add(columnId);
   }
 
-  for (const columnId of COMMIT_TABLE_OPTIONAL_COLUMN_IDS) {
-    if (!seen.has(columnId)) {
-      sanitized.push(columnId);
-    }
-  }
-
-  return sanitized;
+  return completeCommitTableColumnOrder(sanitized);
 }
 
 export function getOrderedCommitTableColumnIds(layout: CommitTableLayout): CommitTableColumnId[] {
@@ -411,9 +408,10 @@ export function computeAutoFitWidth(
       const avatarExtra = userSettings.avatarsEnabled ? AVATAR_WIDTH + AVATAR_GAP : 0;
       return Math.max(minWidth, Math.round(textWidth + avatarExtra + CELL_HORIZONTAL_PADDING + MEASURE_SAFETY_PAD));
     }
-    case 'date': {
+    case 'date':
+    case 'commitDate': {
       const formatter = getDateFormatter(userSettings.dateFormat, userSettings.dateFormatCustom);
-      const texts = commits.map((c) => formatter(c.authorDate));
+      const texts = commits.map((c) => formatter(columnId === 'date' ? c.authorDate : c.committerDate));
       const textWidth = measureMaxTextWidth(texts, `12px ${getSansFamily()}`);
       if (textWidth === undefined) return minWidth;
       return Math.max(minWidth, Math.round(textWidth + CELL_HORIZONTAL_PADDING + MEASURE_SAFETY_PAD));

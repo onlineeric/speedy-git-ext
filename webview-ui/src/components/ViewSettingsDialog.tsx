@@ -52,6 +52,7 @@ const COLUMN_VISIBILITY_ACTIONS = {
   message: { show: 'columnShowMessage', hide: 'columnHideMessage' },
   author: { show: 'columnShowAuthor', hide: 'columnHideAuthor' },
   date: { show: 'columnShowDate', hide: 'columnHideDate' },
+  commitDate: { show: 'columnShowCommitDate', hide: 'columnHideCommitDate' },
   signature: { show: 'columnShowSignature', hide: 'columnHideSignature' },
 } as const;
 
@@ -60,7 +61,8 @@ const COLUMN_LABELS: Record<CommitTableColumnId, string> = {
   hash: 'Hash',
   message: 'Message',
   author: 'Author',
-  date: 'Date',
+  date: 'Author Date',
+  commitDate: 'Commit Date',
   signature: 'Signature',
 };
 

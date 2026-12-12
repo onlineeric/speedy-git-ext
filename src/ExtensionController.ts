@@ -6,6 +6,7 @@ import { GraphTab } from './webview/GraphTab.js';
 import type { GitRepoDiscoveryService } from './services/GitRepoDiscoveryService.js';
 import type { SettingsSnapshotProperties, TelemetryService } from './services/TelemetryService.js';
 import { PersistedUIStateStore } from './webview/PersistedUIStateStore.js';
+import { openWorkingTreeFile } from './openWorkingTreeFile.js';
 import { GitError } from '../shared/errors.js';
 import { normalizeCustomAutolinks } from '../shared/autolinks.js';
 import { PANEL_OPENED_TRIGGERS, toTabCountBucket, type PanelOpenedTrigger } from '../shared/telemetry.js';
@@ -16,6 +17,7 @@ import {
   tabsOnWorkingTree,
   tabsOrphanedByRepoRemoval,
 } from './utils/graphTabRouting.js';
+import { parseGitShowUriParts } from './utils/gitShowUri.js';
 import {
   pickSplitFillGroup,
   type EditorGroupSnapshot,
@@ -360,6 +362,22 @@ export class ExtensionController {
     // A hidden origin reports no view column; land in the active group instead.
     const viewColumn = source?.viewColumn ?? vscode.ViewColumn.Active;
     await this.createTab(repoPath, viewColumn, trigger);
+  }
+
+  /**
+   * The **Open File** button on a `git-show:` editor's title bar: open the file
+   * that document is a past version of. The URI names its own repository, so this
+   * works after the graph that opened the diff switched repo or closed.
+   */
+  async openWorkingFile(uri: unknown): Promise<void> {
+    // Commands are invocable by anyone, so the argument is checked, not assumed.
+    if (!(uri instanceof vscode.Uri) || uri.scheme !== 'git-show') return;
+    const parts = parseGitShowUriParts(uri);
+    if (!parts) return;
+
+    this.telemetry.trackUi({ kind: 'uiInteraction', surface: 'diffEditor', action: 'openWorkingFile' });
+    // The diff is itself a preview tab, so a preview file would replace it.
+    await openWorkingTreeFile(parts.repoPath, parts.filePath, { preview: false });
   }
 
   private mostRecentlyActiveTab(): GraphTab | undefined {

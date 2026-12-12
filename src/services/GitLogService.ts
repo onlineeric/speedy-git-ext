@@ -12,7 +12,7 @@ export interface CommitsResult {
 }
 
 // Git format placeholder %x00 outputs a null byte - used as field separator
-const LOG_FORMAT = '%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%s%x00%D';
+const LOG_FORMAT = '%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%ct%x00%s%x00%D';
 
 /**
  * How deep `getCommitPosition` searches the log stream before giving up.

@@ -145,7 +145,7 @@ describe('mergeRefs', () => {
 describe('isBadgedCommit', () => {
   const all = { showTags: true, showRemoteBranches: true };
   const withRefs = (refs: RefInfo[]): Commit => ({
-    hash: 'h', abbreviatedHash: 'h', parents: [], author: 'A', authorEmail: 'a@x', authorDate: 0, subject: '', refs,
+    hash: 'h', abbreviatedHash: 'h', parents: [], author: 'A', authorEmail: 'a@x', authorDate: 0, committerDate: 0, subject: '', refs,
   });
 
   it('is false for a commit without refs', () => {

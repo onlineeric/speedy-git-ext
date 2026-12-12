@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTelemetryStub } from './telemetryTestStub.js';
 import * as vscodeStub from 'vscode';
 import { ExtensionController } from '../ExtensionController.js';
+import { openWorkingTreeFile } from '../openWorkingTreeFile.js';
+import { buildGitShowUriParts } from '../utils/gitShowUri.js';
+
+vi.mock('../openWorkingTreeFile.js', () => ({ openWorkingTreeFile: vi.fn() }));
 
 /**
  * Task 6's routing, with `GraphTab` replaced by a recording stub. The decisions
@@ -186,7 +190,13 @@ vi.mock('vscode', () => ({
     getConfiguration: vi.fn(() => ({ get: vi.fn((_key: string, fallback?: unknown) => fallback) })),
     onDidChangeConfiguration: vi.fn(() => ({ dispose: vi.fn() })),
   },
-  Uri: { joinPath: vi.fn(), from: vi.fn(), parse: vi.fn(), file: vi.fn() },
+  Uri: class {
+    static joinPath = vi.fn();
+    static from = vi.fn();
+    static parse = vi.fn();
+    static file = vi.fn();
+    constructor(parts: Record<string, string>) { Object.assign(this, parts); }
+  },
 }));
 
 function createController() {
@@ -240,6 +250,41 @@ describe('showGraph', () => {
     await controller.showGraph();
 
     expect(tabState.created[0].initialRepoPath).toBe('/repos/fallback');
+  });
+});
+
+describe('openWorkingFile', () => {
+  const uriOf = (parts: Record<string, string>) =>
+    new (vscodeStub.Uri as unknown as new (parts: Record<string, string>) => vscodeStub.Uri)(parts);
+
+  beforeEach(() => {
+    vi.mocked(openWorkingTreeFile).mockClear();
+  });
+
+  it('opens the file beside the diff, in the repository the diff names, with no graph open', async () => {
+    const { controller, telemetry } = createController();
+
+    await controller.openWorkingFile(uriOf({
+      scheme: 'git-show',
+      ...buildGitShowUriParts({ repoPath: '/repos/b', revision: 'abc1234', filePath: 'src/index.ts', label: 'index.ts' }),
+    }));
+
+    expect(openWorkingTreeFile).toHaveBeenCalledWith('/repos/b', 'src/index.ts', { preview: false });
+    expect(telemetry.trackUi).toHaveBeenCalledWith({
+      kind: 'uiInteraction', surface: 'diffEditor', action: 'openWorkingFile',
+    });
+  });
+
+  it.each([
+    ['no argument', () => undefined],
+    ['another scheme', () => uriOf({ scheme: 'file', authority: 'x', query: 'y', fragment: 'repo=z' })],
+    ['a URI naming no repository', () => uriOf({ scheme: 'git-show', authority: 'abc1234', query: 'a.ts', fragment: '' })],
+  ])('ignores %s', async (_name, makeArgument) => {
+    const { controller } = createController();
+
+    await controller.openWorkingFile(makeArgument());
+
+    expect(openWorkingTreeFile).not.toHaveBeenCalled();
   });
 });
 
