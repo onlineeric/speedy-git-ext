@@ -44,8 +44,8 @@ Create, open, reveal, and remove Git worktrees so different AI agents or editor 
 >
 >![Speedy Git Right-click menu screenshot](./resources/right-click-menu.png)
 
-- Fast commit graph and history browsing with virtual scrolling, color-coded branch lanes, table-style rows, resizable columns, avatars, and clear HEAD/ref labels.
-- Powerful search across messages, hashes, authors, emails, branches, and tags, plus filtering by branch, author, and date (with an option to keep badged commits such as branch tips visible), with match navigation for large histories.
+- Fast commit graph and history browsing with virtual scrolling, color-coded branch lanes, table-style rows, resizable columns, author and commit dates, avatars, and clear HEAD/ref labels.
+- Powerful search across messages, hashes, authors, emails, branches, and tags, plus filtering by branch, author, and commit date (with an option to keep badged commits such as branch tips visible), with match navigation for large histories.
 - Compare any two refs (commits, branches, tags, `HEAD~3`, or your working tree) with PR-style three-dot diffs.
 - Commit details with resizable bottom/right layout, file tree/list views, per-file stats, parent/child navigation, and inline diffs — including stashed untracked files and submodule pointer changes.
 - Branch, tag, stash, remote, submodule, worktree, and multi-repo workflows from one panel, including fetch, pull, push, checkout, merge, and remote management.

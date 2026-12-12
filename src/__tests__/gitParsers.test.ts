@@ -41,6 +41,7 @@ describe('parseCommitLine', () => {
       'Eric Cheng',
       'eric@example.com',
       '1700000000',
+      '1700500000',
       'feat: implement parser',
       'HEAD -> main, origin/main, tag: v1.0',
     ]);
@@ -52,6 +53,7 @@ describe('parseCommitLine', () => {
     expect(commit!.author).toBe('Eric Cheng');
     expect(commit!.authorEmail).toBe('eric@example.com');
     expect(commit!.authorDate).toBe(1700000000 * 1000);
+    expect(commit!.committerDate).toBe(1700500000 * 1000);
     expect(commit!.subject).toBe('feat: implement parser');
     expect(commit!.refs).toHaveLength(3);
   });

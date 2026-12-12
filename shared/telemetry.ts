@@ -140,6 +140,8 @@ export const UI_SURFACES = [
   'settingsDialog',
   // The Filter panel (its own controls; opening/closing it is a panelToggle)
   'filterPanel',
+  // The title bar of a diff/file editor Speedy Git opened (a backend command, not the webview)
+  'diffEditor',
 ] as const;
 
 export type UiSurface = (typeof UI_SURFACES)[number];
@@ -197,11 +199,14 @@ export const UI_ACTIONS = [
   // Column show/hide (commit list settings)
   'columnShowHash', 'columnHideHash', 'columnShowMessage', 'columnHideMessage',
   'columnShowAuthor', 'columnHideAuthor', 'columnShowDate', 'columnHideDate',
+  'columnShowCommitDate', 'columnHideCommitDate',
   'columnShowSignature', 'columnHideSignature',
   // Commit details panel: the navigate icon beside a Parents/Children hash
   'goToParent', 'goToChild',
   // Commit details panel: "Open Changes" on a file list, by which list it was
   'openChangesCommit', 'openChangesStash', 'openChangesStaged', 'openChangesUnstaged', 'openChangesCompare',
+  // Diff editor title bar: the Open File button
+  'openWorkingFile',
   // Filter panel: the revealed-commits chip's Hide button
   'clearRevealedCommits',
   // Avatar settings section (View popover) + the Author-header shortcut to it

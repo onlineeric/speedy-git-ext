@@ -9,7 +9,7 @@ function commit(refs: RefInfo[], hash = 'abc123'): Commit {
     parents: [],
     author: 'Dev',
     authorEmail: 'dev@test',
-    authorDate: 0,
+    authorDate: 0, committerDate: 0,
     subject: 'subject',
     refs,
   };

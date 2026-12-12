@@ -32,7 +32,7 @@ describe('GitLogService.getCommits', () => {
       args: [
         'log',
         '--max-count=50',
-        '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%s%x00%D',
+        '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%ct%x00%s%x00%D',
         '--decorate=full',
         '--date-order',
         'main',
@@ -55,7 +55,7 @@ describe('GitLogService.getCommits', () => {
         'log',
         '--ignore-missing',
         '--max-count=25',
-        '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%s%x00%D',
+        '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%ct%x00%s%x00%D',
         '--decorate=full',
         '--date-order',
         'HEAD',
@@ -315,7 +315,7 @@ describe('GitLogService.getCommitsByHash', () => {
     expect(result.success && result.value.map((c) => c.hash)).toEqual([hashA, hashB]);
     expect(executeSpy).toHaveBeenCalledTimes(1);
     expect(executeSpy).toHaveBeenCalledWith(expect.objectContaining({
-      args: ['log', '--no-walk', '--ignore-missing', '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%s%x00%D', '--decorate=full', hashA, hashB, '--'],
+      args: ['log', '--no-walk', '--ignore-missing', '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%at%x00%ct%x00%s%x00%D', '--decorate=full', hashA, hashB, '--'],
     }));
   });
 

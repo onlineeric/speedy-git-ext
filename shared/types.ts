@@ -289,7 +289,10 @@ export interface Commit {
   parents: string[];
   author: string;
   authorEmail: string;
+  /** When the change was written (ms). Survives rebase, amend and cherry-pick. */
   authorDate: number;
+  /** When this commit object was created (ms) — the date git sorts and filters the log by. */
+  committerDate: number;
   subject: string;
   refs: RefInfo[];
 }
@@ -490,7 +493,9 @@ export const COMMIT_TABLE_COLUMN_IDS = [
   'hash',
   'message',
   'author',
+  // The author date. Keeps its original id so saved layouts still apply.
   'date',
+  'commitDate',
   'signature',
 ] as const;
 
@@ -512,8 +517,24 @@ export const DEFAULT_COMMIT_TABLE_COLUMN_ORDER: CommitTableColumnId[] = [
   'message',
   'author',
   'date',
+  'commitDate',
   'signature',
 ];
+
+/**
+ * Insert every column `order` does not mention after the column it follows by
+ * default. A layout saved before a column existed therefore keeps the user's
+ * arrangement, and the new column lands beside its natural neighbour.
+ */
+export function completeCommitTableColumnOrder(order: readonly CommitTableColumnId[]): CommitTableColumnId[] {
+  const completed = [...order];
+  DEFAULT_COMMIT_TABLE_COLUMN_ORDER.forEach((columnId, defaultIndex) => {
+    if (completed.includes(columnId)) return;
+    const previousColumnId = DEFAULT_COMMIT_TABLE_COLUMN_ORDER[defaultIndex - 1];
+    completed.splice(completed.indexOf(previousColumnId) + 1, 0, columnId);
+  });
+  return completed;
+}
 
 export const DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES: Record<CommitTableColumnId, CommitTableColumnPreference> = {
   graph: { visible: true, preferredWidth: 120 },
@@ -521,13 +542,15 @@ export const DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES: Record<CommitTableColumnId
   message: { visible: true, preferredWidth: 400 },
   author: { visible: true, preferredWidth: 160 },
   date: { visible: true, preferredWidth: 140 },
+  // Hidden by default: it only differs from the author date on rewritten commits.
+  commitDate: { visible: false, preferredWidth: 140 },
   // Hidden by default (FR-006); glyph-sized so it stays narrow when enabled.
   signature: { visible: false, preferredWidth: 40 },
 };
 
 // Per-column minimum widths — shared so the backend can heal oversized
 // persisted widths using the same ceiling logic as the webview.
-// The `date` minimum is sized for the shortest format ("just now"); longer
+// The date columns' minimum is sized for the shortest format ("just now"); longer
 // formats render via `preferredWidth`.
 export const COMMIT_TABLE_MIN_WIDTHS: Record<CommitTableColumnId, number> = {
   graph: 52,
@@ -535,6 +558,7 @@ export const COMMIT_TABLE_MIN_WIDTHS: Record<CommitTableColumnId, number> = {
   message: 160,
   author: 120,
   date: 64,
+  commitDate: 64,
   signature: 32,
 };
 
@@ -547,6 +571,7 @@ export function createDefaultCommitTableLayout(): CommitTableLayout {
       message: { ...DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES.message },
       author: { ...DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES.author },
       date: { ...DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES.date },
+      commitDate: { ...DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES.commitDate },
       signature: { ...DEFAULT_COMMIT_TABLE_COLUMN_PREFERENCES.signature },
     },
   };
@@ -561,6 +586,7 @@ export function cloneCommitTableLayout(layout: CommitTableLayout): CommitTableLa
       message: { ...layout.columns.message },
       author: { ...layout.columns.author },
       date: { ...layout.columns.date },
+      commitDate: { ...layout.columns.commitDate },
       signature: { ...layout.columns.signature },
     },
   };

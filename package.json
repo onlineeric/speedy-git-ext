@@ -2,7 +2,7 @@
   "name": "speedy-git-ext",
   "displayName": "Speedy Git",
   "description": "A performance-first, lightweight Git graph visualization extension for VS Code",
-  "version": "5.25.0",
+  "version": "5.26.0",
   "publisher": "onlineeric",
   "license": "MIT",
   "repository": {
@@ -71,6 +71,12 @@
         "title": "Open in Speedy Git",
         "category": "Speedy Git",
         "icon": "$(zap)"
+      },
+      {
+        "command": "speedyGit.openWorkingFile",
+        "title": "Open File",
+        "category": "Speedy Git",
+        "icon": "$(go-to-file)"
       }
     ],
     "keybindings": [
@@ -90,12 +96,23 @@
         {
           "command": "speedyGit.openNewGraphTab",
           "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "speedyGit.openWorkingFile",
+          "when": "false"
         }
       ],
       "scm/title": [
         {
           "when": "scmProvider == git",
           "command": "speedyGit.openForRepo",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "speedyGit.openWorkingFile",
+          "when": "resourceScheme == git-show",
           "group": "navigation"
         }
       ]

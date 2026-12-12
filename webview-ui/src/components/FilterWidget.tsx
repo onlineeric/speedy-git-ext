@@ -320,7 +320,7 @@ export function FilterWidget() {
 
       {/* Branch filter row */}
       <div className="flex gap-2">
-        <span className="text-[var(--vscode-descriptionForeground)] w-16 flex-shrink-0 pt-0.5">Branches</span>
+        <span className="text-[var(--vscode-descriptionForeground)] w-20 flex-shrink-0 pt-0.5">Branches</span>
         <div className="flex-1 min-w-0">
           {branchBadges.length === 0 ? (
             <span className="text-[var(--vscode-descriptionForeground)]">All branches</span>
@@ -368,7 +368,7 @@ export function FilterWidget() {
 
       {/* Author filter row */}
       <div className="flex gap-2">
-        <span className="text-[var(--vscode-descriptionForeground)] w-16 flex-shrink-0 pt-0.5">Authors</span>
+        <span className="text-[var(--vscode-descriptionForeground)] w-20 flex-shrink-0 pt-0.5">Authors</span>
         <div className="flex-1 min-w-0 flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <div className="min-w-0">
@@ -417,7 +417,12 @@ export function FilterWidget() {
 
       {/* Date range row */}
       <div className="flex gap-2">
-        <span className="text-[var(--vscode-descriptionForeground)] w-16 flex-shrink-0 pt-0.5">Dates</span>
+        <span
+          className="text-[var(--vscode-descriptionForeground)] w-20 flex-shrink-0 pt-0.5 whitespace-nowrap"
+          title="Filters by commit date: when the commit was created, including by a rebase, amend or cherry-pick"
+        >
+          Commit date
+        </span>
         <div className="flex-1 min-w-0 flex items-center gap-2">
           <span className="text-[var(--vscode-descriptionForeground)] text-xs">From</span>
           <DatePicker
@@ -497,7 +502,7 @@ export function FilterWidget() {
 
       {/* Message filter row */}
       <div className="flex gap-2">
-        <span className="text-[var(--vscode-descriptionForeground)] w-16 flex-shrink-0 pt-0.5">Message</span>
+        <span className="text-[var(--vscode-descriptionForeground)] w-20 flex-shrink-0 pt-0.5">Message</span>
         <div className="flex-1 min-w-0 relative">
           <input
             type="text"
@@ -523,10 +528,10 @@ export function FilterWidget() {
 
       {/* Badged-commit option: relaxes the Authors and Message filters above */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="w-16 flex-shrink-0" aria-hidden="true" />
+        <span className="w-20 flex-shrink-0" aria-hidden="true" />
         <label
           className="flex items-center gap-2 cursor-pointer select-none text-[var(--vscode-foreground)]"
-          title="Keep commits that show a branch, tag or HEAD badge visible even when they don't match the Authors or Message filter. Does not affect Branches or Dates."
+          title="Keep commits that show a branch, tag or HEAD badge visible even when they don't match the Authors or Message filter. Does not affect Branches or Commit date."
         >
           <input
             type="checkbox"
@@ -572,7 +577,7 @@ function RevealedCommitsChip() {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="w-16 flex-shrink-0" aria-hidden="true" />
+      <span className="w-20 flex-shrink-0" aria-hidden="true" />
       <span
         className="flex items-center gap-1.5 text-[var(--vscode-descriptionForeground)]"
         title="Shown dimmed because you navigated to them although the filters hide them. Cleared when the filters change."

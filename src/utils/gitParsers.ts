@@ -54,14 +54,15 @@ export function parseStashBaseHash(parentField: string): string {
 
 export function parseCommitLine(line: string): Commit | null {
   const parts = line.split(NULL_CHAR);
-  if (parts.length < 7) {
+  if (parts.length < 8) {
     return null;
   }
 
-  const [hash, abbreviatedHash, parentStr, author, authorEmail, authorDateStr, subject, refsStr] = parts;
+  const [hash, abbreviatedHash, parentStr, author, authorEmail, authorDateStr, committerDateStr, subject, refsStr] = parts;
 
   const parents = parentStr ? parentStr.split(' ').filter(Boolean) : [];
   const authorDate = parseInt(authorDateStr, 10) * 1000;
+  const committerDate = parseInt(committerDateStr, 10) * 1000;
   const refs = refsStr ? parseRefs(refsStr) : [];
 
   return {
@@ -71,6 +72,7 @@ export function parseCommitLine(line: string): Commit | null {
     author,
     authorEmail,
     authorDate,
+    committerDate,
     subject,
     refs,
   };

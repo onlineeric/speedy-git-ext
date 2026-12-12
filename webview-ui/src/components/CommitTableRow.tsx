@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react';
+import { forwardRef, memo, useMemo, type HTMLAttributes } from 'react';
 import type { BadgedCommitOpacity, Commit, CommitTableColumnId, TagMetadata, UserSettings, WorktreeInfo } from '@shared/types';
 import type { GraphTopology } from '../utils/graphTopology';
 import { useGraphStore } from '../stores/graphStore';
@@ -417,13 +417,13 @@ function renderColumn({
       );
     }
     case 'date':
+      // No date-filter menu here: git filters by commit date, so the filter items
+      // belong to the Commit Date cell. A right-click opens the row's menu.
+      return <DateCell text={dateFormatter(commit.authorDate)} />;
+    case 'commitDate':
       return (
-        <DateContextMenu authorDate={commit.authorDate}>
-          <div className="flex h-full items-center">
-            <span className="truncate text-xs text-[var(--vscode-descriptionForeground)]">
-              {dateFormatter(commit.authorDate)}
-            </span>
-          </div>
+        <DateContextMenu committerDate={commit.committerDate}>
+          <DateCell text={dateFormatter(commit.committerDate)} />
         </DateContextMenu>
       );
     case 'signature':
@@ -434,6 +434,19 @@ function renderColumn({
       return null;
   }
 }
+
+interface DateCellProps extends HTMLAttributes<HTMLDivElement> {
+  text: string;
+}
+
+/** Forwards its ref and props so a context menu trigger can wrap it with `asChild`. */
+const DateCell = forwardRef<HTMLDivElement, DateCellProps>(function DateCell({ text, ...props }, ref) {
+  return (
+    <div ref={ref} {...props} className="flex h-full items-center">
+      <span className="truncate text-xs text-[var(--vscode-descriptionForeground)]">{text}</span>
+    </div>
+  );
+});
 
 function parseStashIndex(refs: Commit['refs']): number {
   for (const ref of refs) {

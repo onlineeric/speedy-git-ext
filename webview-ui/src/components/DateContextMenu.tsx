@@ -8,24 +8,26 @@ import { NestedMenuBoundary } from './NestedMenuBoundary';
 
 interface DateContextMenuProps {
   /** Unix timestamp (milliseconds) */
-  authorDate: number;
+  committerDate: number;
   children: React.ReactNode;
 }
 
 /**
- * Context menu for date cells in the commit table.
+ * Context menu for Commit Date cells in the commit table. Only that column has
+ * it: the date filter is git's own, which compares commit dates, so offering it
+ * on an author date would filter by a date the user is not looking at.
  *
  * IMPORTANT: Same lazy-mount pattern as AuthorContextMenu — zero store
  * subscriptions at the wrapper level. See AuthorContextMenu.tsx for rationale.
  */
-export function DateContextMenu({ authorDate, children }: DateContextMenuProps) {
+export function DateContextMenu({ committerDate, children }: DateContextMenuProps) {
   return (
     <NestedMenuBoundary>
       <ContextMenu.Root>
         <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
         <ContextMenu.Portal>
           <MenuContent minWidth="min-w-[180px]">
-            <DateFilterMenuItems authorDate={authorDate} />
+            <DateFilterMenuItems committerDate={committerDate} />
           </MenuContent>
         </ContextMenu.Portal>
       </ContextMenu.Root>
@@ -43,10 +45,10 @@ function toLocalDateString(timestamp: number): string {
 }
 
 /** Lazily mounted — only subscribes to the store when the menu is actually open. */
-function DateFilterMenuItems({ authorDate }: { authorDate: number }) {
+function DateFilterMenuItems({ committerDate }: { committerDate: number }) {
   const setFilters = useGraphStore((s) => s.setFilters);
 
-  const datePortion = toLocalDateString(authorDate);
+  const datePortion = toLocalDateString(committerDate);
 
   const handleFilterFrom = () => {
     trackUiInteraction('dateMenu', 'filterFromDate');

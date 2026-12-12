@@ -147,8 +147,8 @@ describe('reorderCommitTableColumns', () => {
   it('places new optional ordering after graph', () => {
     const layout = createDefaultCommitTableLayout();
     const next = reorderCommitTableColumns(layout, ['date', 'author', 'hash', 'message']);
-    // `signature` is an optional column not named in the input, so it is appended last.
-    expect(next.order).toEqual(['graph', 'date', 'author', 'hash', 'message', 'signature']);
+    // Optional columns not named in the input are appended in their default order.
+    expect(next.order).toEqual(['graph', 'date', 'author', 'hash', 'message', 'commitDate', 'signature']);
   });
 
   it('ignores graph if passed in optional list', () => {
@@ -188,7 +188,9 @@ describe('resolveCommitTableLayout', () => {
 
   it('shrinks message column first when space is tight', () => {
     const layout = createDefaultCommitTableLayout();
-    const totalPref = Object.values(layout.columns).reduce((s, c) => s + c.preferredWidth, 0);
+    const totalPref = Object.values(layout.columns)
+      .filter((c) => c.visible)
+      .reduce((s, c) => s + c.preferredWidth, 0);
 
     const resolved = resolveCommitTableLayout({ layout, containerWidth: totalPref - 100 });
     const message = resolved.columns.find((c) => c.id === 'message')!;

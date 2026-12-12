@@ -4,6 +4,23 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.26.0] - 2026-12-12
+
+### Added
+- **Commit Date column.** Git stores two dates for every commit: the author date, when the change was written, and the commit date, when that commit was created. They differ after a rebase, amend or cherry-pick. A new **Commit Date** column shows the second one. It is hidden by default; turn it on in the **View** dialog, where you can show either date or both. Your saved column order, widths and visibility are kept.
+- **Open File button on diffs.** A diff opened from the graph now has an **Open File** button at the top right of its editor. It opens the current, editable version of the file in a new tab and keeps the diff open, with no need to go back to the graph. If the file can't be opened, for example because it no longer exists, a short message says so. The button also appears on a file opened at a past commit.
+
+### Changed
+- **The Date column is now called Author Date**, which is the date it has always shown.
+- **The Filter panel's Dates range is now labelled Commit date.** Git's date filter has always compared commit dates, while the graph only showed author dates, so a rebased commit could appear in or be missing from a range its visible date didn't match. The filter itself works as before.
+- **Filter from this date** and **Filter to this date** moved from the Author Date cell's right-click menu to the **Commit Date** cell's, so they filter by the date you clicked. Right-clicking an Author Date cell now opens the commit's menu.
+
+### Fixed
+- **A commit revealed from outside the loaded range could be placed in the wrong position.** "Go to" navigation placed it by author date, while the rest of the graph is in commit-date order.
+
+### Credits — Commit date and Open File (#227)
+- Thanks to [@jinho9265](https://github.com/jinho9265) for requesting the date choice and the **Open File** button in [#227](https://github.com/onlineeric/speedy-git-ext/issues/227)!
+
 ## [5.25.0] - 2026-11-22
 
 ### Changed

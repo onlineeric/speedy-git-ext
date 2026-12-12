@@ -40,7 +40,8 @@ const COLUMN_LABELS: Record<CommitTableColumnId, string> = {
   hash: 'Hash',
   message: 'Message',
   author: 'Author',
-  date: 'Date',
+  date: 'Author Date',
+  commitDate: 'Commit Date',
   signature: 'Sig',
 };
 
@@ -195,7 +196,7 @@ export function CommitTableHeader({ layout }: CommitTableHeaderProps) {
                 <SettingsIcon />
               </HeaderIconButton>
             )}
-            {column.id === 'date' && (
+            {(column.id === 'date' || column.id === 'commitDate') && (
               <HeaderIconButton
                 title="Configure date format"
                 onActivate={() => rpcClient.openSettings(DATE_FORMAT_SETTINGS_QUERY)}

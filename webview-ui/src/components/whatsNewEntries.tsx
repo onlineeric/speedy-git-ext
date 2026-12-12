@@ -4,6 +4,7 @@ import { AutolinksIllustration } from './AutolinksIllustration';
 import { AuthorPrefetchIllustration } from './AuthorPrefetchIllustration';
 import { AutosquashIllustration } from './AutosquashIllustration';
 import { BadgedCommitsIllustration } from './BadgedCommitsIllustration';
+import { CommitDateIllustration } from './CommitDateIllustration';
 import { CommitNavigationIllustration } from './CommitNavigationIllustration';
 import { GitTimeoutIllustration } from './GitTimeoutIllustration';
 import { MultiTabIllustration } from './MultiTabIllustration';
@@ -105,6 +106,55 @@ export interface WhatsNewEntry {
  * with nothing worth interrupting for needs no other opt-out.
  */
 export const WHATS_NEW_ENTRIES: readonly WhatsNewEntry[] = [
+  {
+    version: '5.26.0',
+    headline: 'See when a commit was written and when it landed, and jump from a diff to the real file.',
+    illustration: <CommitDateIllustration />,
+    content: (
+      <div className="space-y-6">
+        <ContributorThanks login="jinho9265">
+          Both features come from your request in{' '}
+          <ExternalLink url="https://github.com/onlineeric/speedy-git-ext/issues/227">#227</ExternalLink>. Thank you
+          for describing so clearly where daily history lookup fell short!
+        </ContributorThanks>
+
+        <WhatsNewSection title="Every commit has two dates">
+          <FeatureGrid>
+            <FeatureCard mark="A" title="Author Date" gitFlag="%ad" accent={SHOWCASE_BLUE_COLOR}>
+              When the change was first written. This is the date column you already had, under its full name.
+            </FeatureCard>
+            <FeatureCard mark="C" title="Commit Date" gitFlag="%cd" accent={SHOWCASE_ORANGE_COLOR}>
+              When this commit was created. A rebase, amend or cherry-pick moves it, so it can be later. Hidden until
+              you turn it on.
+            </FeatureCard>
+          </FeatureGrid>
+          <p className={`${bodyTextClassName} mt-3`}>
+            To show it, open <ColumnsIcon className="inline align-[-2px]" /> <UiLabel>View</UiLabel> and tick{' '}
+            <UiLabel>Commit Date</UiLabel>. Show either date, or both side by side.
+          </p>
+        </WhatsNewSection>
+
+        <WhatsNewSection title="The date filter says what it filters">
+          <FeatureGrid>
+            <FeatureCard mark="⧗" title="Filter panel" gitFlag="--after / --before" accent={SHOWCASE_GREEN_COLOR}>
+              Git filters by commit date, so the range is now labelled <UiLabel>Commit date</UiLabel>.
+            </FeatureCard>
+            <FeatureCard mark="≥" title="Right-click a date" accent={SHOWCASE_PURPLE_COLOR}>
+              <UiLabel>Filter from this date</UiLabel> and <UiLabel>Filter to this date</UiLabel> are now on the{' '}
+              <UiLabel>Commit Date</UiLabel> column, so they filter by the date you clicked.
+            </FeatureCard>
+          </FeatureGrid>
+        </WhatsNewSection>
+
+        <WhatsNewSection title="From a diff to the file">
+          <FeatureCard mark="↗" title="Open File" accent={SHOWCASE_GREEN_COLOR}>
+            A diff opened from the graph now has an <UiLabel>Open File</UiLabel> button at the top right of its editor.
+            It opens the current, editable file in its own tab and keeps the diff open.
+          </FeatureCard>
+        </WhatsNewSection>
+      </div>
+    ),
+  },
   {
     version: '5.25.0',
     headline: 'The details panel opens when you want a commit, not after every menu click.',

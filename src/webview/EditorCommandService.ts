@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import { GitError, err, ok, type Result } from '../../shared/errors.js';
 import type { FileChangeStatus, MultiDiffFile, MultiDiffSource, WorktreeInfo } from '../../shared/types.js';
 import { UNCOMMITTED_HASH } from '../../shared/types.js';
+import { openWorkingTreeFile } from '../openWorkingTreeFile.js';
 import { buildGitShowUriParts, STAGED_AUTHORITY, WORKTREE_AUTHORITY } from '../utils/gitShowUri.js';
 import { compareSlotRevision, multiDiffNeedsHead, planMultiDiffEntries, resolveMultiDiffRevisions, type DiffSide } from '../utils/multiDiffPlan.js';
 import type { GitServiceRegistry } from './GitServiceRegistry.js';
@@ -121,17 +122,9 @@ export class EditorCommandService {
    * above.
    */
   async openCurrentFile(filePath: string): Promise<void> {
-    const resolvedPath = this.resolveWorkspaceFilePath(filePath);
-    if (!resolvedPath) return;
-
-    const uri = vscode.Uri.file(resolvedPath);
-
-    try {
-      const doc = await vscode.workspace.openTextDocument(uri);
-      await vscode.window.showTextDocument(doc, { preview: true });
-    } catch {
-      vscode.window.showWarningMessage(`Could not open ${filePath} — file may not exist`);
-    }
+    const workspacePath = this.getWorkspacePath();
+    if (!workspacePath) return;
+    await openWorkingTreeFile(workspacePath, filePath, { preview: true });
   }
 
   async openCompareDiffEditor(payload: {
@@ -279,17 +272,5 @@ export class EditorCommandService {
     } catch {
       this.log.warn(warning);
     }
-  }
-
-  private resolveWorkspaceFilePath(filePath: string): string | undefined {
-    const workspacePath = this.getWorkspacePath();
-    if (!workspacePath) return undefined;
-
-    const resolvedPath = path.resolve(workspacePath, filePath);
-    const relativePath = path.relative(workspacePath, resolvedPath);
-    const isOutsideWorkspace = !relativePath || relativePath.startsWith('..') || path.isAbsolute(relativePath);
-    if (isOutsideWorkspace) return undefined;
-
-    return resolvedPath;
   }
 }

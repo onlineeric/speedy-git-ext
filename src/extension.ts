@@ -49,7 +49,16 @@ export function activate(context: vscode.ExtensionContext) {
     }
   );
 
-  context.subscriptions.push(showGraphCommand, openNewGraphTabCommand, openForRepoCommand);
+  const openWorkingFileCommand = vscode.commands.registerCommand('speedyGit.openWorkingFile', (uri?: unknown) =>
+    controller?.openWorkingFile(uri),
+  );
+
+  context.subscriptions.push(
+    showGraphCommand,
+    openNewGraphTabCommand,
+    openForRepoCommand,
+    openWorkingFileCommand,
+  );
   context.subscriptions.push({
     dispose: () => {
       controller?.dispose();

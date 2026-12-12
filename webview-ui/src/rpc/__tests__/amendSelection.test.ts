@@ -5,7 +5,7 @@ import { useGraphStore } from '../../stores/graphStore';
 
 const amended: Commit = {
   hash: 'new-head', abbreviatedHash: 'new-head', parents: [],
-  author: 'Author', authorEmail: 'author@example.com', authorDate: 1,
+  author: 'Author', authorEmail: 'author@example.com', authorDate: 1, committerDate: 1,
   subject: 'Amended message', refs: [{ type: 'head', name: 'main' }],
 };
 

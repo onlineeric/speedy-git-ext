@@ -3,7 +3,7 @@ import type { Commit } from '@shared/types';
 import { buildChildLinks, buildParentLinks, childrenMayBeIncomplete, findChildCommits, relatedCommitTooltip } from '../commitRelations';
 
 function commit(hash: string, parents: string[], subject = `subject ${hash}`): Commit {
-  return { hash, abbreviatedHash: hash.slice(0, 7), parents, author: 'A', authorEmail: 'a@x', authorDate: 0, subject, refs: [] };
+  return { hash, abbreviatedHash: hash.slice(0, 7), parents, author: 'A', authorEmail: 'a@x', authorDate: 0, committerDate: 0, subject, refs: [] };
 }
 
 const commits = [
