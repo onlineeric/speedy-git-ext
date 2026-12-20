@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-12**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-20**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -36,7 +36,7 @@ src/
 ├── webview/                      # Backend webview subsystem (refactored from the old ~2400-line WebviewProvider)
 │   ├── GraphTab.ts               # ONE graph = one editor tab: everything view-scoped, composed from the objects below
 │   ├── createGitServices.ts      # Builds the whole repo-bound service set in one place
-│   ├── WebviewPanelHost.ts       # One VS Code panel: lifecycle, HTML/CSP/nonce, postMessage, visible/active state
+│   ├── WebviewPanelHost.ts       # One VS Code panel: lifecycle, HTML/CSP/nonce, postMessage (held until the page is listening), visible/active state
 │   ├── WebviewRuntime.ts         # Mutable non-service state: displayed + top-level repo path, resolved identity,
 │                                 #   submodule stack, filters, fetch generation, flags, the in-flight commit
 │                                 #   controller (amend/fixup) and the cached git version read
@@ -48,7 +48,7 @@ src/
 │   ├── PersistedUIStateStore.ts  # Load/save/validate UI state + per-repo table layout (column-width healing).
 │                                 #   Seed-on-open, last-write-wins across tabs; reloadRepoLayout re-reads only
 │                                 #   the table layout on a repo switch
-│   ├── RepoDataLoader.ts         # Initial + deferred data, avatar cache hydration/enqueue, submodules, initial-load perf/error telemetry, one-time `beforeFirstInitialData` hook (the tab's `repoList` re-send, #221)
+│   ├── RepoDataLoader.ts         # Initial + deferred data, avatar cache hydration/enqueue, submodules, initial-load perf/error telemetry
 │   ├── RefreshCoordinator.ts     # When to load: initial/manual/auto, hidden-panel deferral, loading lifecycle
 │   ├── EditorCommandService.ts   # VS Code diff/file/compare editors, worktree folder/reveal, signature help.
 │                                 #   openMultiDiffEditor ("Open Changes") opens `vscode.changes` from multiDiffPlan
@@ -530,6 +530,7 @@ recovery and navigation races), `webview-ui/src/utils/__tests__/branchCheckout.t
 and RPC lifecycle), and `webview-ui/src/components/__tests__/BranchContextMenu.test.ts` (badge events).
 
 `webview-ui/src/rpc/__tests__/amendSelection.test.ts` covers post-amend selection and open-details refresh.
+`webview-ui/src/rpc/__tests__/initialize.test.ts` covers listening before the first message is sent, which is what releases the messages `WebviewPanelHost` holds.
 
 Multi-tab coverage is split by decision: the pure rules in `src/__tests__/repoIdentity.test.ts`,
 `graphTabRouting.test.ts`, `gitShowUri.test.ts`, `editorSplitFill.test.ts`, `refRevalidation.test.ts`

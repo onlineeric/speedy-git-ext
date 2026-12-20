@@ -20,9 +20,13 @@ vi.mock('vscode', () => ({
 }));
 
 interface PanelHandles {
+  message?: (message: unknown) => void;
   viewState?: (event: { webviewPanel: { visible: boolean; active: boolean } }) => void;
   dispose?: () => void;
 }
+
+/** What the webview sends as soon as its listener is registered. */
+const PAGE_FIRST_MESSAGE = { type: 'getAvatarAuthState', payload: {} };
 
 function createPanel(handles: PanelHandles = {}) {
   const subscriptionDisposals = { count: 0 };
@@ -42,7 +46,10 @@ function createPanel(handles: PanelHandles = {}) {
       cspSource: 'vscode-resource',
       asWebviewUri: vi.fn((uri: unknown) => uri),
       postMessage: vi.fn(),
-      onDidReceiveMessage: vi.fn(() => track()),
+      onDidReceiveMessage: vi.fn((callback) => {
+        handles.message = callback;
+        return track();
+      }),
     },
     onDidChangeViewState: vi.fn((callback) => {
       handles.viewState = callback;
@@ -79,11 +86,13 @@ describe('WebviewPanelHost', () => {
   });
 
   it('creates the panel in the requested column with the requested title', () => {
-    const panel = createPanel();
+    const handles: PanelHandles = {};
+    const panel = createPanel(handles);
     const host = createHost();
     const callbacks = createCallbacks();
 
     host.create({ viewColumn: 2 as vscode.ViewColumn, title: 'test-repo', ...callbacks });
+    handles.message?.(PAGE_FIRST_MESSAGE);
     host.postMessage({ type: 'loading', payload: { loading: true } });
 
     expect(vscodeMock.createWebviewPanel).toHaveBeenCalledWith(
@@ -95,6 +104,30 @@ describe('WebviewPanelHost', () => {
     expect(panel.webview.html).toContain('<div id="root"></div>');
     expect(callbacks.onViewStateChanged).toHaveBeenCalledWith({ visible: true, active: true });
     expect(panel.webview.postMessage).toHaveBeenCalledWith({ type: 'loading', payload: { loading: true } });
+  });
+
+  it('holds messages until the page is heard from, then delivers them in order', () => {
+    const handles: PanelHandles = {};
+    const panel = createPanel(handles);
+    const host = createHost();
+    const callbacks = createCallbacks();
+    const loading = { type: 'loading', payload: { loading: true } } as const;
+    const loaded = { type: 'loading', payload: { loading: false } } as const;
+    const peerActivity = { type: 'peerActivity', payload: { busy: false } } as const;
+
+    host.create({ viewColumn: 1 as vscode.ViewColumn, title: 'a', ...callbacks });
+    host.postMessage(loading);
+    host.postMessage(loaded);
+    expect(panel.webview.postMessage).not.toHaveBeenCalled();
+
+    handles.message?.(PAGE_FIRST_MESSAGE);
+    expect(panel.webview.postMessage.mock.calls).toEqual([[loading], [loaded]]);
+    expect(callbacks.onMessage).toHaveBeenCalledWith(PAGE_FIRST_MESSAGE);
+
+    // From here on messages go straight through, and nothing is delivered twice.
+    host.postMessage(peerActivity);
+    handles.message?.(PAGE_FIRST_MESSAGE);
+    expect(panel.webview.postMessage.mock.calls).toEqual([[loading], [loaded], [peerActivity]]);
   });
 
   it('gives two hosts two panels — no single-panel short-circuit', () => {
@@ -174,10 +207,12 @@ describe('WebviewPanelHost', () => {
   });
 
   it('postMessage after dispose is a no-op', () => {
-    const panel = createPanel();
+    const handles: PanelHandles = {};
+    const panel = createPanel(handles);
     const host = createHost();
 
     host.create({ viewColumn: 1 as vscode.ViewColumn, title: 'a', ...createCallbacks() });
+    handles.message?.(PAGE_FIRST_MESSAGE);
     host.dispose();
     host.postMessage({ type: 'loading', payload: { loading: true } });
 

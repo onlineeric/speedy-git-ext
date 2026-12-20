@@ -112,6 +112,9 @@ class RpcClient {
 
     // Ask once up front so the Avatars section and the Author-header gear render
     // their correct variant instead of briefly showing the unauthorized one.
+    // This is also the page's first message, which tells `WebviewPanelHost` that
+    // the listener above is ready: until then it holds every message, the first
+    // commits included. Something must always be sent here.
     this.getAvatarAuthState();
   }
 

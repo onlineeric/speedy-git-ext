@@ -4,6 +4,12 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.26.1] - 2026-12-20
+
+### Fixed
+- **The graph could open empty and stay empty.** When a graph opened while VS Code was busy, for example right after startup, the first commits could arrive before the tab was ready to receive them and were lost. Auto-refresh didn't bring them back, so the graph stayed empty until you clicked **Refresh**. A small repository was more at risk, because its commits load faster. The graph now waits until the tab is ready before sending it anything.
+- **The What's New dialog could be missed after an upgrade.** It could be lost in the same way, and then didn't show until the next session.
+
 ## [5.26.0] - 2026-12-12
 
 ### Added
