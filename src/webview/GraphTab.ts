@@ -84,10 +84,6 @@ export class GraphTab {
       getSettings: () => options.getSettings(),
       getBatchSize: () => this.getBatchSize(),
       getSubmoduleStack: () => [...this.runtime.submoduleStack],
-      // Repeats the `repoList` posted by `open()`, so the first load never depends on
-      // it (#221). Only before the first load: a later re-send could carry a repo the
-      // user has since switched away from.
-      beforeFirstInitialData: () => this.sendRepoList(),
       telemetry: options.shared.telemetry,
     });
     this.refreshCoordinator = new RefreshCoordinator(this.log, this.dataLoader);
@@ -153,7 +149,7 @@ export class GraphTab {
     // commit load does not need it, so the two run together rather than in turn.
     const identity = this.resolveIdentity();
     this.sendWhatsNew();
-    // Paints the repo selector early, ahead of the first load.
+    // Must precede the first load: the webview reads which repo it shows from this (#221).
     this.sendRepoList();
     this.sendSettingsData(this.options.getSettings());
     await Promise.all([identity, this.refreshCoordinator.reload()]);

@@ -201,7 +201,7 @@ describe('graphStore — setInitialData', () => {
   });
 });
 
-describe('graphStore — repeated repoList for the same repo (#221 re-send)', () => {
+describe('graphStore — repeated repoList for the same repo', () => {
   const initialState = useGraphStore.getState();
   afterEach(() => useGraphStore.setState(initialState, true));
 

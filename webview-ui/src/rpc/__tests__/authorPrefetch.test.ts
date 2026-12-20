@@ -43,13 +43,11 @@ describe('author list prefetch', () => {
     expect(authorRequests()).toEqual(['/repo', '/repo/repo-a']);
   });
 
-  it('prefetches once the re-sent repo list arrives, when the first one was lost (#221)', () => {
-    // A lost first `repoList` leaves the displayed repo unknown, so nothing can be scanned.
+  it('prefetches only once the displayed repo is known (#221)', () => {
     useGraphStore.setState({ activeParentRepoPath: '', displayedRepoPath: '' });
     rpcClient['handleMessage']({ type: 'initialData', payload: initialData() });
     expect(authorRequests()).toEqual([]);
 
-    // The backend re-sends it just ahead of the first `initialData`.
     rpcClient['handleMessage']({ type: 'repoList', payload: { repos: [], activeRepoPath: '/repo' } });
     rpcClient['handleMessage']({ type: 'initialData', payload: initialData() });
     expect(authorRequests()).toEqual(['/repo']);

@@ -33,8 +33,6 @@ export interface RepoDataLoaderDependencies {
   readonly getBatchSize: () => number;
   /** The breadcrumb the submodules payload carries; navigation itself is the handlers' job. */
   readonly getSubmoduleStack: () => SubmoduleNavEntry[];
-  /** Runs once, just before this loader posts its first `initialData`. */
-  readonly beforeFirstInitialData: () => void;
   readonly telemetry: TelemetryService;
 }
 
@@ -230,7 +228,6 @@ export class RepoDataLoader {
 
     const isFirstOfTab = !this.initialDataPosted;
     this.initialDataPosted = true;
-    if (isFirstOfTab) this.deps.beforeFirstInitialData();
     this.deps.postMessage({ type: 'initialData', payload });
 
     if (isInitialLoad && isFirstOfTab) {
