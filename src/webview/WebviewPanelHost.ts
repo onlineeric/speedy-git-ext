@@ -27,6 +27,13 @@ export interface WebviewPanelHostCreateOptions extends WebviewPanelHostCallbacks
 export class WebviewPanelHost {
   private panel: vscode.WebviewPanel | undefined;
   /**
+   * Messages posted before the page is listening, in order; `undefined` once it is.
+   * VS Code's own queue gives up after 200 ms, so on a slow page load it delivers to
+   * nobody and the message is lost. Losing the first `initialData` leaves the graph
+   * empty for good, since auto-refresh then only reports "commits unchanged".
+   */
+  private messagesAwaitingPage: ResponseMessage[] | undefined = [];
+  /**
    * Panel subscriptions live here rather than in `context.subscriptions`, which
    * with N tabs would accumulate one entry per closed panel for the whole
    * session and never release them.
@@ -62,7 +69,14 @@ export class WebviewPanelHost {
 
     this.panel.webview.html = this.getWebviewContent(this.panel.webview);
 
-    this.disposables.push(this.panel.webview.onDidReceiveMessage(options.onMessage));
+    this.disposables.push(
+      this.panel.webview.onDidReceiveMessage((message: RequestMessage) => {
+        // The page registers its listener before it sends anything, so hearing
+        // from it at all means it is listening.
+        this.deliverAwaitingMessages();
+        options.onMessage(message);
+      }),
+    );
 
     options.onViewStateChanged({ visible: true, active: true });
 
@@ -103,9 +117,24 @@ export class WebviewPanelHost {
     return this.panel?.viewColumn;
   }
 
-  /** Safe after disposal: a result arriving for a closed tab simply goes nowhere. */
+  /**
+   * Held until the page is listening, then delivered in order. Safe after
+   * disposal: a result arriving for a closed tab simply goes nowhere.
+   */
   postMessage(message: ResponseMessage): void {
-    void this.panel?.webview.postMessage(message);
+    if (!this.panel) return;
+    if (this.messagesAwaitingPage) {
+      this.messagesAwaitingPage.push(message);
+      return;
+    }
+    void this.panel.webview.postMessage(message);
+  }
+
+  private deliverAwaitingMessages(): void {
+    const messages = this.messagesAwaitingPage;
+    if (!messages) return;
+    this.messagesAwaitingPage = undefined;
+    for (const message of messages) this.postMessage(message);
   }
 
   dispose(): void {
