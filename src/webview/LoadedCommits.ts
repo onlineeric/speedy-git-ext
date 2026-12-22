@@ -13,10 +13,15 @@ function streamKey({ branches, afterDate, beforeDate }: StreamFilters): string {
   return JSON.stringify([branches ?? [], afterDate ?? '', beforeDate ?? '']);
 }
 
+function refsKey({ refs }: Commit): string {
+  return refs.map((ref) => `${ref.type}:${ref.remote ?? ''}/${ref.name}`).join(',');
+}
+
 function toLoadedCommit(commit: Commit): LoadedCommit {
   return {
-    hash: commit.hash,
-    refs: commit.refs.map((ref) => `${ref.type}:${ref.remote ?? ''}/${ref.name}`).join(','),
+    // A real copy: a hash split out of git's output is a slice that keeps all of it in memory.
+    hash: Buffer.from(commit.hash, 'latin1').toString('latin1'),
+    refs: refsKey(commit),
   };
 }
 
@@ -47,24 +52,15 @@ export class LoadedCommits {
   }
 
   equals(filters: StreamFilters, commits: Commit[]): boolean {
-    if (this.count(filters) !== commits.length || streamKey(filters) !== this.stream) return false;
-    return commits.every((commit, index) => {
-      const { hash, refs } = toLoadedCommit(commit);
-      return this.commits[index].hash === hash && this.commits[index].refs === refs;
-    });
+    if (streamKey(filters) !== this.stream || commits.length !== this.commits.length) return false;
+    return commits.every((commit, index) => (
+      this.commits[index].hash === commit.hash && this.commits[index].refs === refsKey(commit)
+    ));
   }
 
-  /**
-   * New commits push the oldest loaded ones past the end of a same-sized reload.
-   * Answers how many may be missing, and the last hash that must still be there;
-   * null when nothing was pushed out.
-   */
-  pushedOutBy(reloaded: Commit[]): { count: number; lastHash: string } | null {
-    const lastHash = this.commits.at(-1)?.hash;
-    if (!lastHash || reloaded.some((commit) => commit.hash === lastHash)) return null;
-    const known = new Set(this.commits.map((commit) => commit.hash));
-    const count = reloaded.filter((commit) => !known.has(commit.hash)).length;
-    return count > 0 ? { count, lastHash } : null;
+  /** The oldest loaded commit, which a refresh must still reach. */
+  get lastHash(): string | undefined {
+    return this.commits.at(-1)?.hash;
   }
 
   clear(): void {

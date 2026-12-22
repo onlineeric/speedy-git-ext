@@ -407,11 +407,20 @@ describe('GitBranchService.fetchInBackground', () => {
     expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags', '--prune']);
   });
 
-  it.each(['+refs/tags/*:refs/tags/*', '+refs/*:refs/*'])('does not prune when %s maps onto local refs', async (refspec) => {
-    const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*', refspec]);
+  it('overrides a configured prune when a refspec maps onto local tags', async () => {
+    const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*', '+refs/tags/*:refs/tags/*']);
     await service.fetchInBackground({ keepFetchHead: true });
-    expect(fetchCall()?.args).not.toContain('--prune');
+    // Without `--no-prune`, `fetch.prune=true` still deletes every unpushed tag.
+    expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags', '--no-prune', '--no-write-fetch-head']);
   });
+
+  it.each(['+refs/*:refs/*', '+refs/heads/*:refs/heads/*', 'main:main'])(
+    'does not fetch when %s would move local branches', async (refspec) => {
+      const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*', refspec]);
+      expect(await service.fetchInBackground({ keepFetchHead: true })).toEqual(ok({ changed: false }));
+      expect(fetchCall()).toBeUndefined();
+    },
+  );
 
   it('still prunes with refspecs that store nothing locally', async () => {
     const { service, fetchCall } = createService(['refs/heads/main', '^refs/heads/wip/*']);

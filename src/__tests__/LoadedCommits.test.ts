@@ -26,11 +26,12 @@ describe('LoadedCommits', () => {
     expect(loaded.equals({ branches: ['dev'] }, commits('a', 'b'))).toBe(false);
   });
 
-  it('answers what new commits pushed past the end of a same-sized reload', () => {
+  it('knows the oldest commit a refresh must still reach', () => {
     const loaded = new LoadedCommits();
-    loaded.replace({}, commits('a', 'b', 'c'));
-    expect(loaded.pushedOutBy(commits('new', 'a', 'b'))).toEqual({ count: 1, lastHash: 'c' });
-    expect(loaded.pushedOutBy(commits('a', 'b', 'c'))).toBeNull();
+    expect(loaded.lastHash).toBeUndefined();
+    loaded.replace({}, commits('a', 'b'));
+    loaded.append({}, 2, commits('c'));
+    expect(loaded.lastHash).toBe('c');
   });
 });
 

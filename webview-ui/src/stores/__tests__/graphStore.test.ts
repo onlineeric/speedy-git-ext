@@ -775,3 +775,22 @@ describe('graphStore — refresh of a graph with several pages loaded', () => {
     expect(useGraphStore.getState().lastBatchStartIndex).toBe(0);
   });
 });
+
+describe('graphStore — filteredViewGeneration, which makes the graph follow the selection', () => {
+  const generation = () => useGraphStore.getState().filteredViewGeneration;
+
+  it('moves when a filter changes the rows', () => {
+    const start = generation();
+    useGraphStore.getState().recomputeVisibility();
+    expect(generation()).toBe(start + 1);
+    useGraphStore.getState().setCommits([makeCommit('aaaaaaa')]);
+    expect(generation()).toBe(start + 2);
+  });
+
+  it('stays put on a refresh and on a further page', () => {
+    const start = generation();
+    useGraphStore.getState().setInitialData(makeInitialDataPayload([makeCommit('aaaaaaa')]));
+    useGraphStore.getState().appendCommits([makeCommit('bbbbbbb')]);
+    expect(generation()).toBe(start);
+  });
+});

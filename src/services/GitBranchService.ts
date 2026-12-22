@@ -25,6 +25,16 @@ const NO_PROMPT_ENV: Record<string, string> = {
   SSH_ASKPASS_REQUIRE: 'never',
 };
 
+/**
+ * Whether a refspec destination can be a local branch, as a mirror's `refs/*` or
+ * `refs/heads/*` can. Fetching there overwrites commits that were never pushed.
+ * A name without `refs/` is one too: git stores it under `refs/heads/`.
+ */
+function mayWriteLocalBranches(destination: string): boolean {
+  const [prefix] = destination.split('*');
+  return !destination.startsWith('refs/') || prefix.startsWith('refs/heads/') || 'refs/heads/'.startsWith(prefix);
+}
+
 export function isCheckoutConflict(error: GitError): boolean {
   return gitErrorDetail(error).includes('would be overwritten by checkout');
 }
@@ -130,20 +140,25 @@ export class GitBranchService {
 
   /**
    * Fetch every remote when nobody asked for it, so it must cost the user nothing:
-   * git fails instead of asking for credentials, no local tag or branch is pruned,
-   * and `FETCH_HEAD` still names what the user last fetched (`keepFetchHead`, which
-   * needs `canFetchKeepingFetchHead`).
+   * git fails instead of asking for credentials, no local tag or branch is pruned
+   * or moved, and `FETCH_HEAD` still names what the user last fetched
+   * (`keepFetchHead`, which needs `canFetchKeepingFetchHead`).
    *
    * `changed` is false when git reported nothing, which is how it says every ref
    * was already up to date.
    */
   async fetchInBackground(options: { keepFetchHead: boolean }): Promise<Result<{ changed: boolean }>> {
-    const prune = !(await this.pruneReachesLocalRefs());
+    const localDestinations = await this.fetchDestinationsOutsideRemotes();
+    if (localDestinations.some(mayWriteLocalBranches)) {
+      this.log.info('Background fetch skipped: a remote is configured to fetch into local branches');
+      return ok({ changed: false });
+    }
+    const prune = localDestinations.length === 0;
     this.log.info(`Fetch remote: all${prune ? ' (prune)' : ''} (background)`);
 
     // `--no-prune-tags`: with `fetch.pruneTags` set, `--prune` deletes every unpushed tag.
-    const args = ['fetch', '--all', '--no-prune-tags'];
-    if (prune) args.push('--prune');
+    // `--no-prune`, not just no `--prune`: `fetch.prune` would turn pruning back on.
+    const args = ['fetch', '--all', '--no-prune-tags', prune ? '--prune' : '--no-prune'];
     if (options.keepFetchHead) args.push('--no-write-fetch-head');
 
     const result = await this.executor.execute({
@@ -156,24 +171,22 @@ export class GitBranchService {
   }
 
   /**
-   * Whether a configured refspec writes outside `refs/remotes/`, such as
-   * `+refs/tags/*:refs/tags/*`. `--prune` deletes whatever the remote lacks there,
-   * which includes tags and branches that were never pushed.
+   * Where configured refspecs write outside `refs/remotes/`, such as `refs/tags/*`
+   * for `+refs/tags/*:refs/tags/*`. `--prune` deletes whatever the remote lacks
+   * there, which includes tags and branches that were never pushed.
    */
-  private async pruneReachesLocalRefs(): Promise<boolean> {
+  private async fetchDestinationsOutsideRemotes(): Promise<string[]> {
     const result = await this.executor.execute({
       args: ['config', '-z', '--get-regexp', '^remote\\..*\\.fetch$'],
       cwd: this.workspacePath,
     });
-    // Git also exits non-zero when no remote has a refspec: nothing to prune.
-    if (!result.success) return false;
+    // Git also exits non-zero when no remote has a refspec: nothing is stored.
+    if (!result.success) return [];
 
     // Each entry is `<key>\n<refspec>`; a refspec without `:` stores nothing.
-    return result.value.stdout.split('\0').some((entry) => {
-      const refspec = entry.slice(entry.indexOf('\n') + 1);
-      const [, destination = ''] = refspec.split(':');
-      return destination !== '' && !destination.startsWith('refs/remotes/');
-    });
+    return result.value.stdout.split('\0')
+      .map((entry) => entry.slice(entry.indexOf('\n') + 1).split(':')[1] ?? '')
+      .filter((destination) => destination !== '' && !destination.startsWith('refs/remotes/'));
   }
 
   async fastForwardFromRemote(remote: string, branch: string, setUpstream?: boolean): Promise<Result<string>> {

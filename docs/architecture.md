@@ -42,7 +42,7 @@ src/
 │                                 #   submodule stack, filters, fetch generation, flags, the in-flight commit
 │                                 #   controller (amend/fixup)
 │   ├── LoadedCommits.ts          # PURE: the commits this graph has loaded, across pages: how many a refresh must reload,
-│                                 #   whether anything changed, what new commits pushed past the end
+│                                 #   whether anything changed, the oldest one it must still reach
 │   ├── GitServiceRegistry.ts     # Holds repo-bound git services; atomic replacement on repo switch
 │   ├── WebviewMessageRouter.ts   # Exhaustive typed RPC dispatch + allowlisted operation telemetry middleware
 │   ├── WebviewRequestContext.ts  # Narrow per-request handler API: services, TelemetryService, getGitVersion(),
@@ -145,7 +145,7 @@ src/
     │                             #   files — for `worktree remove` only; never gate rebase/pick/revert on it
     ├── gitValidation.ts          # Input validation (backend wrappers over shared/gitRefValidation)
     ├── repoIdentity.ts           # PURE: gitDir / commonGitDir / topLevel and the questions built on them —
-    │                             #   same working tree, same object store, submodule containment, git dir of a store. One pathsEqual
+    │                             #   same working tree, same object store, submodule containment. One pathsEqual
     │                             #   rule (drive letter only on win32; POSIX paths stay case-sensitive)
     ├── graphTabRouting.ts        # PURE: every "which tab(s)?" answer — MRU return target, repository-aware SCM
     │                             #   target, refresh routing, same-working-tree peers/activity, which tabs a repo

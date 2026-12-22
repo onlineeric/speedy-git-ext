@@ -22,8 +22,9 @@ WHEN backend responds with initial commits (type: 'commits'):
 
 ```
 WHEN the graph refreshes (auto, manual, or after an operation):
-  -> Backend reloads max(batch size, commits already loaded) with the same filters
-  -> Commits pushed past the end by new ones are read as a tail, so none is lost
+  -> Backend re-reads the commits already loaded (at least one batch) with the same filters
+  -> With several pages loaded it reads one batch further, then keeps up to the oldest loaded
+     commit, so none is lost when new ones push it down (looked up by position if further still)
   IF nothing changed (auto-refresh)      -> commits = null, list and paging untouched
   IF more than one page was reloaded     -> keepsLoadedPages = true: keep lastBatchStartIndex and
                                             the gap state, and do NOT prefetch (it would add a page per refresh)

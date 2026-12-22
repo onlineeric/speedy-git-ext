@@ -1,4 +1,5 @@
 import type { RequestMessage, ResponseMessage } from '@shared/messages';
+import { GitError } from '@shared/errors';
 import type { CustomAutolink } from '@shared/autolinks';
 import type { FixupCommitArgsOptions } from '@shared/fixupCommit';
 import type { RefExpectation } from '@shared/refRevalidation';
@@ -300,7 +301,7 @@ class RpcClient {
             this.pendingPush.resolve(message.payload.message);
           } else {
             store.setError(message.payload.message);
-            this.pendingPush.reject(new Error(message.payload.message));
+            this.pendingPush.reject(new GitError(message.payload.message, message.payload.errorCode));
           }
           this.pendingPush = null;
         }

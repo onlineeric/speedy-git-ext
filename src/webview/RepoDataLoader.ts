@@ -200,12 +200,20 @@ export class RepoDataLoader {
 
     const batchSize = this.deps.getBatchSize();
     const errors: string[] = [];
-    const currentServices = this.deps.services.current();
     const loadStart = performance.now();
-    const [commitsSettled, branchesSettled] = await Promise.allSettled([
-      this.readLoadedPages(effectiveFilters, shownFilters, batchSize),
-      currentServices.gitLogService.getBranches(),
+    const readAll = (count: number) => Promise.allSettled([
+      this.readLoadedPages(effectiveFilters, count, batchSize),
+      services.gitLogService.getBranches(),
     ]);
+    const countToKeep = () => Math.max(batchSize, runtime.loadedCommits.count(shownFilters));
+    let count: number;
+    let settled: Awaited<ReturnType<typeof readAll>>;
+    do {
+      count = countToKeep();
+      settled = await readAll(count);
+      // Again when the user scrolled another page in meanwhile, which this answer would drop.
+    } while (countToKeep() > count && !isOvertaken());
+    const [commitsSettled, branchesSettled] = settled;
 
     if (isOvertaken()) return;
 
@@ -286,43 +294,46 @@ export class RepoDataLoader {
   }
 
   /**
-   * Read every commit the graph has loaded, not just the first page: going back to
-   * one page would drop the rows and the selection the user scrolled down to.
+   * Read every commit the graph has loaded (`count` of them), not just the first
+   * page: going back to one page would drop the rows and the selection the user
+   * scrolled down to. New commits push the oldest loaded one further down, so this
+   * reads one page past `count` and keeps everything up to that commit.
    */
   private async readLoadedPages(
     filters: Partial<GraphFilters>,
-    shownFilters: Partial<GraphFilters>,
+    count: number,
     batchSize: number,
   ): Promise<Result<LoadedPages>> {
-    const { loadedCommits } = this.deps.runtime;
     const { gitLogService } = this.deps.services.current();
-    let count: number;
-    let result: Result<CommitsResult>;
-    do {
-      count = Math.max(batchSize, loadedCommits.count(shownFilters));
-      result = await gitLogService.getCommits({ ...filters, maxCount: count });
-      // The user scrolled another page in meanwhile, which this answer would drop.
-    } while (result.success && loadedCommits.count(shownFilters) > count);
+    const keepsLoadedPages = count > batchSize;
+    const lastHash = keepsLoadedPages ? this.deps.runtime.loadedCommits.lastHash : undefined;
+    const maxCount = keepsLoadedPages ? count + batchSize : count;
+    const result = await gitLogService.getCommits({ ...filters, maxCount });
     if (!result.success) return result;
 
-    let { commits } = result.value;
-    const hasMore = commits.length >= count;
-    const keepsLoadedPages = count > batchSize;
-    const pushedOut = keepsLoadedPages && hasMore ? loadedCommits.pushedOutBy(commits) : null;
-    if (pushedOut) {
-      const tail = await gitLogService.getCommits({ ...filters, maxCount: pushedOut.count, skip: commits.length });
-      const lastIndex = tail.success ? tail.value.commits.findIndex(({ hash }) => hash === pushedOut.lastHash) : -1;
-      // Not found: that commit is gone (a rebase, a deleted branch), so nothing is owed.
-      if (tail.success && lastIndex >= 0) commits = [...commits, ...tail.value.commits.slice(0, lastIndex + 1)];
-    }
+    const { commits: read, totalLoadedWithoutFilter } = result.value;
+    const mayHaveMore = read.length >= maxCount;
+    const lastIndex = lastHash === undefined ? -1 : read.findIndex(({ hash }) => hash === lastHash);
+    const rest = lastHash !== undefined && lastIndex < 0 && mayHaveMore
+      ? await this.readUpTo(lastHash, filters, read.length)
+      : [];
+    const commits = rest.length > 0 ? [...read, ...rest] : read.slice(0, Math.max(count, lastIndex + 1));
 
-    const { totalLoadedWithoutFilter } = result.value;
     return ok({
       commits,
       totalLoadedWithoutFilter: totalLoadedWithoutFilter === undefined ? undefined : commits.length,
-      hasMore,
+      hasMore: mayHaveMore || read.length > commits.length,
       keepsLoadedPages,
     });
+  }
+
+  /** The commits from `skip` up to and including `lastHash`; none when it is gone (a rebase, a deleted branch). */
+  private async readUpTo(lastHash: string, filters: Partial<GraphFilters>, skip: number): Promise<Commit[]> {
+    const { gitLogService } = this.deps.services.current();
+    const position = await gitLogService.getCommitPosition(lastHash, filters);
+    if (!position.success || position.value === null || position.value < skip) return [];
+    const rest = await gitLogService.getCommits({ ...filters, maxCount: position.value - skip + 1, skip });
+    return rest.success ? rest.value.commits : [];
   }
 
   /** `sequence` is the load this data belongs to. */

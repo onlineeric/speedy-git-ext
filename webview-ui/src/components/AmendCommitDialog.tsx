@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { GitError } from '@shared/errors';
 import type { Commit } from '@shared/types';
 import type { UiSurface } from '@shared/telemetry';
 import { rpcClient } from '../rpc/rpcClient';
@@ -9,6 +10,7 @@ import { trackUiInteraction } from '../utils/telemetry';
 import { describeForcePushFailure } from '../utils/amendMessages';
 import { hasRemoteCounterpart } from '../utils/commitMenuAvailability';
 import { buildAmendCommand, buildPushCommand } from '../utils/gitCommandBuilder';
+import { expectRemoteBranch } from '../utils/refExpectation';
 import { resolvePublishedBranchRemote } from '../utils/resolveDefaultRemote';
 import { CommandPreview } from './CommandPreview';
 import { CommitCancelButton, CommitHookWaitNotice } from './CommitHookWait';
@@ -56,6 +58,9 @@ export function AmendCommitDialog({ commit, surface, onClose }: AmendCommitDialo
   const isSigned = useGraphStore((s) => s.signaturePresence[commit.hash] === 'signed');
   const branches = useGraphStore((s) => s.branches);
   const currentLocalBranch = useCurrentLocalBranch();
+  // Where the remote branch stood when the dialog opened. The lease alone is no
+  // protection: a background fetch while the dialog is open brings it up to date.
+  const [branchesAtOpen] = useState(branches);
 
   // The dialog renders immediately and fills in as answers arrive; each input
   // tolerates failure by leaving its element out rather than blocking the rest.
@@ -144,10 +149,12 @@ export function AmendCommitDialog({ commit, surface, onClose }: AmendCommitDialo
           pushTarget.branch,
           pushTarget.setUpstream,
           pushTarget.forceMode,
+          expectRemoteBranch(branchesAtOpen, pushTarget.remote, pushTarget.branch),
         );
       } catch (pushError) {
         const raw = pushError instanceof Error ? pushError.message : String(pushError);
-        useGraphStore.getState().setError(describeForcePushFailure(raw));
+        const code = pushError instanceof GitError ? pushError.code : undefined;
+        useGraphStore.getState().setError(describeForcePushFailure(raw, code));
       }
     }
   };

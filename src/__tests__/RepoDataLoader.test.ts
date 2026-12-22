@@ -48,6 +48,7 @@ function createLoaderFixture(options: {
     }),
     getBranches: vi.fn().mockResolvedValue({ success: true, value: branches }),
     getAuthors: vi.fn().mockResolvedValue({ success: true, value: [] }),
+    getCommitPosition: vi.fn().mockResolvedValue({ success: true, value: -1 }),
   };
   const services = new GitServiceRegistry({
     gitLogService,
@@ -303,6 +304,9 @@ describe('RepoDataLoader', () => {
         const commits = repo.history.slice(skip, skip + maxCount).map((hash) => makeCommit(hash));
         return { success: true, value: { commits, totalLoadedWithoutFilter: commits.length } };
       });
+      fixture.gitLogService.getCommitPosition.mockImplementation(async (hash: string) => (
+        { success: true, value: repo.history.indexOf(hash) }
+      ));
       const lastPayload = () => fixture.postMessage.mock.calls
         .map(([message]) => message).filter((message) => message.type === 'initialData').at(-1).payload;
       const show = (count: number) => fixture.runtime.loadedCommits
@@ -311,8 +315,8 @@ describe('RepoDataLoader', () => {
     }
     const history = Array.from({ length: 3000 }, (_, index) => `c${index}`);
 
-    it('keeps every loaded commit when a new one arrives', async () => {
-      const { dataLoader, repo, lastPayload, show } = createPagedFixture(history);
+    it('keeps every loaded commit when a new one arrives, in one read', async () => {
+      const { dataLoader, gitLogService, repo, lastPayload, show } = createPagedFixture(history);
       show(1500);
       repo.history = ['new', ...history];
 
@@ -321,6 +325,41 @@ describe('RepoDataLoader', () => {
       const hashes = lastPayload().commits.map((commit: Commit) => commit.hash);
       expect(hashes).toEqual(['new', ...history.slice(0, 1500)]);
       expect(lastPayload()).toMatchObject({ keepsLoadedPages: true, hasMore: true, totalLoadedWithoutFilter: 1501 });
+      expect(gitLogService.getCommits).toHaveBeenCalledTimes(1);
+    });
+
+    it('knows the history has ended when every commit is loaded', async () => {
+      const { dataLoader, lastPayload, show } = createPagedFixture(history.slice(0, 1200));
+      show(1200);
+      await dataLoader.sendInitialData();
+      expect(lastPayload().commits).toHaveLength(1200);
+      expect(lastPayload().hasMore).toBe(false);
+    });
+
+    it.each([
+      ['more arrive than were loaded', [...Array.from({ length: 1200 }, (_, index) => `new${index}`), ...history]],
+      ['new ones are dated among the oldest loaded', ['new0', ...history.slice(0, 999), 'new1', ...history.slice(999)]],
+    ])('keeps every loaded commit when %s', async (_case, newHistory) => {
+      const { dataLoader, repo, lastPayload, show } = createPagedFixture(history);
+      show(1000);
+      repo.history = newHistory;
+
+      await dataLoader.sendInitialData(undefined, true);
+
+      const hashes = lastPayload().commits.map((commit: Commit) => commit.hash);
+      expect(hashes).toEqual(newHistory.slice(0, newHistory.indexOf('c999') + 1));
+    });
+
+    it('keeps a page the user loaded while the branches were still being read', async () => {
+      const { dataLoader, runtime, gitLogService, lastPayload, show } = createPagedFixture(history);
+      show(1000);
+      gitLogService.getBranches.mockImplementationOnce(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        runtime.loadedCommits.append({}, 1000, history.slice(1000, 1500).map((hash) => makeCommit(hash)));
+        return { success: true, value: [] };
+      });
+      await dataLoader.sendInitialData();
+      expect(lastPayload().commits).toHaveLength(1500);
     });
 
     it('sends nothing when no loaded commit changed, pages included', async () => {

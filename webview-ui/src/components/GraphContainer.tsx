@@ -61,7 +61,7 @@ export function GraphContainer({ selectedCommit, onSelectCommit }: GraphContaine
   const selectCommit = useGraphStore((state) => state.selectCommit);
   const holdDetailsPanel = useGraphStore((state) => state.holdDetailsPanel);
   const cancelHeldDetailsPanel = useGraphStore((state) => state.cancelHeldDetailsPanel);
-  const selectedCommitIndex = useGraphStore((state) => state.selectedCommitIndex);
+  const hasSelectedRow = useGraphStore((state) => state.selectedCommitIndex >= 0);
   const searchState = useGraphStore((state) => state.searchState);
   const searchTerms = useGraphStore((state) => state.searchTerms);
   const hoveredCommitHash = useGraphStore((state) => state.hoveredCommitHash);
@@ -201,24 +201,40 @@ export function GraphContainer({ selectedCommit, onSelectCommit }: GraphContaine
     if (!element || previousRows === commits) return;
     const scrollTop = anchoredScrollTop({
       previousRows,
-      rows: commits,
+      rowIndexByHash: topology.commitIndexByHash,
       scrollTop: commits.length < previousRows.length
         ? Math.max(element.scrollTop, virtualizer.scrollOffset ?? 0)
         : element.scrollTop,
       rowHeight: ROW_HEIGHT,
     });
     if (scrollTop !== null) element.scrollTop = scrollTop;
-  }, [commits, virtualizer]);
+  }, [commits, topology, virtualizer]);
+
+  const scrollSelectedRowIntoView = useCallback(() => {
+    const element = containerRef.current;
+    if (!element) return;
+    const newScrollTop = computeScrollTopForRow({
+      rowIndex: useGraphStore.getState().selectedCommitIndex,
+      rowHeight: ROW_HEIGHT,
+      scrollTop: element.scrollTop,
+      viewportHeight: element.clientHeight,
+    });
+    if (newScrollTop !== null) element.scrollTo({ top: newScrollTop });
+  }, []);
+
+  // Changing a filter is the one list change that follows the selection: select a
+  // commit in a filtered graph, clear the filter, and it is still on screen among
+  // its neighbours. Runs after the anchoring above, which it corrects if needed.
+  const filteredViewGeneration = useGraphStore((state) => state.filteredViewGeneration);
+  useLayoutEffect(scrollSelectedRowIntoView, [filteredViewGeneration, scrollSelectedRowIntoView]);
 
   // Keyed on which commit is selected (and whether it has a row), never on its
   // index: a refresh that adds a row above changes the index, and following it
   // would pull the user back to the selection from wherever they had scrolled.
-  const storeSelectedCommit = useGraphStore((state) => state.selectedCommit);
-  const hasSelectedRow = selectedCommitIndex >= 0;
   useEffect(() => {
     if (!hasSelectedRow) return;
     virtualizer.scrollToIndex(useGraphStore.getState().selectedCommitIndex, { align: 'auto' });
-  }, [storeSelectedCommit, hasSelectedRow, virtualizer]);
+  }, [selectedCommit, hasSelectedRow, virtualizer]);
 
   // The details panel opens only when commit details arrive (after the click),
   // so the bottom panel can shrink the viewport and hide the row the user just
@@ -228,20 +244,8 @@ export function GraphContainer({ selectedCommit, onSelectCommit }: GraphContaine
   const detailsPanelOpen = useGraphStore((state) => state.detailsPanelOpen);
   const detailsPanelPosition = useGraphStore((state) => state.detailsPanelPosition);
   useEffect(() => {
-    if (!detailsPanelOpen || detailsPanelPosition !== 'bottom') return;
-    const element = containerRef.current;
-    if (!element) return;
-    const rowIndex = useGraphStore.getState().selectedCommitIndex;
-    const newScrollTop = computeScrollTopForRow({
-      rowIndex,
-      rowHeight: ROW_HEIGHT,
-      scrollTop: element.scrollTop,
-      viewportHeight: element.clientHeight,
-    });
-    if (newScrollTop !== null) {
-      element.scrollTo({ top: newScrollTop });
-    }
-  }, [detailsPanelOpen, detailsPanelPosition]);
+    if (detailsPanelOpen && detailsPanelPosition === 'bottom') scrollSelectedRowIntoView();
+  }, [detailsPanelOpen, detailsPanelPosition, scrollSelectedRowIntoView]);
 
   // Go to HEAD: center the flashed row (overriding the minimal 'auto' scroll
   // above — this effect runs after it) and clear the flash once it has played.
