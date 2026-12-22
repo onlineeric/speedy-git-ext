@@ -28,7 +28,7 @@ const makeCommit = (hash: string): Commit => ({
 const makeInitialDataPayload = (commits: Commit[]): InitialDataPayload => ({
   commits,
   totalLoadedWithoutFilter: commits.length,
-  hasMore: false,
+  hasMore: false, keepsLoadedPages: false,
   branches: [],
   stashes: [],
   uncommittedChanges: {
@@ -750,5 +750,28 @@ describe('graphStore — per-repo author lists', () => {
     // An unchanged re-read (every Filter panel open) leaves the map untouched.
     useGraphStore.getState().setRepoUserEmail('/a', 'me@x');
     expect(useGraphStore.getState().userEmailByRepo).toBe(emails);
+  });
+});
+
+describe('graphStore — refresh of a graph with several pages loaded', () => {
+  it('keeps the paging state, the selection and the gap indicator', () => {
+    const commits = [makeCommit('aaaaaaa'), makeCommit('bbbbbbb'), makeCommit('ccccccc')];
+    useGraphStore.getState().setInitialData(makeInitialDataPayload(commits));
+    useGraphStore.setState({ lastBatchStartIndex: 2, consecutiveEmptyBatches: 3, showGapIndicator: true });
+    useGraphStore.getState().setSelectedCommit('ccccccc');
+
+    useGraphStore.getState().setInitialData({
+      ...makeInitialDataPayload([makeCommit('new0000'), ...commits]), keepsLoadedPages: true,
+    });
+
+    expect(useGraphStore.getState()).toMatchObject({
+      lastBatchStartIndex: 2, consecutiveEmptyBatches: 3, showGapIndicator: true, selectedCommit: 'ccccccc',
+    });
+  });
+
+  it('starts paging over when only the first page came back', () => {
+    useGraphStore.setState({ lastBatchStartIndex: 2 });
+    useGraphStore.getState().setInitialData(makeInitialDataPayload([makeCommit('aaaaaaa')]));
+    expect(useGraphStore.getState().lastBatchStartIndex).toBe(0);
   });
 });

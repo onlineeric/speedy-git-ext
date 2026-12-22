@@ -44,9 +44,13 @@ export const graphDataHandlers = {
       context.refreshCoordinator.onFiltersChanged();
     }
     context.postMessage({ type: 'loading', payload: { loading: true } });
+    const { loadedCommits, fetchGeneration } = context.runtime;
     const batchSize = context.getBatchSize();
     const result = await context.services.current().gitLogService.getCommits({ ...message.payload.filters, maxCount: batchSize });
     if (result.success) {
+      if (fetchGeneration === context.runtime.fetchGeneration) {
+        loadedCommits.replace(message.payload.filters ?? {}, result.value.commits);
+      }
       context.postMessage({
         type: 'commits',
         payload: {
@@ -63,10 +67,12 @@ export const graphDataHandlers = {
   loadMoreCommits: async (message, context) => {
     const batchSize = context.getBatchSize();
     const { skip, generation, filters, targetIndex } = message.payload;
+    const { loadedCommits, fetchGeneration } = context.runtime;
     // The webview keeps requesting until the target is loaded; see growBatchForTarget.
     const maxCount = growBatchForTarget(batchSize, skip, targetIndex);
     const result = await context.services.current().gitLogService.getCommits({ ...filters, maxCount, skip });
     const postAppended = (value: CommitsResult) => {
+      if (fetchGeneration === context.runtime.fetchGeneration) loadedCommits.append(filters, skip, value.commits);
       context.postMessage({
         type: 'commitsAppended',
         payload: {

@@ -41,6 +41,8 @@ src/
 │   ├── WebviewRuntime.ts         # Mutable non-service state: displayed + top-level repo path, resolved identity,
 │                                 #   submodule stack, filters, fetch generation, flags, the in-flight commit
 │                                 #   controller (amend/fixup)
+│   ├── LoadedCommits.ts          # PURE: the commits this graph has loaded, across pages: how many a refresh must reload,
+│                                 #   whether anything changed, what new commits pushed past the end
 │   ├── GitServiceRegistry.ts     # Holds repo-bound git services; atomic replacement on repo switch
 │   ├── WebviewMessageRouter.ts   # Exhaustive typed RPC dispatch + allowlisted operation telemetry middleware
 │   ├── WebviewRequestContext.ts  # Narrow per-request handler API: services, TelemetryService, getGitVersion(),
@@ -401,6 +403,7 @@ utils/
 ├── commitRelations.ts            # Details panel Parents/Children links: children read off loaded + revealed commits,
 │                                 #   parent subjects, stash first-parent-only navigation, hash tooltip,
 │                                 #   childrenMayBeIncomplete (the generic "Some children may not be shown" note)
+├── scrollAnchor.ts               # PURE: scrollTop that keeps the top row in place when rows change above it (GraphContainer)
 ├── rowVisibility.ts              # Scroll-offset maths for revealing a row when the details panel resizes the viewport
 ├── commitVisibility.ts           # `computeCommitVisibility`: one pass over commits applying the Author/Message filters →
 │                                 #   hidden set + filter-kept set (badge-kept under "Always show badged commits", or

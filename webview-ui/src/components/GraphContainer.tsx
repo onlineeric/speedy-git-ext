@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useGraphStore } from '../stores/graphStore';
 import { rpcClient } from '../rpc/rpcClient';
@@ -16,6 +16,7 @@ import {
   setCommitTableColumnPreferredWidth,
 } from '../utils/commitTableLayout';
 import { computeScrollTopForRow } from '../utils/rowVisibility';
+import { anchoredScrollTop } from '../utils/scrollAnchor';
 import { EMPTY_SEARCH_TERMS } from '../utils/searchQuery';
 import { CHECKOUT_BADGE_ATTRIBUTE, decideRowClick, isCheckoutGesture } from '../utils/detailsPanelHold';
 
@@ -189,11 +190,35 @@ export function GraphContainer({ selectedCommit, onSelectCommit }: GraphContaine
     return () => el.removeEventListener('scroll', handleScroll);
   }, [showGapIndicator, hasMore, prefetching, rangeEnd, commits.length]);
 
+  // Rows added or removed above the viewport must not move what the user is looking
+  // at. Before paint, so the shift is never visible. A shorter list may already have
+  // clamped the element's offset; the virtualizer still holds the one before it.
+  const previousRowsRef = useRef(commits);
+  useLayoutEffect(() => {
+    const previousRows = previousRowsRef.current;
+    previousRowsRef.current = commits;
+    const element = containerRef.current;
+    if (!element || previousRows === commits) return;
+    const scrollTop = anchoredScrollTop({
+      previousRows,
+      rows: commits,
+      scrollTop: commits.length < previousRows.length
+        ? Math.max(element.scrollTop, virtualizer.scrollOffset ?? 0)
+        : element.scrollTop,
+      rowHeight: ROW_HEIGHT,
+    });
+    if (scrollTop !== null) element.scrollTop = scrollTop;
+  }, [commits, virtualizer]);
+
+  // Keyed on which commit is selected (and whether it has a row), never on its
+  // index: a refresh that adds a row above changes the index, and following it
+  // would pull the user back to the selection from wherever they had scrolled.
+  const storeSelectedCommit = useGraphStore((state) => state.selectedCommit);
+  const hasSelectedRow = selectedCommitIndex >= 0;
   useEffect(() => {
-    if (selectedCommitIndex >= 0) {
-      virtualizer.scrollToIndex(selectedCommitIndex, { align: 'auto' });
-    }
-  }, [selectedCommitIndex, virtualizer]);
+    if (!hasSelectedRow) return;
+    virtualizer.scrollToIndex(useGraphStore.getState().selectedCommitIndex, { align: 'auto' });
+  }, [storeSelectedCommit, hasSelectedRow, virtualizer]);
 
   // The details panel opens only when commit details arrive (after the click),
   // so the bottom panel can shrink the viewport and hide the row the user just

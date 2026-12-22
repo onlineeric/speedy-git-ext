@@ -307,6 +307,7 @@ Menu/dialog composition:
 
 - Virtual scrolling: 28px rows, configurable overscan (default 50, range 0-200)
 - Batch prefetch: 500 commits default (configurable via `speedyGit.batchCommitSize`)
+- **A refresh reloads every page the graph has loaded, and never moves the view.** `runtime.loadedCommits` (`LoadedCommits`) records what the graph shows; anything that posts commits must record it there. Measured on 100k commits: a changed refresh blocks the webview about 26 ms with 10k loaded and 56 ms with 20k, and an unchanged one posts `commits: null`. `utils/scrollAnchor.ts` holds the top row in place when rows change above it. The scroll-to-selection effect is keyed on the selected *hash*, never its index, which moves on every new commit
 - Graph topology pre-computed once; passing lanes stored for O(1) render lookup
 - `CommitTableRow` memoized to prevent unnecessary re-renders
 

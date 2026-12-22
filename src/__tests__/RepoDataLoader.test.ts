@@ -3,7 +3,7 @@ import type { Commit } from '../../shared/types.js';
 import { DEFAULT_USER_SETTINGS } from '../../shared/types.js';
 import { GitServiceRegistry } from '../webview/GitServiceRegistry.js';
 import { PersistedUIStateStore } from '../webview/PersistedUIStateStore.js';
-import { RepoDataLoader, computeCommitFingerprint } from '../webview/RepoDataLoader.js';
+import { RepoDataLoader } from '../webview/RepoDataLoader.js';
 import { WebviewRuntime } from '../webview/WebviewRuntime.js';
 import { createTelemetryStub } from './telemetryTestStub.js';
 import { createAvatarCacheStub, createAvatarQueueStub } from './avatarTestStubs.js';
@@ -140,7 +140,7 @@ describe('RepoDataLoader', () => {
     const commit = makeCommit('aaa1111');
     const runtime = new WebviewRuntime('/repo-a');
     runtime.initialLoadSent = true;
-    runtime.lastCommitFingerprint = computeCommitFingerprint([commit]);
+    runtime.loadedCommits.replace({}, [commit]);
     runtime.isDisplayingSubmodule = true;
     const { dataLoader, postMessage } = createLoaderFixture({ runtime, commits: [commit] });
 
@@ -292,5 +292,70 @@ describe('RepoDataLoader', () => {
     finish[1]();
     await loads[1];
     expect(answers()).toBe(2);
+  });
+
+  describe('reloading what the graph has loaded', () => {
+    /** 500 per page, as the fixture's batch size; `history` is newest first. */
+    function createPagedFixture(initial: string[]) {
+      const fixture = createLoaderFixture();
+      const repo = { history: initial };
+      fixture.gitLogService.getCommits.mockImplementation(async ({ maxCount, skip = 0 }: { maxCount: number; skip?: number }) => {
+        const commits = repo.history.slice(skip, skip + maxCount).map((hash) => makeCommit(hash));
+        return { success: true, value: { commits, totalLoadedWithoutFilter: commits.length } };
+      });
+      const lastPayload = () => fixture.postMessage.mock.calls
+        .map(([message]) => message).filter((message) => message.type === 'initialData').at(-1).payload;
+      const show = (count: number) => fixture.runtime.loadedCommits
+        .replace({}, repo.history.slice(0, count).map((hash) => makeCommit(hash)));
+      return { ...fixture, repo, lastPayload, show };
+    }
+    const history = Array.from({ length: 3000 }, (_, index) => `c${index}`);
+
+    it('keeps every loaded commit when a new one arrives', async () => {
+      const { dataLoader, repo, lastPayload, show } = createPagedFixture(history);
+      show(1500);
+      repo.history = ['new', ...history];
+
+      await dataLoader.sendInitialData(undefined, true);
+
+      const hashes = lastPayload().commits.map((commit: Commit) => commit.hash);
+      expect(hashes).toEqual(['new', ...history.slice(0, 1500)]);
+      expect(lastPayload()).toMatchObject({ keepsLoadedPages: true, hasMore: true, totalLoadedWithoutFilter: 1501 });
+    });
+
+    it('sends nothing when no loaded commit changed, pages included', async () => {
+      const { dataLoader, lastPayload, show } = createPagedFixture(history);
+      show(1500);
+      await dataLoader.sendInitialData(undefined, true);
+      expect(lastPayload().commits).toBeNull();
+    });
+
+    it('does not grow the list when its last commit is gone', async () => {
+      const { dataLoader, repo, lastPayload, show } = createPagedFixture(history);
+      show(1000);
+      repo.history = ['rewritten', ...history.filter((hash) => hash !== 'c999')];
+      await dataLoader.sendInitialData(undefined, true);
+      expect(lastPayload().commits).toHaveLength(1000);
+    });
+
+    it('reads again when the user loaded another page meanwhile', async () => {
+      const { dataLoader, runtime, gitLogService, lastPayload, show } = createPagedFixture(history);
+      show(1000);
+      const read = gitLogService.getCommits.getMockImplementation()!;
+      gitLogService.getCommits.mockImplementationOnce(async (options: never) => {
+        runtime.loadedCommits.append({}, 1000, history.slice(1000, 1500).map((hash) => makeCommit(hash)));
+        return read(options);
+      });
+      await dataLoader.sendInitialData();
+      expect(lastPayload().commits).toHaveLength(1500);
+    });
+
+    it('starts at the first page again for other filters', async () => {
+      const { dataLoader, lastPayload, show } = createPagedFixture(history);
+      show(1500);
+      await dataLoader.sendInitialData({ afterDate: '2026-01-01' });
+      expect(lastPayload().commits).toHaveLength(500);
+      expect(lastPayload().keepsLoadedPages).toBe(false);
+    });
   });
 });

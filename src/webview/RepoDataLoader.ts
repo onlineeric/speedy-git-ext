@@ -2,12 +2,13 @@ import * as vscode from 'vscode';
 import type { InitialDataPayload, ResponseMessage } from '../../shared/messages.js';
 import type { AvatarUrlMap, Commit, GraphFilters, SubmoduleNavEntry, TagMetadata, UncommittedSummary, UserSettings } from '../../shared/types.js';
 import { DEFAULT_USER_SETTINGS, worktreeBasePathOf } from '../../shared/types.js';
-import { GitError, type GitErrorCode, type Result } from '../../shared/errors.js';
+import { GitError, ok, type GitErrorCode, type Result } from '../../shared/errors.js';
 import { toCommitCountBucket } from '../../shared/telemetry.js';
 import { GitHubAvatarService } from '../services/GitHubAvatarService.js';
 import type { AvatarCacheStore } from '../services/AvatarCacheStore.js';
 import type { AvatarRefreshQueue } from '../services/AvatarRefreshQueue.js';
 import { buildAvatarLookupCandidates, toDayNumber, type AvatarLookupTask } from '../services/avatarCachePolicy.js';
+import type { CommitsResult } from '../services/GitLogService.js';
 import type { TelemetryService } from '../services/TelemetryService.js';
 import type { GitServiceRegistry } from './GitServiceRegistry.js';
 import type { PersistedUIStateStore } from './PersistedUIStateStore.js';
@@ -68,13 +69,6 @@ function unwrapSettledResult<T>(
   return undefined;
 }
 
-export function computeCommitFingerprint(commits: Commit[]): string {
-  if (commits.length === 0) return '';
-  return commits
-    .map((commit) => `${commit.hash}|${commit.refs.map((ref) => `${ref.type}:${ref.remote ?? ''}/${ref.name}`).join(',')}`)
-    .join(';');
-}
-
 /**
  * Identity of a posted avatar map, so an unchanged one can be skipped. Sorted
  * because the map is built from a `Map` whose key order follows whichever commit
@@ -85,6 +79,12 @@ function avatarUrlsSignature(urls: AvatarUrlMap): string {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([email, url]) => `${email}=${url}`)
     .join(';');
+}
+
+interface LoadedPages extends CommitsResult {
+  hasMore: boolean;
+  /** More than the first page was reloaded. */
+  keepsLoadedPages: boolean;
 }
 
 export class RepoDataLoader {
@@ -164,6 +164,8 @@ export class RepoDataLoader {
       this.deps.postMessage({ type: 'settingsData', payload: { settings } });
     }
 
+    // Before a deleted branch is dropped from them below: the graph still shows this stream.
+    const shownFilters = effectiveFilters;
     const services = this.deps.services.current();
     if (effectiveFilters.branches && effectiveFilters.branches.length > 0) {
       const branchResult = await services.gitLogService.getBranches();
@@ -201,7 +203,7 @@ export class RepoDataLoader {
     const currentServices = this.deps.services.current();
     const loadStart = performance.now();
     const [commitsSettled, branchesSettled] = await Promise.allSettled([
-      currentServices.gitLogService.getCommits({ ...effectiveFilters, maxCount: batchSize }),
+      this.readLoadedPages(effectiveFilters, shownFilters, batchSize),
       currentServices.gitLogService.getBranches(),
     ]);
 
@@ -217,14 +219,15 @@ export class RepoDataLoader {
     let commitsForPayload: Commit[] | null = [];
     let totalLoadedWithoutFilter = 0;
     let hasMore = true;
+    let keepsLoadedPages = false;
     if (commitsValue) {
       fetchedCommits = commitsValue.commits;
       totalLoadedWithoutFilter = commitsValue.totalLoadedWithoutFilter ?? 0;
-      hasMore = fetchedCommits.length >= batchSize;
+      hasMore = commitsValue.hasMore;
+      keepsLoadedPages = commitsValue.keepsLoadedPages;
 
-      const fingerprint = computeCommitFingerprint(fetchedCommits);
-      const commitsUnchanged = isAutoRefresh && fingerprint === runtime.lastCommitFingerprint;
-      runtime.lastCommitFingerprint = fingerprint;
+      const commitsUnchanged = isAutoRefresh && runtime.loadedCommits.equals(effectiveFilters, fetchedCommits);
+      runtime.loadedCommits.replace(effectiveFilters, fetchedCommits);
 
       commitsForPayload = commitsUnchanged ? null : fetchedCommits;
     } else {
@@ -238,6 +241,7 @@ export class RepoDataLoader {
       commits: commitsForPayload,
       totalLoadedWithoutFilter,
       hasMore,
+      keepsLoadedPages,
       branches,
       stashes: [],
       uncommittedChanges: emptyUncommittedSummary(),
@@ -279,6 +283,46 @@ export class RepoDataLoader {
     if ((settings ?? DEFAULT_USER_SETTINGS).avatarsEnabled !== false && fetchedCommits.length > 0) {
       void this.hydrateAndQueueAvatars(fetchedCommits, isAutoRefresh);
     }
+  }
+
+  /**
+   * Read every commit the graph has loaded, not just the first page: going back to
+   * one page would drop the rows and the selection the user scrolled down to.
+   */
+  private async readLoadedPages(
+    filters: Partial<GraphFilters>,
+    shownFilters: Partial<GraphFilters>,
+    batchSize: number,
+  ): Promise<Result<LoadedPages>> {
+    const { loadedCommits } = this.deps.runtime;
+    const { gitLogService } = this.deps.services.current();
+    let count: number;
+    let result: Result<CommitsResult>;
+    do {
+      count = Math.max(batchSize, loadedCommits.count(shownFilters));
+      result = await gitLogService.getCommits({ ...filters, maxCount: count });
+      // The user scrolled another page in meanwhile, which this answer would drop.
+    } while (result.success && loadedCommits.count(shownFilters) > count);
+    if (!result.success) return result;
+
+    let { commits } = result.value;
+    const hasMore = commits.length >= count;
+    const keepsLoadedPages = count > batchSize;
+    const pushedOut = keepsLoadedPages && hasMore ? loadedCommits.pushedOutBy(commits) : null;
+    if (pushedOut) {
+      const tail = await gitLogService.getCommits({ ...filters, maxCount: pushedOut.count, skip: commits.length });
+      const lastIndex = tail.success ? tail.value.commits.findIndex(({ hash }) => hash === pushedOut.lastHash) : -1;
+      // Not found: that commit is gone (a rebase, a deleted branch), so nothing is owed.
+      if (tail.success && lastIndex >= 0) commits = [...commits, ...tail.value.commits.slice(0, lastIndex + 1)];
+    }
+
+    const { totalLoadedWithoutFilter } = result.value;
+    return ok({
+      commits,
+      totalLoadedWithoutFilter: totalLoadedWithoutFilter === undefined ? undefined : commits.length,
+      hasMore,
+      keepsLoadedPages,
+    });
   }
 
   /** `sequence` is the load this data belongs to. */

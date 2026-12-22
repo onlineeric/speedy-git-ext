@@ -1,5 +1,6 @@
 import type { CompareMode, GraphFilters, SlotValue, SubmoduleNavEntry } from '../../shared/types.js';
 import type { RepoIdentity } from '../utils/repoIdentity.js';
+import { LoadedCommits } from './LoadedCommits.js';
 
 export interface CompareRequestPayload {
   a: SlotValue;
@@ -32,7 +33,7 @@ export class WebviewRuntime {
   currentFilters: Partial<GraphFilters> = {};
   isDisplayingSubmodule = false;
   initialLoadSent = false;
-  lastCommitFingerprint = '';
+  readonly loadedCommits = new LoadedCommits();
   activeCompareController: { requestId: string; controller: AbortController } | null = null;
   /** Held across checkout, optional stash/pull, and the resulting refresh. */
   branchCheckoutInProgress = false;
@@ -55,7 +56,7 @@ export class WebviewRuntime {
 
   resetRepoScopedState(currentRepoPath: string): void {
     this.currentRepoPath = currentRepoPath;
-    this.lastCommitFingerprint = '';
+    this.loadedCommits.clear();
     this.initialLoadSent = false;
   }
 

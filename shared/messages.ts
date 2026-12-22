@@ -8,6 +8,8 @@ export interface InitialDataPayload {
   totalLoadedWithoutFilter: number;
   /** Whether more commits are available for pagination */
   hasMore: boolean;
+  /** `commits` covers every page the graph had loaded, so its paging state still applies */
+  keepsLoadedPages: boolean;
   /** Branch list */
   branches: Branch[];
   /** Stash entries */

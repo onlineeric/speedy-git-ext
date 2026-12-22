@@ -486,7 +486,8 @@ class RpcClient {
         // Re-run any active working-tree compare on initial data refresh (FR-032)
         store.maybeRerunCompareForWorkingTree();
         if (message.payload.commits !== null) {
-          this.firePrefetch();
+          // The pages are already there; prefetching here would add one per refresh.
+          if (!message.payload.keepsLoadedPages) this.firePrefetch();
           this.prefetchFilterDataIfMissing();
         }
         break;
