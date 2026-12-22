@@ -5,6 +5,9 @@ import { validateLocalBranchName, validateRefName } from '../utils/gitValidation
 import { mapWorktreeConflictError } from '../utils/worktreeErrors.js';
 import { gitErrorDetail, isConflictStderr } from '../utils/gitParsers.js';
 import type { MergeState } from '../../shared/types.js';
+import {
+  FETCH_REFSPEC_CONFIG_ARGS, SUBMODULE_FETCH_REFSPEC_ARGS, parseLocalDestinations, safeFetchAllConfig,
+} from '../utils/fetchRefspecs.js';
 
 function isBranchNotFullyMerged(stderr: string | undefined): boolean {
   return stderr?.includes('is not fully merged') ?? false;
@@ -24,16 +27,6 @@ const NO_PROMPT_ENV: Record<string, string> = {
   SSH_ASKPASS: '',
   SSH_ASKPASS_REQUIRE: 'never',
 };
-
-/**
- * Whether a refspec destination can be a local branch, as a mirror's `refs/*` or
- * `refs/heads/*` can. Fetching there overwrites commits that were never pushed.
- * A name without `refs/` is one too: git stores it under `refs/heads/`.
- */
-function mayWriteLocalBranches(destination: string): boolean {
-  const [prefix] = destination.split('*');
-  return !destination.startsWith('refs/') || prefix.startsWith('refs/heads/') || 'refs/heads/'.startsWith(prefix);
-}
 
 export function isCheckoutConflict(error: GitError): boolean {
   return gitErrorDetail(error).includes('would be overwritten by checkout');
@@ -148,17 +141,21 @@ export class GitBranchService {
    * was already up to date.
    */
   async fetchInBackground(options: { keepFetchHead: boolean }): Promise<Result<{ changed: boolean }>> {
-    const localDestinations = await this.fetchDestinationsOutsideRemotes();
-    if (localDestinations.some(mayWriteLocalBranches)) {
-      this.log.info('Background fetch skipped: a remote is configured to fetch into local branches');
+    const [refspecs, submodulesAreSafe] = await Promise.all([
+      this.executor.execute({ args: FETCH_REFSPEC_CONFIG_ARGS, cwd: this.workspacePath }),
+      this.submodulesFetchOnlyRemoteRefs(),
+    ]);
+    // Git also exits non-zero when no remote has a refspec: nothing is stored.
+    const config = safeFetchAllConfig(parseLocalDestinations(refspecs.success ? refspecs.value.stdout : ''));
+    if (!config) {
+      this.log.info('Background fetch skipped: a remote that writes local refs cannot be left out');
       return ok({ changed: false });
     }
-    const prune = localDestinations.length === 0;
-    this.log.info(`Fetch remote: all${prune ? ' (prune)' : ''} (background)`);
+    this.log.info('Fetch remote: all (background)');
 
-    // `--no-prune-tags`: with `fetch.pruneTags` set, `--prune` deletes every unpushed tag.
-    // `--no-prune`, not just no `--prune`: `fetch.prune` would turn pruning back on.
-    const args = ['fetch', '--all', '--no-prune-tags', prune ? '--prune' : '--no-prune'];
+    // `--no-prune-tags`: with `fetch.pruneTags` set, pruning deletes every unpushed tag.
+    const args = [...config, 'fetch', '--all', '--no-prune-tags'];
+    if (!submodulesAreSafe) args.push('--no-recurse-submodules');
     if (options.keepFetchHead) args.push('--no-write-fetch-head');
 
     const result = await this.executor.execute({
@@ -171,22 +168,14 @@ export class GitBranchService {
   }
 
   /**
-   * Where configured refspecs write outside `refs/remotes/`, such as `refs/tags/*`
-   * for `+refs/tags/*:refs/tags/*`. `--prune` deletes whatever the remote lacks
-   * there, which includes tags and branches that were never pushed.
+   * Git fetches a submodule along with its parent and passes the parent's pruning on,
+   * over the submodule's own settings. So one unusual refspec there means leaving the
+   * submodules out. An unreadable submodule counts as unusual.
    */
-  private async fetchDestinationsOutsideRemotes(): Promise<string[]> {
-    const result = await this.executor.execute({
-      args: ['config', '-z', '--get-regexp', '^remote\\..*\\.fetch$'],
-      cwd: this.workspacePath,
-    });
-    // Git also exits non-zero when no remote has a refspec: nothing is stored.
-    if (!result.success) return [];
-
-    // Each entry is `<key>\n<refspec>`; a refspec without `:` stores nothing.
-    return result.value.stdout.split('\0')
-      .map((entry) => entry.slice(entry.indexOf('\n') + 1).split(':')[1] ?? '')
-      .filter((destination) => destination !== '' && !destination.startsWith('refs/remotes/'));
+  private async submodulesFetchOnlyRemoteRefs(): Promise<boolean> {
+    const result = await this.executor.execute({ args: SUBMODULE_FETCH_REFSPEC_ARGS, cwd: this.workspacePath });
+    if (!result.success) return false;
+    return [...parseLocalDestinations(result.value.stdout).values()].every((destinations) => destinations.length === 0);
   }
 
   async fastForwardFromRemote(remote: string, branch: string, setUpstream?: boolean): Promise<Result<string>> {

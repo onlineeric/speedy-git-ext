@@ -156,6 +156,8 @@ src/
     ├── multiDiffPlan.ts          # PURE: "Open Changes" — a list's two sides (commit/staged/unstaged/compare) and
     │                             #   each file's original/modified side; added/deleted leave a side out, renames
     │                             #   read the old path. Same pairs a single-file click opens
+    ├── fetchRefspecs.ts          # PURE: which remotes (and submodules) fetch into local refs, and the per-remote `-c`
+    │                             #   rules that keep a background fetch from pruning or moving them
     ├── gitShowUri.ts             # PURE: the git-show: URI contract. The FRAGMENT carries the repository (plus an
     │                             #   optional cache-busting nonce for the submodule working-tree side)
     ├── debounceByKey.ts          # PURE: debounce + minimum interval, kept per key, so a storm in one repo cannot

@@ -1,6 +1,7 @@
 import type { LogOutputChannel } from 'vscode';
 import { describe, it, expect, vi } from 'vitest';
 import { err, GitError, ok } from '../../shared/errors.js';
+import type { GitExecutor } from '../services/GitExecutor.js';
 import { GitBranchService } from '../services/GitBranchService.js';
 
 const mockLog = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } as unknown as LogOutputChannel;
@@ -375,23 +376,25 @@ describe('GitBranchService.checkout', () => {
 });
 
 describe('GitBranchService.fetchInBackground', () => {
-  function createService(refspecs: string[]) {
+  function createService(refspecs: string, submodules = ok({ stdout: '', stderr: '' }) as Awaited<ReturnType<GitExecutor['execute']>>) {
     const service = new GitBranchService('/repo', mockLog);
-    const execute = vi.spyOn(service['executor'], 'execute').mockImplementation(async ({ args }) => ok({
-      stdout: args[0] === 'config' ? refspecs.map((refspec) => `remote.origin.fetch\n${refspec}\0`).join('') : '',
-      stderr: '',
-    }));
-    const fetchCall = () => execute.mock.calls.map(([options]) => options).find(({ args }) => args[0] === 'fetch');
+    const execute = vi.spyOn(service['executor'], 'execute').mockImplementation(async ({ args }) => {
+      if (args[0] === 'submodule') return submodules;
+      return ok({ stdout: args[0] === 'config' ? refspecs : '', stderr: '' });
+    });
+    const fetchCall = () => execute.mock.calls.map(([options]) => options).find(({ args }) => args.includes('fetch'));
     return { service, fetchCall };
   }
+  const ORIGIN = 'remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\0';
+  const TAGS = 'remote.origin.fetch\n+refs/tags/*:refs/tags/*\0';
 
   it('turns off every credential prompt and leaves FETCH_HEAD and local tags alone', async () => {
-    const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*']);
+    const { service, fetchCall } = createService(ORIGIN);
 
     await service.fetchInBackground({ keepFetchHead: true });
 
     expect(fetchCall()).toEqual({
-      args: ['fetch', '--all', '--no-prune-tags', '--prune', '--no-write-fetch-head'],
+      args: ['-c', 'remote.origin.prune=true', 'fetch', '--all', '--no-prune-tags', '--no-write-fetch-head'],
       cwd: '/repo',
       env: {
         GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GCM_INTERACTIVE: 'never',
@@ -402,30 +405,25 @@ describe('GitBranchService.fetchInBackground', () => {
   });
 
   it('omits the FETCH_HEAD option for a git that lacks it', async () => {
-    const { service, fetchCall } = createService([]);
+    const { service, fetchCall } = createService('');
     await service.fetchInBackground({ keepFetchHead: false });
-    expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags', '--prune']);
+    expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags']);
   });
 
-  it('overrides a configured prune when a refspec maps onto local tags', async () => {
-    const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*', '+refs/tags/*:refs/tags/*']);
-    await service.fetchInBackground({ keepFetchHead: true });
-    // Without `--no-prune`, `fetch.prune=true` still deletes every unpushed tag.
-    expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags', '--no-prune', '--no-write-fetch-head']);
+  it('does not fetch when a remote that writes local refs cannot be configured', async () => {
+    const { service, fetchCall } = createService('remote.a=b.fetch\n+refs/*:refs/*\0');
+    expect(await service.fetchInBackground({ keepFetchHead: true })).toEqual(ok({ changed: false }));
+    expect(fetchCall()).toBeUndefined();
   });
 
-  it.each(['+refs/*:refs/*', '+refs/heads/*:refs/heads/*', 'main:main'])(
-    'does not fetch when %s would move local branches', async (refspec) => {
-      const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*', refspec]);
-      expect(await service.fetchInBackground({ keepFetchHead: true })).toEqual(ok({ changed: false }));
-      expect(fetchCall()).toBeUndefined();
-    },
-  );
-
-  it('still prunes with refspecs that store nothing locally', async () => {
-    const { service, fetchCall } = createService(['refs/heads/main', '^refs/heads/wip/*']);
+  it.each([
+    ['ordinary submodules', ok({ stdout: ORIGIN, stderr: '' }), false],
+    ['a submodule that writes local tags', ok({ stdout: ORIGIN + TAGS, stderr: '' }), true],
+    ['unreadable submodules', err(new GitError('No url found', 'COMMAND_FAILED')), true],
+  ])('with %s, leaves submodules out: %s', async (_case, submodules, leftOut) => {
+    const { service, fetchCall } = createService(ORIGIN, submodules);
     await service.fetchInBackground({ keepFetchHead: true });
-    expect(fetchCall()?.args).toContain('--prune');
+    expect(fetchCall()?.args.includes('--no-recurse-submodules')).toBe(leftOut);
   });
 
   it.each([
