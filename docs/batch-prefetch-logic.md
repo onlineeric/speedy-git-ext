@@ -18,6 +18,20 @@ WHEN backend responds with initial commits (type: 'commits'):
   -> Immediately fire prefetch for batch 2
 ```
 
+### Refresh (type: 'initialData')
+
+```
+WHEN the graph refreshes (auto, manual, or after an operation):
+  -> Backend re-reads the commits already loaded (at least one batch) with the same filters
+  -> With several pages loaded it reads one batch further, then keeps up to the oldest loaded
+     commit, so none is lost when new ones push it down (looked up by position if further still)
+  IF nothing changed (auto-refresh)      -> commits = null, list and paging untouched
+  IF more than one page was reloaded     -> keepsLoadedPages = true: keep lastBatchStartIndex and
+                                            the gap state, and do NOT prefetch (it would add a page per refresh)
+  ELSE                                   -> reset paging and prefetch batch 2, as on the initial load
+  -> The row at the top of the viewport stays where it is (utils/scrollAnchor.ts)
+```
+
 ### Prefetch Trigger Decision
 
 ```

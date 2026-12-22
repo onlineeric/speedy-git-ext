@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { graphDataHandlers } from '../webview/handlers/graphDataHandlers.js';
+import { WebviewRuntime } from '../webview/WebviewRuntime.js';
 import type { WebviewRequestContext } from '../webview/WebviewRequestContext.js';
 import type { GitLogService } from '../services/GitLogService.js';
 import { ok, err, GitError } from '../../shared/errors.js';
@@ -168,5 +169,38 @@ describe('graphDataHandlers.getContainingBranches', () => {
       type: 'containingBranches',
       payload: { hash: 'abc123', branches: [], status: 'error' },
     });
+  });
+});
+
+describe('graphDataHandlers and the loaded commits a refresh must keep', () => {
+  const page = (...hashes: string[]) => ok({ commits: hashes.map((hash) => ({ hash, refs: [] })) });
+
+  function makePagingContext(getCommits: ReturnType<typeof vi.fn>) {
+    const { context } = makeContext({ getCommits } as never);
+    const runtime = new WebviewRuntime('/repo');
+    Object.assign(context, { runtime, getBatchSize: () => 2, refreshCoordinator: { onFiltersChanged: vi.fn() } });
+    return { context, runtime };
+  }
+  const loadMore = (skip: number) => ({ type: 'loadMoreCommits' as const, payload: { skip, generation: 0, filters: {} } });
+
+  it('records the first page and every page after it', async () => {
+    const getCommits = vi.fn().mockResolvedValueOnce(page('a', 'b')).mockResolvedValueOnce(page('c', 'd'));
+    const { context, runtime } = makePagingContext(getCommits);
+
+    await graphDataHandlers.getCommits({ type: 'getCommits', payload: { filters: {} } }, context);
+    await graphDataHandlers.loadMoreCommits(loadMore(2), context);
+
+    expect(runtime.loadedCommits.count({})).toBe(4);
+  });
+
+  it('does not record a page of the repository the user just left', async () => {
+    const { context, runtime } = makePagingContext(vi.fn(async () => {
+      runtime.beginNavigation();
+      return page('a', 'b');
+    }));
+
+    await graphDataHandlers.loadMoreCommits(loadMore(0), context);
+
+    expect(runtime.loadedCommits.count({})).toBe(0);
   });
 });

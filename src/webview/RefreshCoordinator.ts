@@ -3,7 +3,8 @@ import type { GraphFilters } from '../../shared/types.js';
 import type { RepoDataLoader } from './RepoDataLoader.js';
 
 export class RefreshCoordinator {
-  private isRefreshing = false;
+  /** A count, not a flag: a reload may start while another load is still running. */
+  private runningRefreshes = 0;
   private pendingRefresh = false;
   private deferredRefresh = false;
   private isPanelVisible = false;
@@ -25,13 +26,24 @@ export class RefreshCoordinator {
     await this.runRefresh(() => this.dataLoader.sendInitialData(filters));
   }
 
+  /**
+   * The filters changed outside a load. One still running was started with the old
+   * ones, so its commits would replace the newly filtered graph: drop it, and
+   * refresh once it ends, since it may carry changes nothing else will report.
+   */
+  onFiltersChanged(): void {
+    if (this.runningRefreshes === 0) return;
+    this.dataLoader.discardRunningLoad();
+    this.pendingRefresh = true;
+  }
+
   async triggerAutoRefresh(): Promise<void> {
     if (!this.isPanelVisible) {
       this.log.info('Auto-refresh deferred (panel hidden)');
       this.deferredRefresh = true;
       return;
     }
-    if (this.isRefreshing) {
+    if (this.runningRefreshes > 0) {
       this.log.info('Auto-refresh queued (already refreshing)');
       this.pendingRefresh = true;
       return;
@@ -41,12 +53,12 @@ export class RefreshCoordinator {
   }
 
   private async runRefresh(run: () => Promise<void>): Promise<void> {
-    this.isRefreshing = true;
+    this.runningRefreshes += 1;
     try {
       await run();
     } finally {
-      this.isRefreshing = false;
-      if (this.pendingRefresh) {
+      this.runningRefreshes -= 1;
+      if (this.runningRefreshes === 0 && this.pendingRefresh) {
         this.pendingRefresh = false;
         void this.triggerAutoRefresh();
       }

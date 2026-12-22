@@ -16,6 +16,9 @@ export interface GitExecOptions {
    *  `git cat-file --batch`, which reads object names from stdin
    *  (047-signing-verification). */
   stdin?: string;
+  /** Run without the terminal this process may have inherited (`code .` from a
+   *  shell), so a child such as ssh cannot prompt there. */
+  detachFromTerminal?: boolean;
 }
 
 export interface GitExecResult {
@@ -54,7 +57,7 @@ export class GitExecutor {
   }
 
   private async run(options: GitExecOptions): Promise<Result<GitExecRawResult>> {
-    const { args, cwd, env, abortSignal, stdin } = options;
+    const { args, cwd, env, abortSignal, stdin, detachFromTerminal } = options;
     // Read per command, so a changed setting applies to the very next one.
     const timeoutSeconds = gitCommandTimeoutSeconds();
     const timeoutDelayMs = gitCommandTimeoutDelayMs(timeoutSeconds);
@@ -78,19 +81,37 @@ export class GitExecutor {
     // sequence and message scripts — still overrides it.
     const spawnEnv = env ? { ...BASE_GIT_ENV, ...env } : BASE_GIT_ENV;
 
+    // Starts a new session. Not on Windows, where it would open a console window instead.
+    const detached = detachFromTerminal === true && process.platform !== 'win32';
+
     return new Promise((resolve) => {
       const gitProcess = spawn('git', args, {
         cwd,
         stdio: ['pipe', 'pipe', 'pipe'],
         env: spawnEnv,
+        detached,
       });
+
+      const stopProcess = () => {
+        if (detached && gitProcess.pid !== undefined) {
+          try {
+            // The whole group: `git fetch --all` runs one child fetch per remote, and
+            // those outlive their parent and go on writing refs.
+            process.kill(-gitProcess.pid);
+            return;
+          } catch {
+            // The group is already gone.
+          }
+        }
+        gitProcess.kill();
+      };
 
       const stdoutChunks: Buffer[] = [];
       let stderr = '';
       let resolved = false;
 
       const onAbort = () => {
-        gitProcess.kill();
+        stopProcess();
         safeResolve(err(new GitError('Cancelled', 'CANCELLED', cmdString)));
       };
 
@@ -108,7 +129,7 @@ export class GitExecutor {
         timeoutDelayMs === undefined
           ? undefined
           : setTimeout(() => {
-              gitProcess.kill();
+              stopProcess();
               this.log.error(`Git command timed out after ${timeoutSeconds}s: ${cmdString}`);
               safeResolve(err(new GitError(gitTimeoutMessage(timeoutSeconds), 'TIMEOUT', cmdString)));
             }, timeoutDelayMs);

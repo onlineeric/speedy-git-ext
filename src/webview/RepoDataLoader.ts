@@ -2,12 +2,13 @@ import * as vscode from 'vscode';
 import type { InitialDataPayload, ResponseMessage } from '../../shared/messages.js';
 import type { AvatarUrlMap, Commit, GraphFilters, SubmoduleNavEntry, TagMetadata, UncommittedSummary, UserSettings } from '../../shared/types.js';
 import { DEFAULT_USER_SETTINGS, worktreeBasePathOf } from '../../shared/types.js';
-import { GitError, type GitErrorCode, type Result } from '../../shared/errors.js';
+import { GitError, ok, type GitErrorCode, type Result } from '../../shared/errors.js';
 import { toCommitCountBucket } from '../../shared/telemetry.js';
 import { GitHubAvatarService } from '../services/GitHubAvatarService.js';
 import type { AvatarCacheStore } from '../services/AvatarCacheStore.js';
 import type { AvatarRefreshQueue } from '../services/AvatarRefreshQueue.js';
 import { buildAvatarLookupCandidates, toDayNumber, type AvatarLookupTask } from '../services/avatarCachePolicy.js';
+import type { CommitsResult } from '../services/GitLogService.js';
 import type { TelemetryService } from '../services/TelemetryService.js';
 import type { GitServiceRegistry } from './GitServiceRegistry.js';
 import type { PersistedUIStateStore } from './PersistedUIStateStore.js';
@@ -68,13 +69,6 @@ function unwrapSettledResult<T>(
   return undefined;
 }
 
-export function computeCommitFingerprint(commits: Commit[]): string {
-  if (commits.length === 0) return '';
-  return commits
-    .map((commit) => `${commit.hash}|${commit.refs.map((ref) => `${ref.type}:${ref.remote ?? ''}/${ref.name}`).join(',')}`)
-    .join(';');
-}
-
 /**
  * Identity of a posted avatar map, so an unchanged one can be skipped. Sorted
  * because the map is built from a `Map` whose key order follows whichever commit
@@ -85,6 +79,12 @@ function avatarUrlsSignature(urls: AvatarUrlMap): string {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([email, url]) => `${email}=${url}`)
     .join(';');
+}
+
+interface LoadedPages extends CommitsResult {
+  hasMore: boolean;
+  /** More than the first page was reloaded. */
+  keepsLoadedPages: boolean;
 }
 
 export class RepoDataLoader {
@@ -104,6 +104,14 @@ export class RepoDataLoader {
   private loggedGitHubRepoState: 'none' | 'unavailable' | 'enabled' = 'none';
   /** Last `avatarUrls` payload posted, so an auto-refresh can skip an identical one. */
   private lastAvatarUrlsSignature: string | null = null;
+  /** Bumped by every load, so one overtaken by a newer load posts nothing: its answer is older. */
+  private loadSequence = 0;
+  /**
+   * The newest load whose deferred data has answered. An older one is dropped only once a newer one
+   * *answered*, not merely started: on a large repo these outlast the gap between
+   * auto-refreshes, and dropping each at the next start would leave nothing to post.
+   */
+  private answeredDeferredSequence = 0;
   /** Bumped on every repo switch, so an in-flight resolution can tell it is stale. */
   private repoGeneration = 0;
 
@@ -122,10 +130,24 @@ export class RepoDataLoader {
     this.lastAvatarUrlsSignature = null;
   }
 
+  /** Make a load still running post nothing. The caller must start another one. */
+  discardRunningLoad(): void {
+    this.loadSequence += 1;
+  }
+
   async sendInitialData(filters?: Partial<GraphFilters>, isAutoRefresh = false): Promise<void> {
     const { log, runtime } = this.deps;
     const loadLabel = isAutoRefresh ? 'auto-refresh' : runtime.initialLoadSent ? 'refresh' : 'initial';
     log.info(`Loading repo data (${loadLabel})`);
+    this.loadSequence += 1;
+    const sequence = this.loadSequence;
+    const generation = runtime.fetchGeneration;
+    // A newer load, or a repo switch (which always starts one), answers instead.
+    const isOvertaken = () => {
+      const overtaken = sequence !== this.loadSequence || generation !== runtime.fetchGeneration;
+      if (overtaken) log.debug(`Dropped overtaken load (${loadLabel})`);
+      return overtaken;
+    };
 
     if (!isAutoRefresh && runtime.initialLoadSent) {
       this.refreshVSCodeSourceControl();
@@ -142,9 +164,13 @@ export class RepoDataLoader {
       this.deps.postMessage({ type: 'settingsData', payload: { settings } });
     }
 
+    // Before a deleted branch is dropped from them below: the graph still shows this stream.
+    const shownFilters = effectiveFilters;
     const services = this.deps.services.current();
     if (effectiveFilters.branches && effectiveFilters.branches.length > 0) {
       const branchResult = await services.gitLogService.getBranches();
+      // Before the writes below, which would put this load's old filters back.
+      if (isOvertaken()) return;
       if (branchResult.success) {
         const branchNames = new Set(
           branchResult.value.flatMap((branch) => [
@@ -174,12 +200,22 @@ export class RepoDataLoader {
 
     const batchSize = this.deps.getBatchSize();
     const errors: string[] = [];
-    const currentServices = this.deps.services.current();
     const loadStart = performance.now();
-    const [commitsSettled, branchesSettled] = await Promise.allSettled([
-      currentServices.gitLogService.getCommits({ ...effectiveFilters, maxCount: batchSize }),
-      currentServices.gitLogService.getBranches(),
+    const readAll = (count: number) => Promise.allSettled([
+      this.readLoadedPages(effectiveFilters, count, batchSize),
+      services.gitLogService.getBranches(),
     ]);
+    const countToKeep = () => Math.max(batchSize, runtime.loadedCommits.count(shownFilters));
+    let count: number;
+    let settled: Awaited<ReturnType<typeof readAll>>;
+    do {
+      count = countToKeep();
+      settled = await readAll(count);
+      // Again when the user scrolled another page in meanwhile, which this answer would drop.
+    } while (countToKeep() > count && !isOvertaken());
+    const [commitsSettled, branchesSettled] = settled;
+
+    if (isOvertaken()) return;
 
     // Untracked-path failures (FR-014): area + standardized code only.
     const reportLoadError = isAutoRefresh
@@ -191,14 +227,15 @@ export class RepoDataLoader {
     let commitsForPayload: Commit[] | null = [];
     let totalLoadedWithoutFilter = 0;
     let hasMore = true;
+    let keepsLoadedPages = false;
     if (commitsValue) {
       fetchedCommits = commitsValue.commits;
       totalLoadedWithoutFilter = commitsValue.totalLoadedWithoutFilter ?? 0;
-      hasMore = fetchedCommits.length >= batchSize;
+      hasMore = commitsValue.hasMore;
+      keepsLoadedPages = commitsValue.keepsLoadedPages;
 
-      const fingerprint = computeCommitFingerprint(fetchedCommits);
-      const commitsUnchanged = isAutoRefresh && fingerprint === runtime.lastCommitFingerprint;
-      runtime.lastCommitFingerprint = fingerprint;
+      const commitsUnchanged = isAutoRefresh && runtime.loadedCommits.equals(effectiveFilters, fetchedCommits);
+      runtime.loadedCommits.replace(effectiveFilters, fetchedCommits);
 
       commitsForPayload = commitsUnchanged ? null : fetchedCommits;
     } else {
@@ -212,6 +249,7 @@ export class RepoDataLoader {
       commits: commitsForPayload,
       totalLoadedWithoutFilter,
       hasMore,
+      keepsLoadedPages,
       branches,
       stashes: [],
       uncommittedChanges: emptyUncommittedSummary(),
@@ -244,7 +282,7 @@ export class RepoDataLoader {
       runtime.initialLoadSent = true;
     }
 
-    void this.sendDeferredRepoData(runtime.fetchGeneration, !isAutoRefresh);
+    void this.sendDeferredRepoData(sequence, !isAutoRefresh);
 
     if (!runtime.isDisplayingSubmodule) {
       void this.sendSubmodulesData(!isAutoRefresh);
@@ -255,7 +293,54 @@ export class RepoDataLoader {
     }
   }
 
-  async sendDeferredRepoData(generation: number, reportTelemetryErrors = true): Promise<void> {
+  /**
+   * Read every commit the graph has loaded (`count` of them), not just the first
+   * page: going back to one page would drop the rows and the selection the user
+   * scrolled down to. New commits push the oldest loaded one further down, so this
+   * reads one page past `count` and keeps everything up to that commit.
+   */
+  private async readLoadedPages(
+    filters: Partial<GraphFilters>,
+    count: number,
+    batchSize: number,
+  ): Promise<Result<LoadedPages>> {
+    const { gitLogService } = this.deps.services.current();
+    const keepsLoadedPages = count > batchSize;
+    const lastHash = keepsLoadedPages ? this.deps.runtime.loadedCommits.lastHash : undefined;
+    const maxCount = keepsLoadedPages ? count + batchSize : count;
+    const result = await gitLogService.getCommits({ ...filters, maxCount });
+    if (!result.success) return result;
+
+    const { commits: read, totalLoadedWithoutFilter } = result.value;
+    const mayHaveMore = read.length >= maxCount;
+    const lastIndex = lastHash === undefined ? -1 : read.findIndex(({ hash }) => hash === lastHash);
+    const rest = lastHash !== undefined && lastIndex < 0 && mayHaveMore
+      ? await this.readUpTo(lastHash, filters, read.length)
+      : [];
+    const commits = rest.length > 0 ? [...read, ...rest] : read.slice(0, Math.max(count, lastIndex + 1));
+
+    return ok({
+      commits,
+      totalLoadedWithoutFilter: totalLoadedWithoutFilter === undefined ? undefined : commits.length,
+      hasMore: mayHaveMore || read.length > commits.length,
+      keepsLoadedPages,
+    });
+  }
+
+  /** The commits from `skip` up to and including `lastHash`; none when it is gone (a rebase, a deleted branch). */
+  private async readUpTo(lastHash: string, filters: Partial<GraphFilters>, skip: number): Promise<Commit[]> {
+    const { gitLogService } = this.deps.services.current();
+    const position = await gitLogService.getCommitPosition(lastHash, filters);
+    if (!position.success || position.value === null || position.value < skip) return [];
+    const rest = await gitLogService.getCommits({ ...filters, maxCount: position.value - skip + 1, skip });
+    return rest.success ? rest.value.commits : [];
+  }
+
+  /** `sequence` is the load this data belongs to. */
+  async sendDeferredRepoData(sequence: number, reportTelemetryErrors = true): Promise<void> {
+    const generation = this.deps.runtime.fetchGeneration;
+    const isOvertaken = () =>
+      sequence < this.answeredDeferredSequence || generation !== this.deps.runtime.fetchGeneration;
     const services = this.deps.services.current();
     const [
       uncommittedSettled,
@@ -275,7 +360,8 @@ export class RepoDataLoader {
       services.gitTagService.getTagMetadata(),
     ]);
 
-    if (generation !== this.deps.runtime.fetchGeneration) return;
+    if (isOvertaken()) return;
+    this.answeredDeferredSequence = sequence;
 
     const errors: string[] = [];
     // Untracked-path failures (FR-014): area + standardized code only.
@@ -323,20 +409,17 @@ export class RepoDataLoader {
       this.deps.postMessage({ type: 'tagMetadata', payload: { metadata } });
     }
 
-    const currentServices = this.deps.services.current();
-    const cherryPickStateResult = currentServices.gitCherryPickService.getCherryPickState();
-    if (generation !== this.deps.runtime.fetchGeneration) return;
+    const cherryPickStateResult = services.gitCherryPickService.getCherryPickState();
     if (cherryPickStateResult.success) {
       this.deps.postMessage({ type: 'cherryPickState', payload: { state: cherryPickStateResult.value } });
     }
 
-    const rebaseStateResult = currentServices.gitRebaseService.getRebaseState();
-    if (generation !== this.deps.runtime.fetchGeneration) return;
+    const rebaseStateResult = services.gitRebaseService.getRebaseState();
     if (rebaseStateResult.success) {
       let conflictInfo = rebaseStateResult.value.conflictInfo ?? undefined;
       if (rebaseStateResult.value.state === 'in-progress') {
-        const conflictResult = await currentServices.gitRebaseService.getConflictInfo();
-        if (generation !== this.deps.runtime.fetchGeneration) return;
+        const conflictResult = await services.gitRebaseService.getConflictInfo();
+        if (isOvertaken()) return;
         conflictInfo = conflictResult.success ? conflictResult.value : conflictInfo;
       }
       this.deps.postMessage({

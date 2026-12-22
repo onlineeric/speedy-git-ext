@@ -3,8 +3,6 @@ import type { RequestMessage, ResponseMessage } from '../../shared/messages.js';
 import type { UserSettings } from '../../shared/types.js';
 import type { TrackedOperation } from '../../shared/telemetry.js';
 import type { ExtensionServices } from '../ExtensionServices.js';
-import { GitConfigService } from '../services/GitConfigService.js';
-import { parseGitVersion, type GitVersion } from '../../shared/gitVersion.js';
 import { clampBatchCommitSize, DEFAULT_USER_SETTINGS } from '../../shared/types.js';
 import { panelTitleFor, type TabSnapshot } from '../utils/graphTabRouting.js';
 import { EditorCommandService } from './EditorCommandService.js';
@@ -107,6 +105,10 @@ export class GraphTab {
 
   get displayedRepoPath(): string {
     return this.runtime.currentRepoPath;
+  }
+
+  get visible(): boolean {
+    return this.panelHost.visible;
   }
 
   /** `undefined` while hidden — the caller falls back to `ViewColumn.Active`. */
@@ -315,10 +317,7 @@ export class GraphTab {
       clearAvatarCache: () => this.shared.clearAvatarCache(),
       getSettings: () => this.options.getSettings(),
       getBatchSize: () => this.getBatchSize(),
-      getGitVersion: () => {
-        this.runtime.gitVersion ??= this.readGitVersion();
-        return this.runtime.gitVersion;
-      },
+      getGitVersion: () => this.shared.getGitVersion(this.runtime.currentRepoPath),
       getRepoDiscovery: () => this.shared.repoDiscovery,
       getTopLevelRepoPath: () => this.runtime.topLevelRepoPath,
       getIdentity: () => this.runtime.identity,
@@ -330,16 +329,12 @@ export class GraphTab {
       },
       openNewGraphTab: () => this.options.openNewGraphTab(this),
       beginRepoActivity: (operation: TrackedOperation) =>
-        this.shared.activity.begin(this.runtime.identity?.gitDir ?? '', this.options.id, operation),
+        this.shared.activity.begin(this.runtime.identity, this.options.id, operation),
+      waitForBackgroundFetch: () => this.shared.backgroundFetch.waitUntilIdle(this.runtime.currentRepoPath),
       sendRepoList: () => this.sendRepoList(),
       sendSettingsData: (settings) => this.sendSettingsData(settings),
       markWhatsNewShown: (entryVersion) => this.shared.whatsNew.markShown(entryVersion),
     };
-  }
-
-  private async readGitVersion(): Promise<GitVersion | null> {
-    const result = await new GitConfigService(this.runtime.currentRepoPath, this.log).getGitVersion();
-    return result.success ? parseGitVersion(result.value) : null;
   }
 
   private getBatchSize(): number {

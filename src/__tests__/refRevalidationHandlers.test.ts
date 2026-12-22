@@ -197,7 +197,10 @@ describe('the five revalidated actions refuse before mutating', () => {
     );
 
     expect(push).not.toHaveBeenCalled();
-    expect(lastError(postMessage)?.code).toBe('REF_MOVED');
+    // `pushResult`, not `error`: it is what ends the push dialog's "Pushing...".
+    expect(postMessage.mock.calls).toEqual([[
+      { type: 'pushResult', payload: expect.objectContaining({ success: false, errorCode: 'REF_MOVED' }) },
+    ]]);
   });
 });
 

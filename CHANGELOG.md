@@ -4,6 +4,17 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.27.0] - 2026-12-22
+
+### Added
+- **The graph keeps up with the remote on its own.** Speedy Git now fetches in the background when you open a graph, return to one, switch repository, or come back to the VS Code window with a graph visible. For example, after you merge a pull request on GitHub, the result shows up when you switch back to VS Code, with no need to click **Fetch**. The graph shows what you have locally straight away and updates when the fetch finishes. Like the **Fetch** button, it fetches every remote and removes remote branches that no longer exist there. It runs at most once a minute per repository, never asks for a password, and only writes a failure to the Speedy Git output log.
+
+### Fixed
+- **A refresh no longer loses your place in the graph.** When new commits arrived, the graph went back to its first page of commits, dropping the rows and the selection further down. With a commit selected, it also scrolled back to that commit from wherever you were. A refresh now keeps every commit you have loaded, your selection and your scroll position. At the very top of the graph, new commits appear as before.
+- **A refused push could leave the push dialog stuck on "Pushing...".** This happened when the remote branch had moved while the dialog was open for a force push. The dialog now closes and shows why.
+- **The graph could miss changes made outside it.** Since 5.17.0, Speedy Git was not watching a normal repository's branches, tags and fetch results, so running `git fetch`, `git push`, `git branch` or `git tag` in a terminal might not update the graph. The same applied to a change made in a linked worktree while the main repository's graph was open. These now refresh the graph automatically again.
+- **An older result could replace a newer one.** When two refreshes overlapped, the one that started first could finish last and leave the graph out of date until the next refresh. It is now ignored.
+
 ## [5.26.1] - 2026-12-20
 
 ### Fixed

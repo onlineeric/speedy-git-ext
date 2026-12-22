@@ -6,7 +6,7 @@ import { useGraphStore } from '../../stores/graphStore';
 const initialData = (): InitialDataPayload => ({
   commits: [],
   totalLoadedWithoutFilter: 0,
-  hasMore: false,
+  hasMore: false, keepsLoadedPages: false,
   branches: [],
   stashes: [],
   uncommittedChanges: { stagedFiles: [], unstagedFiles: [], conflictFiles: [], stagedCount: 0, unstagedCount: 0, untrackedCount: 0 },

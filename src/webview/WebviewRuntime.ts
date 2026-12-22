@@ -1,6 +1,6 @@
 import type { CompareMode, GraphFilters, SlotValue, SubmoduleNavEntry } from '../../shared/types.js';
-import type { GitVersion } from '../../shared/gitVersion.js';
 import type { RepoIdentity } from '../utils/repoIdentity.js';
+import { LoadedCommits } from './LoadedCommits.js';
 
 export interface CompareRequestPayload {
   a: SlotValue;
@@ -33,7 +33,7 @@ export class WebviewRuntime {
   currentFilters: Partial<GraphFilters> = {};
   isDisplayingSubmodule = false;
   initialLoadSent = false;
-  lastCommitFingerprint = '';
+  readonly loadedCommits = new LoadedCommits();
   activeCompareController: { requestId: string; controller: AbortController } | null = null;
   /** Held across checkout, optional stash/pull, and the resulting refresh. */
   branchCheckoutInProgress = false;
@@ -49,13 +49,6 @@ export class WebviewRuntime {
    * (and is deliberately not done at all — git's index lock decides).
    */
   activeCommitController: AbortController | null = null;
-  /**
-   * The installed git's version, read at most once per panel and only when a
-   * feature asks — never on the commit-load path. The binary does not change
-   * per repo, so repo switches keep it. `undefined` means not read yet; the
-   * promise is cached so concurrent askers share one read.
-   */
-  gitVersion: Promise<GitVersion | null> | undefined = undefined;
 
   constructor(public currentRepoPath: string) {
     this.topLevelRepoPath = currentRepoPath;
@@ -63,7 +56,7 @@ export class WebviewRuntime {
 
   resetRepoScopedState(currentRepoPath: string): void {
     this.currentRepoPath = currentRepoPath;
-    this.lastCommitFingerprint = '';
+    this.loadedCommits.clear();
     this.initialLoadSent = false;
   }
 

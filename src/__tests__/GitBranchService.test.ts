@@ -1,6 +1,7 @@
 import type { LogOutputChannel } from 'vscode';
 import { describe, it, expect, vi } from 'vitest';
 import { err, GitError, ok } from '../../shared/errors.js';
+import type { GitExecutor } from '../services/GitExecutor.js';
 import { GitBranchService } from '../services/GitBranchService.js';
 
 const mockLog = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } as unknown as LogOutputChannel;
@@ -371,5 +372,66 @@ describe('GitBranchService.checkout', () => {
     const { service, execute } = setup();
     expect((await service.checkout(name)).success).toBe(false);
     expect(execute).not.toHaveBeenCalled();
+  });
+});
+
+describe('GitBranchService.fetchInBackground', () => {
+  function createService(refspecs: string, submodules = ok({ stdout: '', stderr: '' }) as Awaited<ReturnType<GitExecutor['execute']>>) {
+    const service = new GitBranchService('/repo', mockLog);
+    const execute = vi.spyOn(service['executor'], 'execute').mockImplementation(async ({ args }) => {
+      if (args[0] === 'submodule') return submodules;
+      return ok({ stdout: args[0] === 'config' ? refspecs : '', stderr: '' });
+    });
+    const fetchCall = () => execute.mock.calls.map(([options]) => options).find(({ args }) => args.includes('fetch'));
+    return { service, fetchCall };
+  }
+  const ORIGIN = 'remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\0';
+  const TAGS = 'remote.origin.fetch\n+refs/tags/*:refs/tags/*\0';
+
+  it('turns off every credential prompt and leaves FETCH_HEAD and local tags alone', async () => {
+    const { service, fetchCall } = createService(ORIGIN);
+
+    await service.fetchInBackground({ keepFetchHead: true });
+
+    expect(fetchCall()).toEqual({
+      args: ['-c', 'remote.origin.prune=true', 'fetch', '--all', '--no-prune-tags', '--no-write-fetch-head'],
+      cwd: '/repo',
+      env: {
+        GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GCM_INTERACTIVE: 'never',
+        SSH_ASKPASS: '', SSH_ASKPASS_REQUIRE: 'never',
+      },
+      detachFromTerminal: true,
+    });
+  });
+
+  it('omits the FETCH_HEAD option for a git that lacks it', async () => {
+    const { service, fetchCall } = createService('');
+    await service.fetchInBackground({ keepFetchHead: false });
+    expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags']);
+  });
+
+  it('does not fetch when a remote that writes local refs cannot be configured', async () => {
+    const { service, fetchCall } = createService('remote.a=b.fetch\n+refs/*:refs/*\0');
+    expect(await service.fetchInBackground({ keepFetchHead: true })).toEqual(ok({ changed: false }));
+    expect(fetchCall()).toBeUndefined();
+  });
+
+  it.each([
+    ['ordinary submodules', ok({ stdout: ORIGIN, stderr: '' }), false],
+    ['a submodule that writes local tags', ok({ stdout: ORIGIN + TAGS, stderr: '' }), true],
+    ['unreadable submodules', err(new GitError('No url found', 'COMMAND_FAILED')), true],
+  ])('with %s, leaves submodules out: %s', async (_case, submodules, leftOut) => {
+    const { service, fetchCall } = createService(ORIGIN, submodules);
+    await service.fetchInBackground({ keepFetchHead: true });
+    expect(fetchCall()?.args.includes('--no-recurse-submodules')).toBe(leftOut);
+  });
+
+  it.each([
+    ['', false],
+    ['From example.com:a/b\n   1111111..2222222  main -> origin/main\n', true],
+  ])('reads whether anything changed from what git reported: %j', async (stderr, changed) => {
+    const service = new GitBranchService('/repo', mockLog);
+    vi.spyOn(service['executor'], 'execute').mockResolvedValue(ok({ stdout: '', stderr }));
+    expect(await service.fetchInBackground({ keepFetchHead: true })).toEqual(ok({ changed }));
   });
 });

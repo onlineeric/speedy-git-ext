@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-20**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-22**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -30,7 +30,8 @@ src/
 │                                 #   repo identities, the watcher hub, the activity registry, the diff-service map
 ├── GraphTabRegistry.ts           # The open graph tabs and their most-recently-active order (monotonic counter)
 ├── RepoActivityRegistry.ts       # Which working trees have an operation running, and which tab started it.
-│                                 #   A coarse mirror for the peer notice — never a lock
+│                                 #   A coarse mirror for the peer notice — never a lock. isStoreBusy (any worktree of
+│                                 #   one object store) is what makes a background fetch stand aside
 ├── GitShowContentProvider.ts     # git-show:// URI protocol for diffs; resolves the repo from the URI fragment,
 │                                 #   never from a global "current" service; `staged`/`worktree` authority sentinels
 ├── webview/                      # Backend webview subsystem (refactored from the old ~2400-line WebviewProvider)
@@ -39,7 +40,9 @@ src/
 │   ├── WebviewPanelHost.ts       # One VS Code panel: lifecycle, HTML/CSP/nonce, postMessage (held until the page is listening), visible/active state
 │   ├── WebviewRuntime.ts         # Mutable non-service state: displayed + top-level repo path, resolved identity,
 │                                 #   submodule stack, filters, fetch generation, flags, the in-flight commit
-│                                 #   controller (amend/fixup) and the cached git version read
+│                                 #   controller (amend/fixup)
+│   ├── LoadedCommits.ts          # PURE: the commits this graph has loaded, across pages: how many a refresh must reload,
+│                                 #   whether anything changed, the oldest one it must still reach
 │   ├── GitServiceRegistry.ts     # Holds repo-bound git services; atomic replacement on repo switch
 │   ├── WebviewMessageRouter.ts   # Exhaustive typed RPC dispatch + allowlisted operation telemetry middleware
 │   ├── WebviewRequestContext.ts  # Narrow per-request handler API: services, TelemetryService, getGitVersion(),
@@ -49,7 +52,8 @@ src/
 │                                 #   Seed-on-open, last-write-wins across tabs; reloadRepoLayout re-reads only
 │                                 #   the table layout on a repo switch
 │   ├── RepoDataLoader.ts         # Initial + deferred data, avatar cache hydration/enqueue, submodules, initial-load perf/error telemetry
-│   ├── RefreshCoordinator.ts     # When to load: initial/manual/auto, hidden-panel deferral, loading lifecycle
+│   ├── RefreshCoordinator.ts     # When to load: initial/manual/auto, hidden-panel deferral, loading lifecycle.
+│                                 #   RepoDataLoader drops a load that a newer one overtook
 │   ├── EditorCommandService.ts   # VS Code diff/file/compare editors, worktree folder/reveal, signature help.
 │                                 #   openMultiDiffEditor ("Open Changes") opens `vscode.changes` from multiDiffPlan
 │                                 #   findRemovableWorktree answers with the list it guarded against, so a removal
@@ -121,6 +125,8 @@ src/
 │   ├── GitWatcherHub.ts          # One watcher set per object store, ref-counted across tabs; watches the RESOLVED
 │                                 #   git dirs (so linked worktrees and submodules work), per-key debounce
 │   ├── GitRepoIdentityService.ts # Resolves+caches gitDir / commonGitDir / topLevel per repo, one spawn, coalesced
+│   ├── BackgroundFetchService.ts # Quiet fetch + prune of all remotes when a graph is opened/returned to: at most one a minute per
+│                                 #   object store; user remote operations wait (bounded) for a running one
 │   ├── GitRepoDiscoveryService.ts # Multi-root workspace scanning (the removal NOTICE lives in ExtensionController)
 │   ├── GitHubAvatarService.ts    # Stateless one-shot GitHub avatar lookup + rate-limit tracking (reset on authorization)
 │   ├── avatarCachePolicy.ts      # PURE: avatar expiry, lookup-outcome state machine, queue priority, LRU eviction (bounds/clamp live in shared/types.ts)
@@ -130,7 +136,7 @@ src/
 │   ├── WhatsNewStore.ts          # Owns the one fact the webview can't know: which entry version was last dismissed.
 │   │                             #   Dev mode always shows and records nothing — the debug host shares one globalState
 │   │                             #   with the installed extension; release records the shown ENTRY version on close
-│   ├── GitConfigService.ts       # Git config reading; getGitVersion (read once per panel through the request context)
+│   ├── GitConfigService.ts       # Git config reading; getGitVersion (read once per window, cached on ExtensionServices)
 │   └── TelemetryService.ts       # Consent-aware backend telemetry funnel; real + no-op implementations
 └── utils/
     ├── gitParsers.ts             # Parse git log lines, refs (%D), branch list, stash base (%P); classify git stderr
@@ -138,7 +144,7 @@ src/
     ├── gitQueries.ts             # Shared read-only git queries. isDirtyWorkingTree counts untracked
     │                             #   files — for `worktree remove` only; never gate rebase/pick/revert on it
     ├── gitValidation.ts          # Input validation (backend wrappers over shared/gitRefValidation)
-    ├── repoIdentity.ts           # PURE: gitDir / commonGitDir / topLevel and the three questions built on them —
+    ├── repoIdentity.ts           # PURE: gitDir / commonGitDir / topLevel and the questions built on them —
     │                             #   same working tree, same object store, submodule containment. One pathsEqual
     │                             #   rule (drive letter only on win32; POSIX paths stay case-sensitive)
     ├── graphTabRouting.ts        # PURE: every "which tab(s)?" answer — MRU return target, repository-aware SCM
@@ -150,6 +156,8 @@ src/
     ├── multiDiffPlan.ts          # PURE: "Open Changes" — a list's two sides (commit/staged/unstaged/compare) and
     │                             #   each file's original/modified side; added/deleted leave a side out, renames
     │                             #   read the old path. Same pairs a single-file click opens
+    ├── fetchRefspecs.ts          # PURE: which remotes (and submodules) fetch into local refs, and the per-remote `-c`
+    │                             #   rules that keep a background fetch from pruning or moving them
     ├── gitShowUri.ts             # PURE: the git-show: URI contract. The FRAGMENT carries the repository (plus an
     │                             #   optional cache-busting nonce for the submodule working-tree side)
     ├── debounceByKey.ts          # PURE: debounce + minimum interval, kept per key, so a storm in one repo cannot
@@ -397,6 +405,7 @@ utils/
 ├── commitRelations.ts            # Details panel Parents/Children links: children read off loaded + revealed commits,
 │                                 #   parent subjects, stash first-parent-only navigation, hash tooltip,
 │                                 #   childrenMayBeIncomplete (the generic "Some children may not be shown" note)
+├── scrollAnchor.ts               # PURE: scrollTop that keeps the top row in place when rows change above it (GraphContainer)
 ├── rowVisibility.ts              # Scroll-offset maths for revealing a row when the details panel resizes the viewport
 ├── commitVisibility.ts           # `computeCommitVisibility`: one pass over commits applying the Author/Message filters →
 │                                 #   hidden set + filter-kept set (badge-kept under "Always show badged commits", or
@@ -537,7 +546,7 @@ Multi-tab coverage is split by decision: the pure rules in `src/__tests__/repoId
 and `debounceByKey.test.ts`;
 the wiring in `ExtensionController.tabs.test.ts` (reveal vs create, SCM routing, new-tab origin, split
 editor fill, What's New, `panelOpened`, repo removal), `GraphTabRegistry.test.ts`, `ExtensionServices.test.ts`,
-`GitWatcherHub.test.ts`, `RepoActivityRegistry.test.ts`, `GitShowContentProvider.test.ts` and
+`GitWatcherHub.test.ts`, `BackgroundFetchService.test.ts`, `RepoActivityRegistry.test.ts`, `GitShowContentProvider.test.ts` and
 `refRevalidationHandlers.test.ts`. Note the repo's tests are Node-environment only — there is no
 jsdom or React testing library, so component behaviour is covered through static rendering or pure utils
 such as `peerActivityNotice`, `refExpectation` and `isOwnOperationInProgress`.

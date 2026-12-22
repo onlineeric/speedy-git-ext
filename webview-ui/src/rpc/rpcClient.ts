@@ -1,4 +1,5 @@
 import type { RequestMessage, ResponseMessage } from '@shared/messages';
+import { GitError } from '@shared/errors';
 import type { CustomAutolink } from '@shared/autolinks';
 import type { FixupCommitArgsOptions } from '@shared/fixupCommit';
 import type { RefExpectation } from '@shared/refRevalidation';
@@ -300,7 +301,7 @@ class RpcClient {
             this.pendingPush.resolve(message.payload.message);
           } else {
             store.setError(message.payload.message);
-            this.pendingPush.reject(new Error(message.payload.message));
+            this.pendingPush.reject(new GitError(message.payload.message, message.payload.errorCode));
           }
           this.pendingPush = null;
         }
@@ -486,7 +487,8 @@ class RpcClient {
         // Re-run any active working-tree compare on initial data refresh (FR-032)
         store.maybeRerunCompareForWorkingTree();
         if (message.payload.commits !== null) {
-          this.firePrefetch();
+          // The pages are already there; prefetching here would add one per refresh.
+          if (!message.payload.keepsLoadedPages) this.firePrefetch();
           this.prefetchFilterDataIfMissing();
         }
         break;

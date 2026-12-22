@@ -8,6 +8,8 @@ export interface InitialDataPayload {
   totalLoadedWithoutFilter: number;
   /** Whether more commits are available for pagination */
   hasMore: boolean;
+  /** `commits` covers every page the graph had loaded, so its paging state still applies */
+  keepsLoadedPages: boolean;
   /** Branch list */
   branches: Branch[];
   /** Stash entries */
@@ -115,7 +117,7 @@ export type RequestMessage =
   | { type: 'createFixupCommit'; payload: FixupCommitArgsOptions }
   /** Stop waiting on the running amend or fixup commit (its hooks may be slow). Ends the wait, not the hooks. */
   | { type: 'cancelCommitWait'; payload: Record<string, never> }
-  /** The installed git's version, read once per panel. Answered with `gitVersion`. */
+  /** The installed git's version, read once per window. Answered with `gitVersion`. */
   | { type: 'getGitVersion'; payload: Record<string, never> }
   | { type: 'isCommitPushed'; payload: { hash: string } }
   | { type: 'getCommitParents'; payload: { hashes: string[] } }

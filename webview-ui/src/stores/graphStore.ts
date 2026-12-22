@@ -185,6 +185,8 @@ interface GraphStore {
   hasMore: boolean;
   prefetching: boolean;
   fetchGeneration: number;
+  /** Bumped when the rows changed because the user changed a filter, never by a refresh. */
+  filteredViewGeneration: number;
   lastBatchStartIndex: number;
   /** Lifecycle of a toolbar "Go to HEAD" navigation; non-idle disables the button. */
   goToHeadState: 'idle' | 'locating' | 'loading';
@@ -688,6 +690,7 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
   hasMore: true,
   prefetching: false,
   fetchGeneration: 0,
+  filteredViewGeneration: 0,
   lastBatchStartIndex: 0,
   ...GO_TO_HEAD_RESET,
   // Monotonic across the session — never reset with the rest of the flash state,
@@ -799,8 +802,9 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
     const state = get();
     if (state.alwaysShowBadgedCommits === alwaysShowBadgedCommits) return;
     // With no Author / Message filter both visibility sets are empty either way.
-    if (hasClientSideVisibilityFilter(state.filters)) applyGraphViewChange({ alwaysShowBadgedCommits });
-    else set({ alwaysShowBadgedCommits });
+    if (hasClientSideVisibilityFilter(state.filters)) {
+      applyGraphViewChange({ alwaysShowBadgedCommits, filteredViewGeneration: state.filteredViewGeneration + 1 });
+    } else set({ alwaysShowBadgedCommits });
   },
   // Merge, never replace: the background refresh queue posts avatars in small
   // batches as they resolve, and each batch must leave earlier ones in place.
@@ -833,6 +837,7 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
       hasMore: true,
       prefetching: false,
       fetchGeneration: get().fetchGeneration + 1,
+      filteredViewGeneration: get().filteredViewGeneration + 1,
       lastBatchStartIndex: 0,
       ...GO_TO_HEAD_RESET,
       totalLoadedWithoutFilter: null,
@@ -1489,6 +1494,7 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
     set({
       ...view,
       fetchGeneration: get().fetchGeneration + 1,
+      filteredViewGeneration: get().filteredViewGeneration + 1,
       consecutiveEmptyBatches: 0,
       filteredOutCount: 0,
       showGapIndicator: false,
@@ -1622,7 +1628,8 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
       // dedicated messages are the single source of truth; store defaults cover the
       // first load.
       ...view,
-      hasMore: payload.hasMore,
+      // An unchanged list keeps its own answer: a page dropped as stale is still to be loaded.
+      hasMore: payload.hasMore || (payload.commits === null && state.hasMore),
       loading: false,
       ...(state.pendingUserSettings
         ? {
@@ -1632,11 +1639,10 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
           }
         : {}),
       isRefreshing: false,
-      // Reset pagination state when new commits arrive
+      // New commits: paging starts over, unless they cover every page already loaded
       ...(payload.commits !== null ? {
         prefetching: false,
         fetchGeneration: state.fetchGeneration + 1,
-        lastBatchStartIndex: 0,
         totalLoadedWithoutFilter: payload.totalLoadedWithoutFilter || null,
         pendingCommitCheckout: null,
         signatureCache: retainByHash(state.signatureCache, newHashSet),
@@ -1647,11 +1653,11 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
         containingBranchesCache: new Map(),
         hoveredCommitHash: null,
         tooltipAnchorRect: null,
-        consecutiveEmptyBatches: 0,
-        filteredOutCount: 0,
-        showGapIndicator: false,
+        ...(payload.keepsLoadedPages
+          ? { lastBatchStartIndex: Math.min(state.lastBatchStartIndex, commits.length) }
+          : { lastBatchStartIndex: 0, consecutiveEmptyBatches: 0, filteredOutCount: 0, showGapIndicator: false }),
       } : {
-        totalLoadedWithoutFilter: payload.totalLoadedWithoutFilter || state.totalLoadedWithoutFilter,
+        totalLoadedWithoutFilter: state.totalLoadedWithoutFilter ?? (payload.totalLoadedWithoutFilter || null),
       }),
       selectedCommit: selectedCommitIndex >= 0 ? selectedCommit : undefined,
       selectedCommitIndex,

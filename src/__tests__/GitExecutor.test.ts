@@ -1,3 +1,6 @@
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { LogOutputChannel } from 'vscode';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { GitExecutor } from '../services/GitExecutor.js';
@@ -30,6 +33,26 @@ describe('GitExecutor editor default', () => {
 
     expect(result.success).toBe(true);
     if (result.success) expect(result.value.stdout.trim()).toBe('my-editor.sh');
+  });
+});
+
+describe('GitExecutor terminal', () => {
+  // `code .` from a shell leaves the extension host on that terminal, where ssh would prompt.
+  it.skipIf(process.platform !== 'linux')('starts a new session only when asked to', async () => {
+    const executor = new GitExecutor(mockLog);
+    const sessionOf = async (detachFromTerminal?: boolean) => {
+      const result = await executor.execute({
+        args: ['-c', 'alias.session=!ps -o sid= -p $$', 'session'],
+        cwd: process.cwd(),
+        detachFromTerminal,
+      });
+      if (!result.success) throw result.error;
+      return result.value.stdout.trim();
+    };
+
+    const inherited = await sessionOf();
+    expect(await sessionOf()).toBe(inherited);
+    expect(await sessionOf(true)).not.toBe(inherited);
   });
 });
 
@@ -93,6 +116,26 @@ describe('GitExecutor timeout', () => {
       expect(result.error.code).toBe('TIMEOUT');
       expect(result.error.message).toContain('after 1 seconds');
       expect(result.error.message).toContain('speedyGit.git.timeoutSeconds');
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('stops the children of a detached command too', async () => {
+    setGitCommandTimeoutSeconds(1);
+    const directory = mkdtempSync(join(tmpdir(), 'speedy-git-executor-'));
+    const marker = join(directory, 'child-survived');
+    try {
+      const result = await new GitExecutor(mockLog).execute({
+        args: ['-c', 'alias.slow=!(sleep 2; touch "$MARKER") & wait', 'slow'],
+        cwd: process.cwd(),
+        env: { MARKER: marker },
+        detachFromTerminal: true,
+      });
+      expect(!result.success && result.error.code).toBe('TIMEOUT');
+
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      expect(existsSync(marker)).toBe(false);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
     }
   });
 

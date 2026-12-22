@@ -13,14 +13,14 @@ describe('WebviewRuntime', () => {
   it('resets repo-scoped state when services are rebound', () => {
     const runtime = new WebviewRuntime('/repo-a');
     runtime.initialLoadSent = true;
-    runtime.lastCommitFingerprint = 'fingerprint';
+    runtime.loadedCommits.replace({}, [{ hash: 'aaa1111', refs: [] } as never]);
     runtime.currentFilters = { branches: ['main'], maxCount: 250 };
 
     runtime.resetRepoScopedState('/repo-b');
 
     expect(runtime.currentRepoPath).toBe('/repo-b');
     expect(runtime.initialLoadSent).toBe(false);
-    expect(runtime.lastCommitFingerprint).toBe('');
+    expect(runtime.loadedCommits.count({})).toBe(0);
     expect(runtime.currentFilters).toEqual({ branches: ['main'], maxCount: 250 });
   });
 

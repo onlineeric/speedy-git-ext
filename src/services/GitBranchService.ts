@@ -5,10 +5,28 @@ import { validateLocalBranchName, validateRefName } from '../utils/gitValidation
 import { mapWorktreeConflictError } from '../utils/worktreeErrors.js';
 import { gitErrorDetail, isConflictStderr } from '../utils/gitParsers.js';
 import type { MergeState } from '../../shared/types.js';
+import {
+  FETCH_REFSPEC_CONFIG_ARGS, SUBMODULE_FETCH_REFSPEC_ARGS, parseLocalDestinations, safeFetchAllConfig,
+} from '../utils/fetchRefspecs.js';
 
 function isBranchNotFullyMerged(stderr: string | undefined): boolean {
   return stderr?.includes('is not fully merged') ?? false;
 }
+
+/**
+ * Turns off every way git can ask for credentials: the terminal, an askpass
+ * program (empty also stops the fallback to `core.askPass`), Git Credential
+ * Manager's window, and ssh's askpass (`SSH_ASKPASS` for OpenSSH before 8.4,
+ * which ignores `SSH_ASKPASS_REQUIRE`). ssh also asks on the terminal itself, so
+ * this goes with `detachFromTerminal`. Stored credentials still work.
+ */
+const NO_PROMPT_ENV: Record<string, string> = {
+  GIT_TERMINAL_PROMPT: '0',
+  GIT_ASKPASS: '',
+  GCM_INTERACTIVE: 'never',
+  SSH_ASKPASS: '',
+  SSH_ASKPASS_REQUIRE: 'never',
+};
 
 export function isCheckoutConflict(error: GitError): boolean {
   return gitErrorDetail(error).includes('would be overwritten by checkout');
@@ -111,6 +129,53 @@ export class GitBranchService {
     }
 
     return ok('Fetch completed');
+  }
+
+  /**
+   * Fetch every remote when nobody asked for it, so it must cost the user nothing:
+   * git fails instead of asking for credentials, no local tag or branch is pruned
+   * or moved, and `FETCH_HEAD` still names what the user last fetched
+   * (`keepFetchHead`, which needs `canFetchKeepingFetchHead`).
+   *
+   * `changed` is false when git reported nothing, which is how it says every ref
+   * was already up to date.
+   */
+  async fetchInBackground(options: { keepFetchHead: boolean }): Promise<Result<{ changed: boolean }>> {
+    const [refspecs, submodulesAreSafe] = await Promise.all([
+      this.executor.execute({ args: FETCH_REFSPEC_CONFIG_ARGS, cwd: this.workspacePath }),
+      this.submodulesFetchOnlyRemoteRefs(),
+    ]);
+    // Git also exits non-zero when no remote has a refspec: nothing is stored.
+    const config = safeFetchAllConfig(parseLocalDestinations(refspecs.success ? refspecs.value.stdout : ''));
+    if (!config) {
+      this.log.info('Background fetch skipped: a remote that writes local refs cannot be left out');
+      return ok({ changed: false });
+    }
+    this.log.info('Fetch remote: all (background)');
+
+    // `--no-prune-tags`: with `fetch.pruneTags` set, pruning deletes every unpushed tag.
+    const args = [...config, 'fetch', '--all', '--no-prune-tags'];
+    if (!submodulesAreSafe) args.push('--no-recurse-submodules');
+    if (options.keepFetchHead) args.push('--no-write-fetch-head');
+
+    const result = await this.executor.execute({
+      args,
+      cwd: this.workspacePath,
+      env: NO_PROMPT_ENV,
+      detachFromTerminal: true,
+    });
+    return result.success ? ok({ changed: result.value.stderr.trim() !== '' }) : result;
+  }
+
+  /**
+   * Git fetches a submodule along with its parent and passes the parent's pruning on,
+   * over the submodule's own settings. So one unusual refspec there means leaving the
+   * submodules out. An unreadable submodule counts as unusual.
+   */
+  private async submodulesFetchOnlyRemoteRefs(): Promise<boolean> {
+    const result = await this.executor.execute({ args: SUBMODULE_FETCH_REFSPEC_ARGS, cwd: this.workspacePath });
+    if (!result.success) return false;
+    return [...parseLocalDestinations(result.value.stdout).values()].every((destinations) => destinations.length === 0);
   }
 
   async fastForwardFromRemote(remote: string, branch: string, setUpstream?: boolean): Promise<Result<string>> {

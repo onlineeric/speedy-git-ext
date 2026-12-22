@@ -27,8 +27,9 @@ export async function revalidateRef(
 
 /**
  * Post the refusal and answer `true` when the handler must stop. One line at
- * each of the five call sites, ahead of the mutation and after the operation
- * guard.
+ * each call site, ahead of the mutation and after the operation guard. Push is
+ * the exception: its dialog waits for a `pushResult`, so it answers with
+ * `pushFailure` instead.
  *
  * Variadic because an action can have more than one movable end — a rebase
  * revalidates the onto ref *and* HEAD. The reads are issued together, but the
