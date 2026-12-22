@@ -104,6 +104,9 @@ export class RepoDataLoader {
   private loggedGitHubRepoState: 'none' | 'unavailable' | 'enabled' = 'none';
   /** Last `avatarUrls` payload posted, so an auto-refresh can skip an identical one. */
   private lastAvatarUrlsSignature: string | null = null;
+  /** Bumped by every load, so one overtaken by a newer load posts nothing: its answer is older. */
+  private loadSequence = 0;
+  private deferredLoadSequence = 0;
   /** Bumped on every repo switch, so an in-flight resolution can tell it is stale. */
   private repoGeneration = 0;
 
@@ -126,6 +129,9 @@ export class RepoDataLoader {
     const { log, runtime } = this.deps;
     const loadLabel = isAutoRefresh ? 'auto-refresh' : runtime.initialLoadSent ? 'refresh' : 'initial';
     log.info(`Loading repo data (${loadLabel})`);
+    this.loadSequence += 1;
+    const sequence = this.loadSequence;
+    const generation = runtime.fetchGeneration;
 
     if (!isAutoRefresh && runtime.initialLoadSent) {
       this.refreshVSCodeSourceControl();
@@ -180,6 +186,12 @@ export class RepoDataLoader {
       currentServices.gitLogService.getCommits({ ...effectiveFilters, maxCount: batchSize }),
       currentServices.gitLogService.getBranches(),
     ]);
+
+    // A newer load, or a repo switch (which always starts one), answers instead.
+    if (sequence !== this.loadSequence || generation !== runtime.fetchGeneration) {
+      log.debug(`Dropped overtaken load (${loadLabel})`);
+      return;
+    }
 
     // Untracked-path failures (FR-014): area + standardized code only.
     const reportLoadError = isAutoRefresh
@@ -256,6 +268,10 @@ export class RepoDataLoader {
   }
 
   async sendDeferredRepoData(generation: number, reportTelemetryErrors = true): Promise<void> {
+    this.deferredLoadSequence += 1;
+    const sequence = this.deferredLoadSequence;
+    const isOvertaken = () =>
+      sequence !== this.deferredLoadSequence || generation !== this.deps.runtime.fetchGeneration;
     const services = this.deps.services.current();
     const [
       uncommittedSettled,
@@ -275,7 +291,7 @@ export class RepoDataLoader {
       services.gitTagService.getTagMetadata(),
     ]);
 
-    if (generation !== this.deps.runtime.fetchGeneration) return;
+    if (isOvertaken()) return;
 
     const errors: string[] = [];
     // Untracked-path failures (FR-014): area + standardized code only.
@@ -325,18 +341,18 @@ export class RepoDataLoader {
 
     const currentServices = this.deps.services.current();
     const cherryPickStateResult = currentServices.gitCherryPickService.getCherryPickState();
-    if (generation !== this.deps.runtime.fetchGeneration) return;
+    if (isOvertaken()) return;
     if (cherryPickStateResult.success) {
       this.deps.postMessage({ type: 'cherryPickState', payload: { state: cherryPickStateResult.value } });
     }
 
     const rebaseStateResult = currentServices.gitRebaseService.getRebaseState();
-    if (generation !== this.deps.runtime.fetchGeneration) return;
+    if (isOvertaken()) return;
     if (rebaseStateResult.success) {
       let conflictInfo = rebaseStateResult.value.conflictInfo ?? undefined;
       if (rebaseStateResult.value.state === 'in-progress') {
         const conflictResult = await currentServices.gitRebaseService.getConflictInfo();
-        if (generation !== this.deps.runtime.fetchGeneration) return;
+        if (isOvertaken()) return;
         conflictInfo = conflictResult.success ? conflictResult.value : conflictInfo;
       }
       this.deps.postMessage({

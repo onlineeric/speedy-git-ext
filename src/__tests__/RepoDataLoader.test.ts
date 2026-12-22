@@ -224,4 +224,37 @@ describe('RepoDataLoader', () => {
 
     expect(services.current().gitSubmoduleService.getSubmodules).not.toHaveBeenCalled();
   });
+
+  it('drops a load that a newer one overtook, so an older answer never replaces it', async () => {
+    const { dataLoader, gitLogService, postMessage } = createLoaderFixture();
+    const answer = (hash: string) => ({
+      success: true,
+      value: { commits: [makeCommit(hash)], totalLoadedWithoutFilter: 1 },
+    });
+    let finishOldLoad!: (value: unknown) => void;
+    gitLogService.getCommits
+      .mockReturnValueOnce(new Promise((resolve) => { finishOldLoad = resolve; }))
+      .mockResolvedValueOnce(answer('new2222'));
+
+    const oldLoad = dataLoader.sendInitialData(undefined, true);
+    await dataLoader.sendInitialData();
+    finishOldLoad(answer('old1111'));
+    await oldLoad;
+
+    const posted = postMessage.mock.calls
+      .map(([message]) => message)
+      .filter((message) => message.type === 'initialData')
+      .map((message) => message.payload.commits[0].hash);
+    expect(posted).toEqual(['new2222']);
+  });
+
+  it('drops a load of the previous repository after a switch', async () => {
+    const { dataLoader, runtime, postMessage } = createLoaderFixture();
+
+    const load = dataLoader.sendInitialData();
+    runtime.beginNavigation();
+    await load;
+
+    expect(postMessage).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'initialData' }));
+  });
 });

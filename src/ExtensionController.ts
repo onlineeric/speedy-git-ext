@@ -111,6 +111,7 @@ export class ExtensionController {
     this.initRepoDiscovery();
     this.registerSettingsListener();
     this.registerSplitEditorFill();
+    this.registerFetchOnWindowFocus();
   }
 
   private initRepoDiscovery() {
@@ -236,6 +237,35 @@ export class ExtensionController {
   }
 
   /**
+   * Coming back to VS Code is when the remote most likely moved: a pull request
+   * merged in the browser, a push from another machine.
+   */
+  private registerFetchOnWindowFocus() {
+    let wasFocused = vscode.window.state.focused;
+    this.context.subscriptions.push(
+      vscode.window.onDidChangeWindowState(({ focused }) => {
+        const gainedFocus = focused && !wasFocused;
+        wasFocused = focused;
+        if (!gainedFocus) return;
+        for (const tab of this.registry.all()) {
+          if (tab.visible) this.fetchInBackground(tab);
+        }
+      }),
+    );
+  }
+
+  /** Bring a graph's remote branches up to date behind what it already shows. */
+  private fetchInBackground(tab: GraphTab): void {
+    void this.shared.backgroundFetch.request(tab.displayedRepoPath);
+  }
+
+  /** Return to an open graph. Fetches explicitly, as revealing the focused graph fires no event. */
+  private revealTab(tab: GraphTab): void {
+    tab.reveal();
+    this.fetchInBackground(tab);
+  }
+
+  /**
    * Make "Split Editor Right" on a graph mean "open another graph beside this
    * one", which is what splitting any other editor does.
    *
@@ -292,8 +322,8 @@ export class ExtensionController {
    * Ordinary Open: return to the most recently active graph, creating one only
    * when none is open.
    *
-   * A reveal is *only* a reveal — no reload, no retarget, and no `panelOpened`
-   * telemetry, which is counted on creation alone.
+   * A reveal reloads and retargets nothing and sends no `panelOpened`, which is
+   * counted on creation alone. It only asks for a background fetch.
    */
   async showGraph(trigger: unknown = 'command'): Promise<void> {
     // The command is invocable by anyone, so its argument is never trusted to
@@ -304,7 +334,7 @@ export class ExtensionController {
 
     const target = this.mostRecentlyActiveTab();
     if (target) {
-      target.reveal();
+      this.revealTab(target);
       return;
     }
 
@@ -330,8 +360,9 @@ export class ExtensionController {
     this.shared.repoDiscovery.setActiveRepo(repoPath);
 
     const target = pickRepoTarget(this.registry.snapshots(), repoPath);
-    if (target) {
-      this.registry.get(target.id)?.reveal();
+    const openTab = target && this.registry.get(target.id);
+    if (openTab) {
+      this.revealTab(openTab);
       return;
     }
 
@@ -392,6 +423,8 @@ export class ExtensionController {
     trigger: PanelOpenedTrigger,
   ): Promise<GraphTab> {
     const id = randomUUID();
+    // The panel reports itself active while it is being created, before its first load.
+    let isOpen = false;
     const tab = new GraphTab({
       id,
       shared: this.shared,
@@ -402,12 +435,16 @@ export class ExtensionController {
         this.registry.get(disposedId)?.dispose();
         this.registry.remove(disposedId);
       },
-      onActivated: (activatedId) => this.registry.markActivated(activatedId),
+      onActivated: (activatedId) => {
+        this.registry.markActivated(activatedId);
+        if (isOpen) this.fetchInBackground(tab);
+      },
       openNewGraphTab: (origin) => {
         void this.openNewGraphTab('toolbarButton', origin);
       },
       onDisplayedRepoChanged: (changed) => {
         void this.subscribeWatcher(changed);
+        this.fetchInBackground(changed);
       },
       setSavedDefaultRepo: (path) => this.shared.repoDiscovery.setActiveRepo(path),
     });
@@ -416,6 +453,8 @@ export class ExtensionController {
     this.log.info(`Showing git graph (${this.registry.count()} open)`);
     await tab.open();
     await this.subscribeWatcher(tab);
+    isOpen = true;
+    this.fetchInBackground(tab);
 
     // The bucket is the count AFTER this tab registered, so the first graph of
     // a session reports '1'. A reveal is never a `panelOpened`.

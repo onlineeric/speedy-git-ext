@@ -49,6 +49,8 @@ vi.mock('vscode', () => {
         return item;
       }),
       onDidChangeActiveTextEditor: vi.fn(() => ({ dispose: vi.fn() })),
+      state: { focused: true },
+      onDidChangeWindowState: vi.fn(() => ({ dispose: vi.fn() })),
       showInformationMessage: vi.fn(),
       showErrorMessage: vi.fn(),
       // Read at construction for the split-editor fill; never fired here.

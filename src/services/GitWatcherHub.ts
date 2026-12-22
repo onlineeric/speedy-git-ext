@@ -183,7 +183,7 @@ export class GitWatcherHub implements vscode.Disposable {
     const rootPath: string | undefined = repo?.rootUri?.fsPath;
     if (!rootPath || this.repoSubscriptions.has(rootPath)) return;
     this.repoSubscriptions.set(rootPath, repo.state.onDidChange(() => {
-      void this.emitForRepoPath(rootPath);
+      void this.notifyRepoChanged(rootPath);
     }));
   }
 
@@ -195,7 +195,11 @@ export class GitWatcherHub implements vscode.Disposable {
     this.repoSubscriptions.delete(rootPath);
   }
 
-  private async emitForRepoPath(repoPath: string): Promise<void> {
+  /**
+   * Report a change to `repoPath` that is known by other means than a watcher.
+   * Debounced with the watchers' own events, so one change is one refresh.
+   */
+  async notifyRepoChanged(repoPath: string): Promise<void> {
     // `peek` and `resolve` each normalize the path themselves, so it is passed
     // through as given rather than normalized here as well.
     let identity = this.identities.peek(repoPath);

@@ -3,7 +3,8 @@ import type { GraphFilters } from '../../shared/types.js';
 import type { RepoDataLoader } from './RepoDataLoader.js';
 
 export class RefreshCoordinator {
-  private isRefreshing = false;
+  /** A count, not a flag: a reload may start while another load is still running. */
+  private runningRefreshes = 0;
   private pendingRefresh = false;
   private deferredRefresh = false;
   private isPanelVisible = false;
@@ -31,7 +32,7 @@ export class RefreshCoordinator {
       this.deferredRefresh = true;
       return;
     }
-    if (this.isRefreshing) {
+    if (this.runningRefreshes > 0) {
       this.log.info('Auto-refresh queued (already refreshing)');
       this.pendingRefresh = true;
       return;
@@ -41,12 +42,12 @@ export class RefreshCoordinator {
   }
 
   private async runRefresh(run: () => Promise<void>): Promise<void> {
-    this.isRefreshing = true;
+    this.runningRefreshes += 1;
     try {
       await run();
     } finally {
-      this.isRefreshing = false;
-      if (this.pendingRefresh) {
+      this.runningRefreshes -= 1;
+      if (this.runningRefreshes === 0 && this.pendingRefresh) {
         this.pendingRefresh = false;
         void this.triggerAutoRefresh();
       }

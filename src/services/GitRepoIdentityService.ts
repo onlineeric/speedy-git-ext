@@ -71,11 +71,11 @@ export class GitRepoIdentityService {
       return err(new GitError(`git rev-parse returned no git directory for ${key}`, 'PARSE_ERROR'));
     }
 
-    // `--git-common-dir` may answer a RELATIVE path (`.` for a plain repo), and
-    // it is relative to the git dir — not to cwd.
-    const commonGitDir = path.isAbsolute(rawCommonDir)
-      ? normalizeRepoPath(rawCommonDir)
-      : normalizeRepoPath(path.resolve(gitDir, rawCommonDir || '.'));
+    // `--git-common-dir` is absolute only for a linked worktree, whose common dir
+    // is elsewhere. Otherwise it is the git dir itself, spelled relative to CWD
+    // (`.git`, `../.git`, or `.` when bare). Resolving that against the git dir
+    // gave `<repo>/.git/.git`, so nothing watched the refs from 5.17.0 to 5.26.1.
+    const commonGitDir = normalizeRepoPath(path.isAbsolute(rawCommonDir) ? rawCommonDir : gitDir);
 
     const identity: RepoIdentity = {
       repoPath: key,

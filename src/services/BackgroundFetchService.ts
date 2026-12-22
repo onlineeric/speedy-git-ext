@@ -1,0 +1,81 @@
+import type { LogOutputChannel } from 'vscode';
+import type { Result } from '../../shared/errors.js';
+import type { GitRepoIdentityService } from './GitRepoIdentityService.js';
+
+/** At most one background fetch per object store in this window of time. */
+export const BACKGROUND_FETCH_MIN_INTERVAL_MS = 60_000;
+
+/** How long a user's own remote operation waits for a background fetch before going ahead anyway. */
+export const BACKGROUND_FETCH_MAX_WAIT_MS = 10_000;
+
+export interface BackgroundFetchDependencies {
+  readonly log: LogOutputChannel;
+  readonly identities: Pick<GitRepoIdentityService, 'resolve' | 'peek'>;
+  /** Whether a graph is running an operation on this working tree right now. */
+  readonly isBusy: (gitDir: string) => boolean;
+  /** Must never prompt: nobody asked for this fetch. */
+  readonly fetch: (repoPath: string) => Promise<Result<string>>;
+  /** Wakes the graphs showing this repository. */
+  readonly onFetched: (repoPath: string) => void;
+}
+
+/**
+ * Keeps remote branches current without a click: fetches when the user opens or
+ * returns to a graph, never on a timer (`git.autofetch` already covers that).
+ *
+ * Extension-wide and keyed by object store, because a repo, its linked worktrees
+ * and every tab on them share one set of remote refs. The interval runs from the
+ * last *attempt*, so an unreachable remote is not retried on every focus change.
+ */
+export class BackgroundFetchService {
+  private readonly lastStartedAt = new Map<string, number>();
+  private readonly running = new Map<string, Promise<void>>();
+
+  constructor(private readonly deps: BackgroundFetchDependencies) {}
+
+  /** Fetch unless this repository was fetched recently or is busy. Never rejects. */
+  async request(repoPath: string): Promise<void> {
+    const resolved = await this.deps.identities.resolve(repoPath);
+    if (!resolved.success) return;
+
+    const { commonGitDir, gitDir } = resolved.value;
+    const lastStartedAt = this.lastStartedAt.get(commonGitDir);
+    if (lastStartedAt !== undefined && Date.now() - lastStartedAt < BACKGROUND_FETCH_MIN_INTERVAL_MS) return;
+    // `running` outlives the interval when the remote is slow and the timeout is long or off.
+    if (this.running.has(commonGitDir) || this.deps.isBusy(gitDir)) return;
+
+    this.lastStartedAt.set(commonGitDir, Date.now());
+    const run = this.run(repoPath).finally(() => this.running.delete(commonGitDir));
+    this.running.set(commonGitDir, run);
+    await run;
+  }
+
+  /**
+   * Let a running background fetch finish before a user's own remote operation:
+   * two git processes updating the same remote refs fail with "cannot lock ref",
+   * and that error would land on the one the user asked for.
+   */
+  async waitUntilIdle(repoPath: string): Promise<void> {
+    const identity = this.deps.identities.peek(repoPath);
+    const run = identity && this.running.get(identity.commonGitDir);
+    if (!run) return;
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const maxWait = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, BACKGROUND_FETCH_MAX_WAIT_MS);
+    });
+    await Promise.race([run, maxWait]);
+    clearTimeout(timer);
+  }
+
+  private async run(repoPath: string): Promise<void> {
+    try {
+      const result = await this.deps.fetch(repoPath);
+      if (!result.success) this.deps.log.info(`Background fetch failed: ${result.error.message}`);
+      // Even after a failure: with several remotes, the reachable ones were updated.
+      this.deps.onFetched(repoPath);
+    } catch (error) {
+      this.deps.log.warn(`Background fetch failed unexpectedly: ${error}`);
+    }
+  }
+}

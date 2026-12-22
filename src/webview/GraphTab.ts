@@ -109,6 +109,10 @@ export class GraphTab {
     return this.runtime.currentRepoPath;
   }
 
+  get visible(): boolean {
+    return this.panelHost.visible;
+  }
+
   /** `undefined` while hidden — the caller falls back to `ViewColumn.Active`. */
   get viewColumn(): vscode.ViewColumn | undefined {
     return this.panelHost.viewColumn;
@@ -331,6 +335,7 @@ export class GraphTab {
       openNewGraphTab: () => this.options.openNewGraphTab(this),
       beginRepoActivity: (operation: TrackedOperation) =>
         this.shared.activity.begin(this.runtime.identity?.gitDir ?? '', this.options.id, operation),
+      waitForBackgroundFetch: () => this.shared.backgroundFetch.waitUntilIdle(this.runtime.currentRepoPath),
       sendRepoList: () => this.sendRepoList(),
       sendSettingsData: (settings) => this.sendSettingsData(settings),
       markWhatsNewShown: (entryVersion) => this.shared.whatsNew.markShown(entryVersion),

@@ -373,3 +373,20 @@ describe('GitBranchService.checkout', () => {
     expect(execute).not.toHaveBeenCalled();
   });
 });
+
+describe('GitBranchService.fetch', () => {
+  it('turns off every credential prompt for a silent fetch only', async () => {
+    const service = new GitBranchService('/repo', mockLog);
+    const execute = vi.spyOn(service['executor'], 'execute').mockResolvedValue(ok({ stdout: '', stderr: '' }));
+
+    await service.fetch(undefined, true, { silent: true });
+    await service.fetch(undefined, true);
+
+    expect(execute.mock.calls[0][0]).toEqual({
+      args: ['fetch', '--all', '--prune'],
+      cwd: '/repo',
+      env: { GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GCM_INTERACTIVE: 'never', SSH_ASKPASS_REQUIRE: 'never' },
+    });
+    expect(execute.mock.calls[1][0]).toEqual({ args: ['fetch', '--all', '--prune'], cwd: '/repo' });
+  });
+});

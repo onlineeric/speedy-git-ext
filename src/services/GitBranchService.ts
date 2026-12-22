@@ -10,6 +10,18 @@ function isBranchNotFullyMerged(stderr: string | undefined): boolean {
   return stderr?.includes('is not fully merged') ?? false;
 }
 
+/**
+ * Turns off every way git can ask for credentials: the terminal, an askpass
+ * program (empty also stops the fallback to `core.askPass`), Git Credential
+ * Manager's window, and ssh's askpass. Stored credentials still work.
+ */
+const NO_PROMPT_ENV: Record<string, string> = {
+  GIT_TERMINAL_PROMPT: '0',
+  GIT_ASKPASS: '',
+  GCM_INTERACTIVE: 'never',
+  SSH_ASKPASS_REQUIRE: 'never',
+};
+
 export function isCheckoutConflict(error: GitError): boolean {
   return gitErrorDetail(error).includes('would be overwritten by checkout');
 }
@@ -82,8 +94,9 @@ export class GitBranchService {
     return ok(`Checked out commit ${hash}`);
   }
 
-  async fetch(remote?: string, prune?: boolean): Promise<Result<string>> {
-    this.log.info(`Fetch remote: ${remote ?? 'all'}${prune ? ' (prune)' : ''}`);
+  /** `silent` is for a fetch nobody asked for: git fails instead of asking for credentials. */
+  async fetch(remote?: string, prune?: boolean, options: { silent?: boolean } = {}): Promise<Result<string>> {
+    this.log.info(`Fetch remote: ${remote ?? 'all'}${prune ? ' (prune)' : ''}${options.silent ? ' (background)' : ''}`);
     if (remote) {
       const remoteCheck = validateRefName(remote);
       if (!remoteCheck.success) return remoteCheck;
@@ -104,6 +117,7 @@ export class GitBranchService {
     const result = await this.executor.execute({
       args,
       cwd: this.workspacePath,
+      ...(options.silent && { env: NO_PROMPT_ENV }),
     });
 
     if (!result.success) {

@@ -2,6 +2,8 @@ import * as vscode from 'vscode';
 import type { ResponseMessage } from '../shared/messages.js';
 import { AvatarCacheStore } from './services/AvatarCacheStore.js';
 import { AvatarRefreshQueue } from './services/AvatarRefreshQueue.js';
+import { BackgroundFetchService } from './services/BackgroundFetchService.js';
+import { GitBranchService } from './services/GitBranchService.js';
 import { GitDiffService } from './services/GitDiffService.js';
 import { GitHubAuthService, type AvatarAuthChange } from './services/GitHubAuthService.js';
 import { GitHubAvatarService } from './services/GitHubAvatarService.js';
@@ -33,6 +35,7 @@ export class ExtensionServices implements vscode.Disposable {
   readonly identities: GitRepoIdentityService;
   readonly watcherHub: GitWatcherHub;
   readonly activity: RepoActivityRegistry;
+  readonly backgroundFetch: BackgroundFetchService;
 
   /**
    * Whether any graph has already been offered this version's release notes in
@@ -62,6 +65,13 @@ export class ExtensionServices implements vscode.Disposable {
     this.identities = new GitRepoIdentityService(log);
     this.watcherHub = new GitWatcherHub(log, this.identities);
     this.activity = new RepoActivityRegistry();
+    this.backgroundFetch = new BackgroundFetchService({
+      log,
+      identities: this.identities,
+      isBusy: (gitDir) => this.activity.isBusy(gitDir),
+      fetch: (repoPath) => new GitBranchService(repoPath, log).fetch(undefined, true, { silent: true }),
+      onFetched: (repoPath) => void this.watcherHub.notifyRepoChanged(repoPath),
+    });
     this.whatsNew = new WhatsNewStore(context, log);
 
     this.avatarCache = new AvatarCacheStore(context, log);

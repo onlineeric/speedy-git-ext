@@ -45,4 +45,28 @@ describe('RefreshCoordinator', () => {
       expect(dataLoader.sendInitialData).toHaveBeenCalledTimes(2);
     });
   });
+
+  it('holds an auto-refresh until every overlapping reload has finished', async () => {
+    const finish: Array<() => void> = [];
+    const dataLoader = {
+      sendInitialData: vi.fn(() => new Promise<void>((resolve) => { finish.push(resolve); })),
+    };
+    const coordinator = new RefreshCoordinator(
+      { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } as never,
+      dataLoader as never,
+    );
+    coordinator.setPanelVisible(true);
+
+    const first = coordinator.reload();
+    const second = coordinator.reload();
+    await coordinator.triggerAutoRefresh();
+
+    finish[0]();
+    await first;
+    expect(dataLoader.sendInitialData).toHaveBeenCalledTimes(2);
+
+    finish[1]();
+    await second;
+    expect(dataLoader.sendInitialData).toHaveBeenCalledTimes(3);
+  });
 });

@@ -31,6 +31,8 @@ const tabState = vi.hoisted(() => ({
   repos: [] as Array<{ path: string; name: string; displayName: string }>,
   activeRepoPath: '',
   repoListListener: undefined as (() => void) | undefined,
+  backgroundFetch: vi.fn().mockResolvedValue(undefined),
+  windowStateListener: undefined as ((state: { focused: boolean }) => void) | undefined,
 }));
 
 vi.mock('../webview/GraphTab.js', () => ({
@@ -69,6 +71,7 @@ vi.mock('../webview/GraphTab.js', () => ({
       this.displayedRepoPath = options.initialRepoPath;
       tabState.created.push(this as never);
     }
+    visible = true;
     get viewColumn() { return this.options.viewColumn; }
     snapshot(lastActiveSeq: number) {
       return {
@@ -101,6 +104,7 @@ vi.mock('../ExtensionServices.js', () => ({
       watch: vi.fn().mockResolvedValue({ dispose: vi.fn() }),
     };
     activity = { onDidChange: vi.fn(() => ({ dispose: vi.fn() })) };
+    backgroundFetch = { request: tabState.backgroundFetch };
     connectTabs = vi.fn();
     resolveDiffService = vi.fn();
     dispose = vi.fn();
@@ -177,6 +181,11 @@ vi.mock('vscode', () => ({
       text: '', tooltip: '', command: '', show: vi.fn(), hide: vi.fn(), dispose: vi.fn(),
     })),
     onDidChangeActiveTextEditor: vi.fn(() => ({ dispose: vi.fn() })),
+    state: { focused: true },
+    onDidChangeWindowState: vi.fn((listener: (state: { focused: boolean }) => void) => {
+      tabState.windowStateListener = listener;
+      return { dispose: vi.fn() };
+    }),
     showInformationMessage: vi.fn(),
     showErrorMessage: vi.fn(),
     tabGroups: editor.api,
@@ -219,6 +228,8 @@ beforeEach(() => {
   ];
   tabState.activeRepoPath = '/repos/a';
   tabState.repoListListener = undefined;
+  tabState.windowStateListener = undefined;
+  tabState.backgroundFetch.mockClear();
   editor.reset();
   workbench.reset();
   vi.mocked(vscodeStub.window.showInformationMessage).mockClear();
@@ -571,5 +582,63 @@ describe('splitting a graph editor', () => {
     await workbenchAnswers();
 
     expect(tabState.created).toHaveLength(1);
+  });
+});
+
+describe('background fetch', () => {
+  type TabOptions = { onActivated: (id: string) => void; onDisplayedRepoChanged: (tab: unknown) => void };
+  const optionsOf = (tab: unknown) => (tab as { options: TabOptions }).options;
+
+  it('fetches once a new graph has loaded, not while it is still opening', async () => {
+    const { controller } = createController();
+    const opening = controller.showGraph();
+    const [tab] = tabState.created;
+    // What the real panel does while it is being created.
+    optionsOf(tab).onActivated(tab.id);
+    expect(tabState.backgroundFetch).not.toHaveBeenCalled();
+
+    await opening;
+    expect(tabState.backgroundFetch.mock.calls).toEqual([['/repos/a']]);
+  });
+
+  it('fetches when an open graph is revealed or its editor tab is clicked', async () => {
+    const { controller } = createController();
+    await controller.showGraph();
+    tabState.backgroundFetch.mockClear();
+
+    await controller.showGraph();
+    await controller.openForRepo({ rootUri: { fsPath: '/repos/a' } } as never);
+    optionsOf(tabState.created[0]).onActivated(tabState.created[0].id);
+
+    expect(tabState.created).toHaveLength(1);
+    expect(tabState.backgroundFetch.mock.calls).toEqual([['/repos/a'], ['/repos/a'], ['/repos/a']]);
+  });
+
+  it('fetches the repository a graph switched to', async () => {
+    const { controller } = createController();
+    await controller.showGraph();
+    tabState.backgroundFetch.mockClear();
+
+    const [tab] = tabState.created;
+    tab.displayedRepoPath = '/repos/b';
+    optionsOf(tab).onDisplayedRepoChanged(tab);
+
+    expect(tabState.backgroundFetch.mock.calls).toEqual([['/repos/b']]);
+  });
+
+  it('fetches when the window regains focus, for visible graphs only', async () => {
+    const { controller } = createController();
+    await controller.showGraph();
+    await controller.openForRepo({ rootUri: { fsPath: '/repos/b' } } as never);
+    (tabState.created[0] as unknown as { visible: boolean }).visible = false;
+    tabState.backgroundFetch.mockClear();
+
+    // Still focused: an activity change, not a return to the window.
+    tabState.windowStateListener?.({ focused: true });
+    tabState.windowStateListener?.({ focused: false });
+    expect(tabState.backgroundFetch).not.toHaveBeenCalled();
+
+    tabState.windowStateListener?.({ focused: true });
+    expect(tabState.backgroundFetch.mock.calls).toEqual([['/repos/b']]);
   });
 });

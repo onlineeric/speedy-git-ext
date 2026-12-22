@@ -43,8 +43,8 @@ export class RepoActivityRegistry implements vscode.Disposable {
     });
   }
 
-  /** Whether anyone *other than* `exceptTabId` is running an operation here. */
-  isBusy(workingTreeKey: string, exceptTabId: string): boolean {
+  /** Whether anyone — *other than* `exceptTabId`, when given — is running an operation here. */
+  isBusy(workingTreeKey: string, exceptTabId?: string): boolean {
     const owners = this.owners.get(workingTreeKey);
     if (!owners) return false;
     return owners.some((owner) => owner !== exceptTabId);

@@ -30,6 +30,7 @@ function createTrackedTestSetup(serviceOverrides: Record<string, unknown>) {
   const beginRepoActivity = vi.fn((operation: string) => ({
     dispose: () => activityReleases.push(operation),
   }));
+  const waitForBackgroundFetch = vi.fn().mockResolvedValue(undefined);
   const context = {
     services,
     postMessage,
@@ -39,9 +40,10 @@ function createTrackedTestSetup(serviceOverrides: Record<string, unknown>) {
     refreshCoordinator: { reload: vi.fn().mockResolvedValue(undefined) },
     telemetry: { sendOperation },
     beginRepoActivity,
+    waitForBackgroundFetch,
   } as never;
   const router = new WebviewMessageRouter(testLog, context);
-  return { router, postMessage, sendOperation, beginRepoActivity, activityReleases };
+  return { router, postMessage, sendOperation, beginRepoActivity, activityReleases, waitForBackgroundFetch, services };
 }
 
 describe('WebviewMessageRouter operation telemetry middleware', () => {
@@ -374,5 +376,46 @@ describe('WebviewMessageRouter', () => {
     await router.dispatch({ type: 'getStashes', payload: {} });
 
     expect(beginRepoActivity).not.toHaveBeenCalled();
+  });
+});
+
+describe('WebviewMessageRouter and the background fetch', () => {
+  it('lets a background fetch finish before an operation that writes remote refs', async () => {
+    const fetch = vi.fn().mockResolvedValue({ success: true, value: 'Fetch completed' });
+    const { router, waitForBackgroundFetch } = createTrackedTestSetup({ gitBranchService: { fetch } });
+    let finishBackgroundFetch!: () => void;
+    waitForBackgroundFetch.mockReturnValueOnce(new Promise<void>((resolve) => { finishBackgroundFetch = resolve; }));
+
+    const dispatched = router.dispatch({ type: 'fetch', payload: {} });
+    await Promise.resolve();
+    expect(fetch).not.toHaveBeenCalled();
+
+    finishBackgroundFetch();
+    await dispatched;
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses rather than push from a repository switched to during the wait', async () => {
+    const push = vi.fn();
+    const { router, waitForBackgroundFetch, services, postMessage, sendOperation } = createTrackedTestSetup({});
+    waitForBackgroundFetch.mockImplementationOnce(async () => {
+      services.update({ gitRemoteService: { push } } as never);
+    });
+
+    await router.dispatch({ type: 'push', payload: { remote: 'origin', branch: 'main' } });
+
+    expect(push).not.toHaveBeenCalled();
+    expect(postMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }));
+    expect(sendOperation).toHaveBeenCalledWith('push', 'error', expect.any(Number), 'OPERATION_IN_PROGRESS');
+  });
+
+  it('does not hold up a purely local operation', async () => {
+    const { router, waitForBackgroundFetch } = createTrackedTestSetup({
+      gitStashService: { applyStash: vi.fn().mockResolvedValue({ success: true, value: 'Applied' }) },
+    });
+
+    await router.dispatch({ type: 'applyStash', payload: { index: 0 } });
+
+    expect(waitForBackgroundFetch).not.toHaveBeenCalled();
   });
 });

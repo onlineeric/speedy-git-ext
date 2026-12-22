@@ -112,6 +112,10 @@ export class WebviewPanelHost {
     if (this.panel) this.panel.title = title;
   }
 
+  get visible(): boolean {
+    return this.panel?.visible ?? false;
+  }
+
   /** `undefined` while the panel is hidden — callers fall back to `ViewColumn.Active`. */
   get viewColumn(): vscode.ViewColumn | undefined {
     return this.panel?.viewColumn;

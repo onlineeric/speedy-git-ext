@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import type { RequestMessage, ResponseMessage } from '../../shared/messages.js';
-import { GIT_ERROR_CODES, type GitErrorCode } from '../../shared/errors.js';
+import { GIT_ERROR_CODES, GitError, type GitErrorCode } from '../../shared/errors.js';
 import { MUTATING_OPERATIONS, TRACKED_OPERATIONS, type TrackedOperation } from '../../shared/telemetry.js';
 import type { WebviewRequestContext } from './WebviewRequestContext.js';
 import { autolinkHandlers } from './handlers/autolinkHandlers.js';
@@ -83,6 +83,21 @@ function classifyFailureResponse(response: ResponseMessage): GitErrorCode | unde
   }
 }
 
+/** Operations that write remote refs, so they must not run beside a background fetch. */
+const REMOTE_REF_OPERATIONS: ReadonlySet<RequestMessage['type']> = new Set<RequestMessage['type']>([
+  'fetch', 'pull', 'push', 'fastForwardLocalBranch', 'deleteRemoteBranch', 'addRemote', 'removeRemote', 'editRemote',
+]);
+
+function isBranchCheckout(
+  message: RequestMessage,
+): message is Extract<RequestMessage, { type: 'checkoutBranch' | 'stashAndCheckout' }> {
+  return message.type === 'checkoutBranch' || message.type === 'stashAndCheckout';
+}
+
+function writesRemoteRefs(message: RequestMessage): boolean {
+  return isBranchCheckout(message) ? message.payload.pull === true : REMOTE_REF_OPERATIONS.has(message.type);
+}
+
 export class WebviewMessageRouter {
   constructor(
     private readonly log: vscode.LogOutputChannel,
@@ -130,6 +145,12 @@ export class WebviewMessageRouter {
     };
 
     try {
+      if (writesRemoteRefs(message) && !(await this.waitForRemoteRefs(message))) {
+        trackedContext.postMessage({ type: 'error', payload: { error: new GitError(
+          'The repository changed before the operation started. Nothing was done.', 'OPERATION_IN_PROGRESS',
+        ) } });
+        return;
+      }
       await handler(message, trackedContext);
     } catch (error) {
       outcome = 'error';
@@ -144,5 +165,16 @@ export class WebviewMessageRouter {
         errorCode,
       );
     }
+  }
+
+  /**
+   * Wait out a background fetch. False when the user switched repository
+   * meanwhile: handlers resolve services when they run, so a push would land on
+   * the wrong repository. A branch checkout checks its own `repoPath`.
+   */
+  private async waitForRemoteRefs(message: RequestMessage): Promise<boolean> {
+    const services = this.context.services.current();
+    await this.context.waitForBackgroundFetch();
+    return isBranchCheckout(message) || this.context.services.current() === services;
   }
 }
