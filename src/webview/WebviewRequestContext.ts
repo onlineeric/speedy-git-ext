@@ -46,7 +46,7 @@ export interface WebviewRequestContext {
   clearAvatarCache(): Promise<void>;
   getSettings(): UserSettings | undefined;
   getBatchSize(): number;
-  /** The installed git's version, read once and cached on the runtime. Never rejects: a failed or unparseable read is null. */
+  /** The installed git's version, read once per window. Never rejects: a failed or unparseable read is null. */
   getGitVersion(): Promise<GitVersion | null>;
   getRepoDiscovery(): GitRepoDiscoveryService;
   /** This tab's selected repository, before any submodule navigation. */

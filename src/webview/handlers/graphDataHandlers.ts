@@ -41,6 +41,7 @@ export const graphDataHandlers = {
   getCommits: async (message, context) => {
     if (message.payload.filters) {
       context.runtime.currentFilters = { maxCount: context.runtime.currentFilters.maxCount, ...message.payload.filters };
+      context.refreshCoordinator.onFiltersChanged();
     }
     context.postMessage({ type: 'loading', payload: { loading: true } });
     const batchSize = context.getBatchSize();

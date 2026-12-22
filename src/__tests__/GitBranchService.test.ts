@@ -374,19 +374,57 @@ describe('GitBranchService.checkout', () => {
   });
 });
 
-describe('GitBranchService.fetch', () => {
-  it('turns off every credential prompt for a silent fetch only', async () => {
+describe('GitBranchService.fetchInBackground', () => {
+  function createService(refspecs: string[]) {
     const service = new GitBranchService('/repo', mockLog);
-    const execute = vi.spyOn(service['executor'], 'execute').mockResolvedValue(ok({ stdout: '', stderr: '' }));
+    const execute = vi.spyOn(service['executor'], 'execute').mockImplementation(async ({ args }) => ok({
+      stdout: args[0] === 'config' ? refspecs.map((refspec) => `remote.origin.fetch\n${refspec}\0`).join('') : '',
+      stderr: '',
+    }));
+    const fetchCall = () => execute.mock.calls.map(([options]) => options).find(({ args }) => args[0] === 'fetch');
+    return { service, fetchCall };
+  }
 
-    await service.fetch(undefined, true, { silent: true });
-    await service.fetch(undefined, true);
+  it('turns off every credential prompt and leaves FETCH_HEAD and local tags alone', async () => {
+    const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*']);
 
-    expect(execute.mock.calls[0][0]).toEqual({
-      args: ['fetch', '--all', '--prune'],
+    await service.fetchInBackground({ keepFetchHead: true });
+
+    expect(fetchCall()).toEqual({
+      args: ['fetch', '--all', '--no-prune-tags', '--prune', '--no-write-fetch-head'],
       cwd: '/repo',
-      env: { GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GCM_INTERACTIVE: 'never', SSH_ASKPASS_REQUIRE: 'never' },
+      env: {
+        GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', GCM_INTERACTIVE: 'never',
+        SSH_ASKPASS: '', SSH_ASKPASS_REQUIRE: 'never',
+      },
+      detachFromTerminal: true,
     });
-    expect(execute.mock.calls[1][0]).toEqual({ args: ['fetch', '--all', '--prune'], cwd: '/repo' });
+  });
+
+  it('omits the FETCH_HEAD option for a git that lacks it', async () => {
+    const { service, fetchCall } = createService([]);
+    await service.fetchInBackground({ keepFetchHead: false });
+    expect(fetchCall()?.args).toEqual(['fetch', '--all', '--no-prune-tags', '--prune']);
+  });
+
+  it.each(['+refs/tags/*:refs/tags/*', '+refs/*:refs/*'])('does not prune when %s maps onto local refs', async (refspec) => {
+    const { service, fetchCall } = createService(['+refs/heads/*:refs/remotes/origin/*', refspec]);
+    await service.fetchInBackground({ keepFetchHead: true });
+    expect(fetchCall()?.args).not.toContain('--prune');
+  });
+
+  it('still prunes with refspecs that store nothing locally', async () => {
+    const { service, fetchCall } = createService(['refs/heads/main', '^refs/heads/wip/*']);
+    await service.fetchInBackground({ keepFetchHead: true });
+    expect(fetchCall()?.args).toContain('--prune');
+  });
+
+  it.each([
+    ['', false],
+    ['From example.com:a/b\n   1111111..2222222  main -> origin/main\n', true],
+  ])('reads whether anything changed from what git reported: %j', async (stderr, changed) => {
+    const service = new GitBranchService('/repo', mockLog);
+    vi.spyOn(service['executor'], 'execute').mockResolvedValue(ok({ stdout: '', stderr }));
+    expect(await service.fetchInBackground({ keepFetchHead: true })).toEqual(ok({ changed }));
   });
 });

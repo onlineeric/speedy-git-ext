@@ -1,9 +1,11 @@
 import * as vscode from 'vscode';
 import type { ResponseMessage } from '../shared/messages.js';
+import { canFetchKeepingFetchHead, parseGitVersion, type GitVersion } from '../shared/gitVersion.js';
 import { AvatarCacheStore } from './services/AvatarCacheStore.js';
 import { AvatarRefreshQueue } from './services/AvatarRefreshQueue.js';
 import { BackgroundFetchService } from './services/BackgroundFetchService.js';
 import { GitBranchService } from './services/GitBranchService.js';
+import { GitConfigService } from './services/GitConfigService.js';
 import { GitDiffService } from './services/GitDiffService.js';
 import { GitHubAuthService, type AvatarAuthChange } from './services/GitHubAuthService.js';
 import { GitHubAvatarService } from './services/GitHubAvatarService.js';
@@ -36,6 +38,7 @@ export class ExtensionServices implements vscode.Disposable {
   readonly watcherHub: GitWatcherHub;
   readonly activity: RepoActivityRegistry;
   readonly backgroundFetch: BackgroundFetchService;
+  private gitVersion: Promise<GitVersion | null> | undefined;
 
   /**
    * Whether any graph has already been offered this version's release notes in
@@ -68,8 +71,10 @@ export class ExtensionServices implements vscode.Disposable {
     this.backgroundFetch = new BackgroundFetchService({
       log,
       identities: this.identities,
-      isBusy: (gitDir) => this.activity.isBusy(gitDir),
-      fetch: (repoPath) => new GitBranchService(repoPath, log).fetch(undefined, true, { silent: true }),
+      isBusy: (commonGitDir) => this.activity.isStoreBusy(commonGitDir),
+      fetch: async (repoPath) => new GitBranchService(repoPath, log).fetchInBackground({
+        keepFetchHead: canFetchKeepingFetchHead(await this.getGitVersion(repoPath)),
+      }),
       onFetched: (repoPath) => void this.watcherHub.notifyRepoChanged(repoPath),
     });
     this.whatsNew = new WhatsNewStore(context, log);
@@ -117,6 +122,23 @@ export class ExtensionServices implements vscode.Disposable {
       this.diffServices.set(key, service);
     }
     return service;
+  }
+
+  /**
+   * The installed git's version; `null` when it cannot be read. One binary serves
+   * every tab and repository, so it is read once per window, when a feature first
+   * asks and never on the commit-load path. A failed read is not kept.
+   */
+  getGitVersion(repoPath: string): Promise<GitVersion | null> {
+    this.gitVersion ??= this.readGitVersion(repoPath);
+    return this.gitVersion;
+  }
+
+  private async readGitVersion(repoPath: string): Promise<GitVersion | null> {
+    const result = await new GitConfigService(repoPath, this.log).getGitVersion();
+    const version = result.success ? parseGitVersion(result.value) : null;
+    if (version === null) this.gitVersion = undefined;
+    return version;
   }
 
   /** Push the current avatar authorization + rate-limit state to every open tab. */

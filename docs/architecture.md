@@ -30,7 +30,8 @@ src/
 │                                 #   repo identities, the watcher hub, the activity registry, the diff-service map
 ├── GraphTabRegistry.ts           # The open graph tabs and their most-recently-active order (monotonic counter)
 ├── RepoActivityRegistry.ts       # Which working trees have an operation running, and which tab started it.
-│                                 #   A coarse mirror for the peer notice — never a lock
+│                                 #   A coarse mirror for the peer notice — never a lock. isStoreBusy (any worktree of
+│                                 #   one object store) is what makes a background fetch stand aside
 ├── GitShowContentProvider.ts     # git-show:// URI protocol for diffs; resolves the repo from the URI fragment,
 │                                 #   never from a global "current" service; `staged`/`worktree` authority sentinels
 ├── webview/                      # Backend webview subsystem (refactored from the old ~2400-line WebviewProvider)
@@ -39,7 +40,7 @@ src/
 │   ├── WebviewPanelHost.ts       # One VS Code panel: lifecycle, HTML/CSP/nonce, postMessage (held until the page is listening), visible/active state
 │   ├── WebviewRuntime.ts         # Mutable non-service state: displayed + top-level repo path, resolved identity,
 │                                 #   submodule stack, filters, fetch generation, flags, the in-flight commit
-│                                 #   controller (amend/fixup) and the cached git version read
+│                                 #   controller (amend/fixup)
 │   ├── GitServiceRegistry.ts     # Holds repo-bound git services; atomic replacement on repo switch
 │   ├── WebviewMessageRouter.ts   # Exhaustive typed RPC dispatch + allowlisted operation telemetry middleware
 │   ├── WebviewRequestContext.ts  # Narrow per-request handler API: services, TelemetryService, getGitVersion(),
@@ -122,7 +123,7 @@ src/
 │   ├── GitWatcherHub.ts          # One watcher set per object store, ref-counted across tabs; watches the RESOLVED
 │                                 #   git dirs (so linked worktrees and submodules work), per-key debounce
 │   ├── GitRepoIdentityService.ts # Resolves+caches gitDir / commonGitDir / topLevel per repo, one spawn, coalesced
-│   ├── BackgroundFetchService.ts # Quiet `fetch --all --prune` when a graph is opened/returned to: at most one a minute per
+│   ├── BackgroundFetchService.ts # Quiet fetch + prune of all remotes when a graph is opened/returned to: at most one a minute per
 │                                 #   object store; user remote operations wait (bounded) for a running one
 │   ├── GitRepoDiscoveryService.ts # Multi-root workspace scanning (the removal NOTICE lives in ExtensionController)
 │   ├── GitHubAvatarService.ts    # Stateless one-shot GitHub avatar lookup + rate-limit tracking (reset on authorization)
@@ -133,7 +134,7 @@ src/
 │   ├── WhatsNewStore.ts          # Owns the one fact the webview can't know: which entry version was last dismissed.
 │   │                             #   Dev mode always shows and records nothing — the debug host shares one globalState
 │   │                             #   with the installed extension; release records the shown ENTRY version on close
-│   ├── GitConfigService.ts       # Git config reading; getGitVersion (read once per panel through the request context)
+│   ├── GitConfigService.ts       # Git config reading; getGitVersion (read once per window, cached on ExtensionServices)
 │   └── TelemetryService.ts       # Consent-aware backend telemetry funnel; real + no-op implementations
 └── utils/
     ├── gitParsers.ts             # Parse git log lines, refs (%D), branch list, stash base (%P); classify git stderr
@@ -141,8 +142,8 @@ src/
     ├── gitQueries.ts             # Shared read-only git queries. isDirtyWorkingTree counts untracked
     │                             #   files — for `worktree remove` only; never gate rebase/pick/revert on it
     ├── gitValidation.ts          # Input validation (backend wrappers over shared/gitRefValidation)
-    ├── repoIdentity.ts           # PURE: gitDir / commonGitDir / topLevel and the three questions built on them —
-    │                             #   same working tree, same object store, submodule containment. One pathsEqual
+    ├── repoIdentity.ts           # PURE: gitDir / commonGitDir / topLevel and the questions built on them —
+    │                             #   same working tree, same object store, submodule containment, git dir of a store. One pathsEqual
     │                             #   rule (drive letter only on win32; POSIX paths stay case-sensitive)
     ├── graphTabRouting.ts        # PURE: every "which tab(s)?" answer — MRU return target, repository-aware SCM
     │                             #   target, refresh routing, same-working-tree peers/activity, which tabs a repo

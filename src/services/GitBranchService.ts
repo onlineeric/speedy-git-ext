@@ -13,12 +13,15 @@ function isBranchNotFullyMerged(stderr: string | undefined): boolean {
 /**
  * Turns off every way git can ask for credentials: the terminal, an askpass
  * program (empty also stops the fallback to `core.askPass`), Git Credential
- * Manager's window, and ssh's askpass. Stored credentials still work.
+ * Manager's window, and ssh's askpass (`SSH_ASKPASS` for OpenSSH before 8.4,
+ * which ignores `SSH_ASKPASS_REQUIRE`). ssh also asks on the terminal itself, so
+ * this goes with `detachFromTerminal`. Stored credentials still work.
  */
 const NO_PROMPT_ENV: Record<string, string> = {
   GIT_TERMINAL_PROMPT: '0',
   GIT_ASKPASS: '',
   GCM_INTERACTIVE: 'never',
+  SSH_ASKPASS: '',
   SSH_ASKPASS_REQUIRE: 'never',
 };
 
@@ -94,9 +97,8 @@ export class GitBranchService {
     return ok(`Checked out commit ${hash}`);
   }
 
-  /** `silent` is for a fetch nobody asked for: git fails instead of asking for credentials. */
-  async fetch(remote?: string, prune?: boolean, options: { silent?: boolean } = {}): Promise<Result<string>> {
-    this.log.info(`Fetch remote: ${remote ?? 'all'}${prune ? ' (prune)' : ''}${options.silent ? ' (background)' : ''}`);
+  async fetch(remote?: string, prune?: boolean): Promise<Result<string>> {
+    this.log.info(`Fetch remote: ${remote ?? 'all'}${prune ? ' (prune)' : ''}`);
     if (remote) {
       const remoteCheck = validateRefName(remote);
       if (!remoteCheck.success) return remoteCheck;
@@ -117,7 +119,6 @@ export class GitBranchService {
     const result = await this.executor.execute({
       args,
       cwd: this.workspacePath,
-      ...(options.silent && { env: NO_PROMPT_ENV }),
     });
 
     if (!result.success) {
@@ -125,6 +126,54 @@ export class GitBranchService {
     }
 
     return ok('Fetch completed');
+  }
+
+  /**
+   * Fetch every remote when nobody asked for it, so it must cost the user nothing:
+   * git fails instead of asking for credentials, no local tag or branch is pruned,
+   * and `FETCH_HEAD` still names what the user last fetched (`keepFetchHead`, which
+   * needs `canFetchKeepingFetchHead`).
+   *
+   * `changed` is false when git reported nothing, which is how it says every ref
+   * was already up to date.
+   */
+  async fetchInBackground(options: { keepFetchHead: boolean }): Promise<Result<{ changed: boolean }>> {
+    const prune = !(await this.pruneReachesLocalRefs());
+    this.log.info(`Fetch remote: all${prune ? ' (prune)' : ''} (background)`);
+
+    // `--no-prune-tags`: with `fetch.pruneTags` set, `--prune` deletes every unpushed tag.
+    const args = ['fetch', '--all', '--no-prune-tags'];
+    if (prune) args.push('--prune');
+    if (options.keepFetchHead) args.push('--no-write-fetch-head');
+
+    const result = await this.executor.execute({
+      args,
+      cwd: this.workspacePath,
+      env: NO_PROMPT_ENV,
+      detachFromTerminal: true,
+    });
+    return result.success ? ok({ changed: result.value.stderr.trim() !== '' }) : result;
+  }
+
+  /**
+   * Whether a configured refspec writes outside `refs/remotes/`, such as
+   * `+refs/tags/*:refs/tags/*`. `--prune` deletes whatever the remote lacks there,
+   * which includes tags and branches that were never pushed.
+   */
+  private async pruneReachesLocalRefs(): Promise<boolean> {
+    const result = await this.executor.execute({
+      args: ['config', '-z', '--get-regexp', '^remote\\..*\\.fetch$'],
+      cwd: this.workspacePath,
+    });
+    // Git also exits non-zero when no remote has a refspec: nothing to prune.
+    if (!result.success) return false;
+
+    // Each entry is `<key>\n<refspec>`; a refspec without `:` stores nothing.
+    return result.value.stdout.split('\0').some((entry) => {
+      const refspec = entry.slice(entry.indexOf('\n') + 1);
+      const [, destination = ''] = refspec.split(':');
+      return destination !== '' && !destination.startsWith('refs/remotes/');
+    });
   }
 
   async fastForwardFromRemote(remote: string, branch: string, setUpstream?: boolean): Promise<Result<string>> {

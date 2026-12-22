@@ -1,5 +1,8 @@
 import * as vscode from 'vscode';
 import type { TrackedOperation } from '../shared/telemetry.js';
+import { pathsEqual, type RepoIdentity } from './utils/repoIdentity.js';
+
+type WorkingTree = Pick<RepoIdentity, 'gitDir' | 'commonGitDir'>;
 
 /**
  * Which working trees currently have a git operation running, and which tab
@@ -17,7 +20,7 @@ import type { TrackedOperation } from '../shared/telemetry.js';
  * the same checkout does.
  */
 export class RepoActivityRegistry implements vscode.Disposable {
-  private readonly owners = new Map<string, string[]>();
+  private readonly activities = new Map<string, { commonGitDir: string; owners: string[] }>();
   private readonly _onDidChange = new vscode.EventEmitter<{ workingTreeKey: string }>();
   readonly onDidChange = this._onDidChange.event;
 
@@ -26,13 +29,14 @@ export class RepoActivityRegistry implements vscode.Disposable {
    * returned token when the operation finishes — callers do that in a `finally`,
    * so a throwing handler and a closed tab both release.
    */
-  begin(workingTreeKey: string, tabId: string, operation: TrackedOperation): vscode.Disposable {
-    if (!workingTreeKey) return new vscode.Disposable(() => {});
+  begin(identity: WorkingTree | null, tabId: string, operation: TrackedOperation): vscode.Disposable {
+    if (!identity) return new vscode.Disposable(() => {});
     void operation;
 
-    const owners = this.owners.get(workingTreeKey) ?? [];
-    owners.push(tabId);
-    this.owners.set(workingTreeKey, owners);
+    const { gitDir: workingTreeKey, commonGitDir } = identity;
+    const activity = this.activities.get(workingTreeKey) ?? { commonGitDir, owners: [] };
+    activity.owners.push(tabId);
+    this.activities.set(workingTreeKey, activity);
     this._onDidChange.fire({ workingTreeKey });
 
     let released = false;
@@ -43,27 +47,30 @@ export class RepoActivityRegistry implements vscode.Disposable {
     });
   }
 
-  /** Whether anyone — *other than* `exceptTabId`, when given — is running an operation here. */
-  isBusy(workingTreeKey: string, exceptTabId?: string): boolean {
-    const owners = this.owners.get(workingTreeKey);
-    if (!owners) return false;
-    return owners.some((owner) => owner !== exceptTabId);
+  /** Whether anyone *other than* `exceptTabId` is running an operation here. */
+  isBusy(workingTreeKey: string, exceptTabId: string): boolean {
+    return this.activities.get(workingTreeKey)?.owners.some((owner) => owner !== exceptTabId) ?? false;
+  }
+
+  /** Whether any tab is running an operation on any working tree of this object store. */
+  isStoreBusy(commonGitDir: string): boolean {
+    return [...this.activities.values()].some((activity) => pathsEqual(activity.commonGitDir, commonGitDir));
   }
 
   private release(workingTreeKey: string, tabId: string): void {
-    const owners = this.owners.get(workingTreeKey);
+    const owners = this.activities.get(workingTreeKey)?.owners;
     if (!owners) return;
     // Nested/concurrent operations from one tab are counted, not booleaned, so
     // remove exactly one entry rather than every entry for this tab.
     const index = owners.indexOf(tabId);
     if (index === -1) return;
     owners.splice(index, 1);
-    if (owners.length === 0) this.owners.delete(workingTreeKey);
+    if (owners.length === 0) this.activities.delete(workingTreeKey);
     this._onDidChange.fire({ workingTreeKey });
   }
 
   dispose(): void {
-    this.owners.clear();
+    this.activities.clear();
     this._onDidChange.dispose();
   }
 }

@@ -106,7 +106,12 @@ export class RepoDataLoader {
   private lastAvatarUrlsSignature: string | null = null;
   /** Bumped by every load, so one overtaken by a newer load posts nothing: its answer is older. */
   private loadSequence = 0;
-  private deferredLoadSequence = 0;
+  /**
+   * The newest load whose deferred data has answered. An older one is dropped only once a newer one
+   * *answered*, not merely started: on a large repo these outlast the gap between
+   * auto-refreshes, and dropping each at the next start would leave nothing to post.
+   */
+  private answeredDeferredSequence = 0;
   /** Bumped on every repo switch, so an in-flight resolution can tell it is stale. */
   private repoGeneration = 0;
 
@@ -125,6 +130,11 @@ export class RepoDataLoader {
     this.lastAvatarUrlsSignature = null;
   }
 
+  /** Make a load still running post nothing. The caller must start another one. */
+  discardRunningLoad(): void {
+    this.loadSequence += 1;
+  }
+
   async sendInitialData(filters?: Partial<GraphFilters>, isAutoRefresh = false): Promise<void> {
     const { log, runtime } = this.deps;
     const loadLabel = isAutoRefresh ? 'auto-refresh' : runtime.initialLoadSent ? 'refresh' : 'initial';
@@ -132,6 +142,12 @@ export class RepoDataLoader {
     this.loadSequence += 1;
     const sequence = this.loadSequence;
     const generation = runtime.fetchGeneration;
+    // A newer load, or a repo switch (which always starts one), answers instead.
+    const isOvertaken = () => {
+      const overtaken = sequence !== this.loadSequence || generation !== runtime.fetchGeneration;
+      if (overtaken) log.debug(`Dropped overtaken load (${loadLabel})`);
+      return overtaken;
+    };
 
     if (!isAutoRefresh && runtime.initialLoadSent) {
       this.refreshVSCodeSourceControl();
@@ -151,6 +167,8 @@ export class RepoDataLoader {
     const services = this.deps.services.current();
     if (effectiveFilters.branches && effectiveFilters.branches.length > 0) {
       const branchResult = await services.gitLogService.getBranches();
+      // Before the writes below, which would put this load's old filters back.
+      if (isOvertaken()) return;
       if (branchResult.success) {
         const branchNames = new Set(
           branchResult.value.flatMap((branch) => [
@@ -187,11 +205,7 @@ export class RepoDataLoader {
       currentServices.gitLogService.getBranches(),
     ]);
 
-    // A newer load, or a repo switch (which always starts one), answers instead.
-    if (sequence !== this.loadSequence || generation !== runtime.fetchGeneration) {
-      log.debug(`Dropped overtaken load (${loadLabel})`);
-      return;
-    }
+    if (isOvertaken()) return;
 
     // Untracked-path failures (FR-014): area + standardized code only.
     const reportLoadError = isAutoRefresh
@@ -256,7 +270,7 @@ export class RepoDataLoader {
       runtime.initialLoadSent = true;
     }
 
-    void this.sendDeferredRepoData(runtime.fetchGeneration, !isAutoRefresh);
+    void this.sendDeferredRepoData(sequence, !isAutoRefresh);
 
     if (!runtime.isDisplayingSubmodule) {
       void this.sendSubmodulesData(!isAutoRefresh);
@@ -267,11 +281,11 @@ export class RepoDataLoader {
     }
   }
 
-  async sendDeferredRepoData(generation: number, reportTelemetryErrors = true): Promise<void> {
-    this.deferredLoadSequence += 1;
-    const sequence = this.deferredLoadSequence;
+  /** `sequence` is the load this data belongs to. */
+  async sendDeferredRepoData(sequence: number, reportTelemetryErrors = true): Promise<void> {
+    const generation = this.deps.runtime.fetchGeneration;
     const isOvertaken = () =>
-      sequence !== this.deferredLoadSequence || generation !== this.deps.runtime.fetchGeneration;
+      sequence < this.answeredDeferredSequence || generation !== this.deps.runtime.fetchGeneration;
     const services = this.deps.services.current();
     const [
       uncommittedSettled,
@@ -292,6 +306,7 @@ export class RepoDataLoader {
     ]);
 
     if (isOvertaken()) return;
+    this.answeredDeferredSequence = sequence;
 
     const errors: string[] = [];
     // Untracked-path failures (FR-014): area + standardized code only.
@@ -339,19 +354,16 @@ export class RepoDataLoader {
       this.deps.postMessage({ type: 'tagMetadata', payload: { metadata } });
     }
 
-    const currentServices = this.deps.services.current();
-    const cherryPickStateResult = currentServices.gitCherryPickService.getCherryPickState();
-    if (isOvertaken()) return;
+    const cherryPickStateResult = services.gitCherryPickService.getCherryPickState();
     if (cherryPickStateResult.success) {
       this.deps.postMessage({ type: 'cherryPickState', payload: { state: cherryPickStateResult.value } });
     }
 
-    const rebaseStateResult = currentServices.gitRebaseService.getRebaseState();
-    if (isOvertaken()) return;
+    const rebaseStateResult = services.gitRebaseService.getRebaseState();
     if (rebaseStateResult.success) {
       let conflictInfo = rebaseStateResult.value.conflictInfo ?? undefined;
       if (rebaseStateResult.value.state === 'in-progress') {
-        const conflictResult = await currentServices.gitRebaseService.getConflictInfo();
+        const conflictResult = await services.gitRebaseService.getConflictInfo();
         if (isOvertaken()) return;
         conflictInfo = conflictResult.success ? conflictResult.value : conflictInfo;
       }

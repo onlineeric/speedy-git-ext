@@ -7,7 +7,8 @@
  * - **Gating UI fails open** (`supportsGitFeature`): an unknown version enables
  *   everything and git's own error is shown if it refuses. A parsing gap must
  *   never lock users out of a feature their git actually has.
- * - **Choosing a command picks the universal form** (`usesNonInteractiveAutosquash`):
+ * - **Choosing a command picks the universal form** (`usesNonInteractiveAutosquash`,
+ *   `canFetchKeepingFetchHead`):
  *   an unknown version takes the form that works on every git.
  */
 
@@ -20,6 +21,8 @@ export const GIT_FEATURE_VERSIONS = {
   fixupAmendReword: [2, 32, 0],
   /** `git rebase --autosquash` without `-i`; older git silently ignores it. */
   nonInteractiveAutosquash: [2, 44, 0],
+  /** `git fetch --no-write-fetch-head`. */
+  fetchKeepingFetchHead: [2, 29, 0],
 } as const satisfies Record<string, GitVersion>;
 
 export type GitFeature = keyof typeof GIT_FEATURE_VERSIONS;
@@ -58,10 +61,20 @@ export function supportsGitFeature(version: GitVersion | null, feature: GitFeatu
   return version === null || isGitVersionAtLeast(version, GIT_FEATURE_VERSIONS[feature]);
 }
 
+/** The fail-closed counterpart, for choosing a command. Unknown version → false. */
+function isGitFeatureKnown(version: GitVersion | null, feature: GitFeature): boolean {
+  return version !== null && isGitVersionAtLeast(version, GIT_FEATURE_VERSIONS[feature]);
+}
+
 /**
  * Whether `git rebase --autosquash <base>` (no `-i`) actually autosquashes.
  * Unknown version → false, so the `-i` form that works everywhere is chosen.
  */
 export function usesNonInteractiveAutosquash(version: GitVersion | null): boolean {
-  return version !== null && isGitVersionAtLeast(version, GIT_FEATURE_VERSIONS.nonInteractiveAutosquash);
+  return isGitFeatureKnown(version, 'nonInteractiveAutosquash');
+}
+
+/** Whether `git fetch` can leave `FETCH_HEAD` alone. Unknown version → false, as older git rejects the option. */
+export function canFetchKeepingFetchHead(version: GitVersion | null): boolean {
+  return isGitFeatureKnown(version, 'fetchKeepingFetchHead');
 }

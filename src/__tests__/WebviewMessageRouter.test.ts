@@ -405,8 +405,25 @@ describe('WebviewMessageRouter and the background fetch', () => {
     await router.dispatch({ type: 'push', payload: { remote: 'origin', branch: 'main' } });
 
     expect(push).not.toHaveBeenCalled();
-    expect(postMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }));
+    expect(postMessage).toHaveBeenCalledWith({
+      type: 'pushResult', payload: expect.objectContaining({ success: false }),
+    });
     expect(sendOperation).toHaveBeenCalledWith('push', 'error', expect.any(Number), 'OPERATION_IN_PROGRESS');
+  });
+
+  it('waits before deleting a branch only when its remote branch goes too', async () => {
+    const succeed = () => vi.fn().mockResolvedValue({ success: true, value: 'Deleted' });
+    const { router, waitForBackgroundFetch } = createTrackedTestSetup({
+      gitBranchService: { deleteBranch: succeed(), deleteRemoteBranch: succeed() },
+    });
+
+    await router.dispatch({ type: 'deleteBranch', payload: { name: 'feat' } });
+    expect(waitForBackgroundFetch).not.toHaveBeenCalled();
+
+    await router.dispatch({
+      type: 'deleteBranch', payload: { name: 'feat', deleteRemote: { remote: 'origin', name: 'feat' } },
+    });
+    expect(waitForBackgroundFetch).toHaveBeenCalledTimes(1);
   });
 
   it('does not hold up a purely local operation', async () => {

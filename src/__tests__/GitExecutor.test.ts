@@ -33,6 +33,26 @@ describe('GitExecutor editor default', () => {
   });
 });
 
+describe('GitExecutor terminal', () => {
+  // `code .` from a shell leaves the extension host on that terminal, where ssh would prompt.
+  it.skipIf(process.platform !== 'linux')('starts a new session only when asked to', async () => {
+    const executor = new GitExecutor(mockLog);
+    const sessionOf = async (detachFromTerminal?: boolean) => {
+      const result = await executor.execute({
+        args: ['-c', 'alias.session=!ps -o sid= -p $$', 'session'],
+        cwd: process.cwd(),
+        detachFromTerminal,
+      });
+      if (!result.success) throw result.error;
+      return result.value.stdout.trim();
+    };
+
+    const inherited = await sessionOf();
+    expect(await sessionOf()).toBe(inherited);
+    expect(await sessionOf(true)).not.toBe(inherited);
+  });
+});
+
 describe('GitExecutor abort handling', () => {
   it('short-circuits when abortSignal is already aborted before execute is called', async () => {
     const executor = new GitExecutor(mockLog);

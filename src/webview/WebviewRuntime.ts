@@ -1,5 +1,4 @@
 import type { CompareMode, GraphFilters, SlotValue, SubmoduleNavEntry } from '../../shared/types.js';
-import type { GitVersion } from '../../shared/gitVersion.js';
 import type { RepoIdentity } from '../utils/repoIdentity.js';
 
 export interface CompareRequestPayload {
@@ -49,13 +48,6 @@ export class WebviewRuntime {
    * (and is deliberately not done at all — git's index lock decides).
    */
   activeCommitController: AbortController | null = null;
-  /**
-   * The installed git's version, read at most once per panel and only when a
-   * feature asks — never on the commit-load path. The binary does not change
-   * per repo, so repo switches keep it. `undefined` means not read yet; the
-   * promise is cached so concurrent askers share one read.
-   */
-  gitVersion: Promise<GitVersion | null> | undefined = undefined;
 
   constructor(public currentRepoPath: string) {
     this.topLevelRepoPath = currentRepoPath;

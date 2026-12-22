@@ -1,5 +1,12 @@
+import type { GitError } from '../../../shared/errors.js';
+import type { ResponseMessage } from '../../../shared/messages.js';
 import type { RequestHandlerMap } from '../WebviewMessageRouter.js';
-import { postRefMoved } from './revalidateRef.js';
+import { revalidateRef } from './revalidateRef.js';
+
+/** Every failed push must answer with this, never `error`: the push dialog stays on "Pushing..." until it hears a `pushResult`. */
+export function pushFailure(error: GitError): ResponseMessage {
+  return { type: 'pushResult', payload: { success: false, message: error.message, errorCode: error.code } };
+}
 
 export const remoteHandlers = {
   fetch: async (message, context) => {
@@ -22,7 +29,11 @@ export const remoteHandlers = {
     // Only a FORCE push needs this: a plain push is already refused by git when
     // the remote moved. A force-push after a peer fetched new upstream commits
     // is the classic data loss, and git performs it without complaint.
-    if (await postRefMoved(context, message.payload.expect)) return;
+    const refMoved = await revalidateRef(message.payload.expect, context);
+    if (refMoved) {
+      context.postMessage(pushFailure(refMoved));
+      return;
+    }
     const result = await context.services.current().gitRemoteService.push(
       message.payload.remote,
       message.payload.branch,
@@ -33,10 +44,7 @@ export const remoteHandlers = {
       context.postMessage({ type: 'pushResult', payload: { success: true, message: result.value } });
       await context.refreshCoordinator.reload();
     } else {
-      context.postMessage({
-        type: 'pushResult',
-        payload: { success: false, message: result.error.message, errorCode: result.error.code },
-      });
+      context.postMessage(pushFailure(result.error));
     }
   },
 

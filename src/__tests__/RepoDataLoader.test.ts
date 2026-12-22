@@ -170,7 +170,7 @@ describe('RepoDataLoader', () => {
     await dataLoader.sendInitialData(undefined, true);
     await deferredLoad.mock.results[0]?.value;
 
-    expect(deferredLoad).toHaveBeenCalledWith(runtime.fetchGeneration, false);
+    expect(deferredLoad).toHaveBeenCalledWith(1, false);
     expect(telemetry.sendError).not.toHaveBeenCalled();
   });
 
@@ -192,7 +192,7 @@ describe('RepoDataLoader', () => {
     await dataLoader.sendInitialData();
     await deferredLoad.mock.results[0]?.value;
 
-    expect(deferredLoad).toHaveBeenCalledWith(runtime.fetchGeneration, true);
+    expect(deferredLoad).toHaveBeenCalledWith(1, true);
     expect(telemetry.sendError).toHaveBeenCalledTimes(2);
     expect(telemetry.sendError).toHaveBeenCalledWith('dataLoader', 'COMMAND_FAILED');
   });
@@ -256,5 +256,41 @@ describe('RepoDataLoader', () => {
     await load;
 
     expect(postMessage).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'initialData' }));
+  });
+
+  it('leaves newer filters alone when a load is overtaken while checking its branches', async () => {
+    const { dataLoader, runtime, gitLogService, postMessage } = createLoaderFixture();
+    runtime.currentFilters = { branches: ['old'] };
+    let finishBranches!: (value: unknown) => void;
+    gitLogService.getBranches.mockReturnValueOnce(new Promise((resolve) => { finishBranches = resolve; }));
+
+    const load = dataLoader.sendInitialData(undefined, true);
+    runtime.currentFilters = { branches: ['new'] };
+    dataLoader.discardRunningLoad();
+    finishBranches({ success: true, value: [{ name: 'old', current: true, hash: 'aaa1111' }] });
+    await load;
+
+    expect(runtime.currentFilters).toEqual({ branches: ['new'] });
+    expect(postMessage).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'initialData' }));
+  });
+
+  it('posts deferred data unless a newer deferred load has already answered', async () => {
+    const { dataLoader, services, postMessage } = createLoaderFixture();
+    const finish: Array<() => void> = [];
+    const summary = await services.current().gitDiffService.getUncommittedSummary();
+    vi.mocked(services.current().gitDiffService.getUncommittedSummary)
+      .mockImplementation(() => new Promise((resolve) => { finish.push(() => resolve(summary)); }));
+    const answers = () => postMessage.mock.calls.filter(([message]) => message.type === 'uncommittedChanges').length;
+
+    const loads = [1, 2, 3].map((sequence) => dataLoader.sendDeferredRepoData(sequence));
+    finish[0]();
+    await loads[0];
+    expect(answers()).toBe(1);
+
+    finish[2]();
+    await loads[2];
+    finish[1]();
+    await loads[1];
+    expect(answers()).toBe(2);
   });
 });

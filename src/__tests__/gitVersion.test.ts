@@ -3,6 +3,7 @@ import {
   formatGitFeatureMinimum,
   formatGitVersion,
   parseGitVersion,
+  canFetchKeepingFetchHead,
   supportsGitFeature,
   usesNonInteractiveAutosquash,
 } from '../../shared/gitVersion.js';
@@ -60,5 +61,13 @@ describe('usesNonInteractiveAutosquash', () => {
 describe('formatGitFeatureMinimum', () => {
   it('writes the minimum the way release notes do', () => {
     expect(formatGitFeatureMinimum('fixupAmendReword')).toBe('2.32');
+  });
+});
+
+describe('canFetchKeepingFetchHead', () => {
+  it('needs git 2.29, and takes the universal form when the version is unknown', () => {
+    expect(canFetchKeepingFetchHead([2, 28, 9])).toBe(false);
+    expect(canFetchKeepingFetchHead([2, 29, 0])).toBe(true);
+    expect(canFetchKeepingFetchHead(null)).toBe(false);
   });
 });

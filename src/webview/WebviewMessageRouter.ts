@@ -11,7 +11,7 @@ import { commitHandlers } from './handlers/commitHandlers.js';
 import { compareHandlers } from './handlers/compareHandlers.js';
 import { graphDataHandlers } from './handlers/graphDataHandlers.js';
 import { historyHandlers } from './handlers/historyHandlers.js';
-import { remoteHandlers } from './handlers/remoteHandlers.js';
+import { pushFailure, remoteHandlers } from './handlers/remoteHandlers.js';
 import { signatureHandlers } from './handlers/signatureHandlers.js';
 import { stashHandlers } from './handlers/stashHandlers.js';
 import { submoduleHandlers } from './handlers/submoduleHandlers.js';
@@ -95,7 +95,9 @@ function isBranchCheckout(
 }
 
 function writesRemoteRefs(message: RequestMessage): boolean {
-  return isBranchCheckout(message) ? message.payload.pull === true : REMOTE_REF_OPERATIONS.has(message.type);
+  if (isBranchCheckout(message)) return message.payload.pull === true;
+  if (message.type === 'deleteBranch') return message.payload.deleteRemote !== undefined;
+  return REMOTE_REF_OPERATIONS.has(message.type);
 }
 
 export class WebviewMessageRouter {
@@ -146,9 +148,10 @@ export class WebviewMessageRouter {
 
     try {
       if (writesRemoteRefs(message) && !(await this.waitForRemoteRefs(message))) {
-        trackedContext.postMessage({ type: 'error', payload: { error: new GitError(
+        const error = new GitError(
           'The repository changed before the operation started. Nothing was done.', 'OPERATION_IN_PROGRESS',
-        ) } });
+        );
+        trackedContext.postMessage(message.type === 'push' ? pushFailure(error) : { type: 'error', payload: { error } });
         return;
       }
       await handler(message, trackedContext);

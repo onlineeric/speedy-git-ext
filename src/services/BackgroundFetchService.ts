@@ -11,11 +11,11 @@ export const BACKGROUND_FETCH_MAX_WAIT_MS = 10_000;
 export interface BackgroundFetchDependencies {
   readonly log: LogOutputChannel;
   readonly identities: Pick<GitRepoIdentityService, 'resolve' | 'peek'>;
-  /** Whether a graph is running an operation on this working tree right now. */
-  readonly isBusy: (gitDir: string) => boolean;
+  /** Whether a graph is running an operation on any working tree of this object store right now. */
+  readonly isBusy: (commonGitDir: string) => boolean;
   /** Must never prompt: nobody asked for this fetch. */
-  readonly fetch: (repoPath: string) => Promise<Result<string>>;
-  /** Wakes the graphs showing this repository. */
+  readonly fetch: (repoPath: string) => Promise<Result<{ changed: boolean }>>;
+  /** Refreshes the graphs showing this repository. Skipped when nothing changed. */
   readonly onFetched: (repoPath: string) => void;
 }
 
@@ -38,11 +38,11 @@ export class BackgroundFetchService {
     const resolved = await this.deps.identities.resolve(repoPath);
     if (!resolved.success) return;
 
-    const { commonGitDir, gitDir } = resolved.value;
+    const { commonGitDir } = resolved.value;
     const lastStartedAt = this.lastStartedAt.get(commonGitDir);
     if (lastStartedAt !== undefined && Date.now() - lastStartedAt < BACKGROUND_FETCH_MIN_INTERVAL_MS) return;
     // `running` outlives the interval when the remote is slow and the timeout is long or off.
-    if (this.running.has(commonGitDir) || this.deps.isBusy(gitDir)) return;
+    if (this.running.has(commonGitDir) || this.deps.isBusy(commonGitDir)) return;
 
     this.lastStartedAt.set(commonGitDir, Date.now());
     const run = this.run(repoPath).finally(() => this.running.delete(commonGitDir));
@@ -72,8 +72,8 @@ export class BackgroundFetchService {
     try {
       const result = await this.deps.fetch(repoPath);
       if (!result.success) this.deps.log.info(`Background fetch failed: ${result.error.message}`);
-      // Even after a failure: with several remotes, the reachable ones were updated.
-      this.deps.onFetched(repoPath);
+      // A failure counts as a change: with several remotes, the reachable ones were updated.
+      if (!result.success || result.value.changed) this.deps.onFetched(repoPath);
     } catch (error) {
       this.deps.log.warn(`Background fetch failed unexpectedly: ${error}`);
     }

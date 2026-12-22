@@ -26,6 +26,17 @@ export class RefreshCoordinator {
     await this.runRefresh(() => this.dataLoader.sendInitialData(filters));
   }
 
+  /**
+   * The filters changed outside a load. One still running was started with the old
+   * ones, so its commits would replace the newly filtered graph: drop it, and
+   * refresh once it ends, since it may carry changes nothing else will report.
+   */
+  onFiltersChanged(): void {
+    if (this.runningRefreshes === 0) return;
+    this.dataLoader.discardRunningLoad();
+    this.pendingRefresh = true;
+  }
+
   async triggerAutoRefresh(): Promise<void> {
     if (!this.isPanelVisible) {
       this.log.info('Auto-refresh deferred (panel hidden)');

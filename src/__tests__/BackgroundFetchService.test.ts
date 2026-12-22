@@ -19,7 +19,7 @@ const OTHER: RepoIdentity = {
 
 function createService() {
   const byPath = new Map([REPO, WORKTREE, OTHER].map((identity) => [identity.repoPath, identity]));
-  const fetch = vi.fn<(repoPath: string) => Promise<Result<string>>>().mockResolvedValue(ok('done'));
+  const fetch = vi.fn<(repoPath: string) => Promise<Result<{ changed: boolean }>>>().mockResolvedValue(ok({ changed: true }));
   const onFetched = vi.fn();
   const isBusy = vi.fn(() => false);
   const service = new BackgroundFetchService({
@@ -41,7 +41,7 @@ function createService() {
 /** A fetch that stays running until the returned function is called. */
 function holdFetch(fetch: ReturnType<typeof createService>['fetch']): () => void {
   let finish!: () => void;
-  fetch.mockReturnValueOnce(new Promise((resolve) => { finish = () => resolve(ok('done')); }));
+  fetch.mockReturnValueOnce(new Promise((resolve) => { finish = () => resolve(ok({ changed: true })); }));
   return finish;
 }
 
@@ -54,6 +54,13 @@ describe('BackgroundFetchService.request', () => {
     await service.request('/repos/a');
     expect(fetch).toHaveBeenCalledWith('/repos/a');
     expect(onFetched).toHaveBeenCalledWith('/repos/a');
+  });
+
+  it('leaves the graphs alone when nothing changed', async () => {
+    const { service, fetch, onFetched } = createService();
+    fetch.mockResolvedValueOnce(ok({ changed: false }));
+    await service.request('/repos/a');
+    expect(onFetched).not.toHaveBeenCalled();
   });
 
   it('fetches one object store at most once per interval, worktrees included', async () => {
