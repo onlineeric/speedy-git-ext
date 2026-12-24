@@ -532,6 +532,17 @@ telemetry.json                    # Machine-readable event manifest for VS Code 
 esbuild.config.mjs                # Production-only telemetry destination injection; empty in dev/test builds
 ```
 
+```
+tools/manual/                     # User manual workspace; never packaged (.vscodeignore). README.md there is the guide
+├── start.sh, shoot.sh, stop.sh   # Start a named demo environment, take a chapter's screenshots, remove it
+├── image.sh, common.sh           # Prepare/publish the tools image; host-side helpers (image tag = hash of its build files)
+├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store
+├── container/                    # Runs inside: boot, build the extension from a copy of the source, reset the demo
+├── demo/                         # Demo repositories: DemoRepo (repo.mjs) + one builder per repository
+├── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter)
+└── images/                       # Committed screenshots, one folder per chapter (smoke/ is ignored)
+```
+
 Tests live in `__tests__/` directories beside the code they cover (Vitest).
 `webview-ui/src/components/__tests__/ResponsiveToolbar.test.ts` covers collapse thresholds (incl. the left group's two phases),
 label/button visibility in inline and dropdown rendering, the Remote context-menu toggle,

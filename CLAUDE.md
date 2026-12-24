@@ -51,6 +51,13 @@ pnpm vitest                              # watch mode
 
 To debug: use VS Code launch configs "Run Extension" or "Run Extension (Watch)" in `.vscode/launch.json`.
 
+### User Manual
+
+`tools/manual/` holds the user manual, its demo environment and its screenshot scripts. Read `tools/manual/README.md`
+before any manual work; its Status list says where to resume. In short: `./tools/manual/start.sh [name]` builds the current
+source into a Docker demo, `./tools/manual/shoot.sh [--name <name>] <chapter>` retakes a chapter's screenshots. Each agent
+uses its own named environment. A change to a menu, dialog or toolbar item makes that chapter's screenshots out of date.
+
 ## Architecture
 
 VS Code extension with **backend** (Node.js extension host) and **frontend** (React webview), communicating via VS Code's message passing API (`postMessage`/`onDidReceiveMessage`).

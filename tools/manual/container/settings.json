@@ -1,0 +1,17 @@
+{
+  "chat.commandCenter.enabled": false,
+  "chat.disableAIFeatures": true,
+  "extensions.autoCheckUpdates": false,
+  "git.autofetch": false,
+  "git.openRepositoryInParentFolders": "never",
+  "security.workspace.trust.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "none",
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.startupEditor": "none",
+  "speedyGit.telemetry.enabled": false,
+  "speedyGit.autolinks.custom": [
+    { "prefix": "SHOP-", "url": "https://jira.example.com/browse/SHOP-<num>" }
+  ]
+}

@@ -1,0 +1,131 @@
+# User manual workspace
+
+Everything needed to write the Speedy Git user manual with real screenshots: a demo
+environment in Docker, and scripts that click through the extension and photograph it.
+All state lives in this folder, so any person or agent can stop and resume from the repository.
+
+Nothing here ships with the extension (`tools/**` is in `.vscodeignore`).
+
+## Quick start
+
+Needs Docker and Bash (Linux, macOS, WSL2 or Git Bash). Run from the repository root:
+
+```bash
+./tools/manual/start.sh          # build the current source and start the demo
+./tools/manual/shoot.sh smoke    # check that everything works
+./tools/manual/shoot.sh          # retake every chapter's screenshots
+./tools/manual/stop.sh           # remove the demo
+```
+
+`start.sh` prints a local address, so you can also use the demo in your own browser.
+After changing the extension's source, run `start.sh` again.
+
+## How it works
+
+| Part | Contents | Changes when |
+| --- | --- | --- |
+| Docker image | code-server (VS Code in a browser), Chrome, Playwright, Node.js, pnpm | A tool is upgraded |
+| Container start | The extension, built from the repository's current source | Every `start.sh` |
+| Demo reset | New demo repositories and fresh editor settings | Before every chapter |
+
+The repository is mounted read-only and built from a copy, so your `node_modules` and
+`dist` are never touched. The image tag is a hash of its build files: changing the
+Dockerfile always leads to a new image.
+
+```text
+tools/manual/
+├── start.sh, shoot.sh, stop.sh   # What you run
+├── image.sh                      # Prepare or publish the tools image
+├── common.sh                     # Shared by the scripts above
+├── Dockerfile                    # Tools only, never the extension
+├── container/                    # Scripts and settings used inside the container
+├── demo/                         # Creates the demo repositories
+├── shots/
+│   ├── run.mjs                   # Runs the chapters
+│   ├── lib/                      # Open the editor, act in the graph, take pictures
+│   └── chapters/                 # One script per manual chapter
+└── images/<chapter>/             # Screenshots, committed (except smoke/)
+```
+
+## Write a chapter's screenshots
+
+Add `shots/chapters/<chapter>.mjs`. Start from `smoke.mjs`, which uses every helper.
+
+```js
+import { commit, openMenu } from '../lib/actions.mjs';
+
+// Optional: another project or window size.
+export const editor = { project: 'acme-docs', width: 1180, height: 700 };
+
+export default async function chapter({ page, graph, camera }) {
+  await openMenu(graph, commit(graph, 'Add contact page'));
+  await camera.menu('commit-menu'); // images/<chapter>/commit-menu.png
+}
+```
+
+- `page` is the VS Code window. `graph` is the Speedy Git frame inside it.
+- Scripts are read from the repository, so edits work without restarting.
+- A chapter may change the demo repository: the next one gets a new copy.
+- Commit hashes differ on every run, because commit times are relative to now. Find
+  commits by their subject.
+
+## Demo data
+
+- `acme-shop`: merges, tags, a stash, a linked worktree, unpushed commits, signed commits, and
+  staged, changed and untracked files. `feature/cart` is local only and `feature/wishlist` is
+  remote only. Combining `feature/checkout-flow` with `main` causes a conflict in `README.md`.
+- `acme-docs`: a second repository with the submodule `shared-ui`.
+
+All names and addresses are made up.
+
+## Several agents at once
+
+Give each agent its own named environment and its own chapters:
+
+```bash
+./tools/manual/start.sh agent-1
+./tools/manual/shoot.sh --name agent-1 branches
+./tools/manual/stop.sh agent-1       # or: stop.sh --all
+```
+
+Never share one environment: a rebase in one agent's demo would appear in the other's screenshots.
+
+## Reuse the environment in new Claude sessions
+
+Do this once:
+
+1. Publish the image, so that sessions download it instead of building it:
+
+   ```bash
+   docker login ghcr.io -u onlineeric    # token with the write:packages scope
+   ./tools/manual/image.sh publish
+   ```
+
+   Then make the `speedy-git-manual` package public in its GitHub settings.
+2. Create a cloud environment at [claude.ai/code](https://claude.ai/code) with this setup script.
+   Until this folder is merged, add `--branch feature/user-manual-env` to `git clone`.
+
+   ```bash
+   #!/bin/bash
+   export CLAUDE_CODE_REMOTE=true
+   git clone --depth 1 https://github.com/onlineeric/speedy-git-ext /tmp/manual-setup \
+     && /tmp/manual-setup/tools/manual/image.sh prepare || true
+   ```
+
+New sessions then start with the image on disk. Publish again after changing the Dockerfile.
+
+## Known limits
+
+- The editor is code-server on Linux, so the window frame and fonts differ slightly from
+  desktop VS Code on Windows or macOS.
+- The demo has no GitHub remote and no signed-in account. Avatars show initials, and screens
+  that need GitHub sign-in must be captured by hand.
+- The image is for x86-64. Apple silicon runs it through emulation, which is slower.
+
+## Status
+
+Update this list when you stop, so that the next session knows where to resume.
+
+- [x] Step 1: reusable demo environment
+- [ ] Step 2: draft chapters for a few features, to settle the style
+- [ ] Step 3: the remaining chapters
