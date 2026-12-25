@@ -94,15 +94,15 @@ Status values: `todo`, `doing`, `review`, `done`.
 | Task | Owner | Status |
 | --- | --- | --- |
 | Demo environment, demo repositories and screenshot scripts in `tools/manual/` | Agent | done |
-| Publish the tools image to `ghcr.io` and make it public | Eric | todo |
+| Publish the tools image to `ghcr.io` and make it public | Eric | done |
 | Create the cloud environment at claude.ai/code with the README's setup script | Eric | todo |
 | Merge `feature/user-manual-env` into `dev` | Eric | todo |
 
-The environment was tested with a stand-in for the official Ubuntu image and an already installed
-Chrome, because the session that built it could not reach Docker Hub or the Chrome download. The first
-build elsewhere is the first real test of those two steps. The setup script and Windows are untested too.
+Published image: `ghcr.io/onlineeric/speedy-git-manual:3299df6fe8d7`. `start.sh` works out this tag from the
+image's build files, so publish again only after changing one of them.
 
-Without a published image, every new session builds it, which took about 5 minutes.
+Eric built, tested and published it from WSL. Still untested: the cloud environment's setup script, and
+downloading the image in a new cloud session.
 
 ### Phase 2: Prototype
 
@@ -171,5 +171,6 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-25: Eric published the tools image and made it public.
 - 2026-12-25: Wrote this plan. Agreed on Markdown and one set of files per feature.
 - 2026-12-24: Built and tested the demo environment (Speedy Git 5.27.0).
