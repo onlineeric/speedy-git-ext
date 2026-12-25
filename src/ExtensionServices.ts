@@ -9,6 +9,7 @@ import { GitConfigService } from './services/GitConfigService.js';
 import { GitDiffService } from './services/GitDiffService.js';
 import { GitHubAuthService, type AvatarAuthChange } from './services/GitHubAuthService.js';
 import { GitHubAvatarService } from './services/GitHubAvatarService.js';
+import { GitRemoteService } from './services/GitRemoteService.js';
 import { GitRepoDiscoveryService } from './services/GitRepoDiscoveryService.js';
 import { GitRepoIdentityService } from './services/GitRepoIdentityService.js';
 import { GitWatcherHub } from './services/GitWatcherHub.js';
@@ -73,6 +74,11 @@ export class ExtensionServices implements vscode.Disposable {
       log,
       identities: this.identities,
       isBusy: (commonGitDir) => this.activity.isStoreBusy(commonGitDir),
+      hasRemotes: async (repoPath) => {
+        const remotes = await new GitRemoteService(repoPath, log).getRemotes();
+        // Unreadable is not "none": let the fetch itself decide.
+        return !remotes.success || remotes.value.length > 0;
+      },
       fetch: async (repoPath) => new GitBranchService(repoPath, log).fetchInBackground({
         keepFetchHead: canFetchKeepingFetchHead(await this.getGitVersion(repoPath)),
       }),

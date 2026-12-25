@@ -23,6 +23,7 @@ function createService() {
   const onFetched = vi.fn();
   const onRunningChanged = vi.fn();
   const isBusy = vi.fn(() => false);
+  const hasRemotes = vi.fn().mockResolvedValue(true);
   const service = new BackgroundFetchService({
     log: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } as never,
     identities: {
@@ -33,11 +34,12 @@ function createService() {
       },
     },
     isBusy,
+    hasRemotes,
     fetch,
     onFetched,
     onRunningChanged,
   });
-  return { service, fetch, onFetched, onRunningChanged, isBusy };
+  return { service, fetch, onFetched, onRunningChanged, isBusy, hasRemotes };
 }
 
 /** A fetch that stays running until the returned function is called. */
@@ -97,6 +99,22 @@ describe('BackgroundFetchService.request', () => {
     await service.request('/repos/a');
     expect(fetch).not.toHaveBeenCalled();
     await service.request('/repos/a');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts nothing without a remote, and leaves the interval unused', async () => {
+    const { service, fetch, onRunningChanged, hasRemotes } = createService();
+    hasRemotes.mockResolvedValueOnce(false);
+    await service.request('/repos/a');
+    expect(fetch).not.toHaveBeenCalled();
+    expect(onRunningChanged).not.toHaveBeenCalled();
+    await service.request('/repos/a');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts one fetch for two requests at the same moment', async () => {
+    const { service, fetch } = createService();
+    await Promise.all([service.request('/repos/a'), service.request('/repos/wt')]);
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
