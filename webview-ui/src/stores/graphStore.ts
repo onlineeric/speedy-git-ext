@@ -161,8 +161,8 @@ interface GraphStore {
    * would disable every control in a view that has no way to cancel the work.
    */
   peerOperationInProgress: boolean;
-  /** This view's own Fetch request is running. */
-  fetchInProgress: boolean;
+  /** Repositories this view's own Fetch requests are running on. One outlives a switch to another repository. */
+  fetchingRepoPaths: ReadonlySet<string>;
   /** The extension is fetching the displayed repository on its own. */
   backgroundFetchRunning: boolean;
   rebaseConflictInfo: RebaseConflictInfo | undefined;
@@ -400,7 +400,7 @@ interface GraphStore {
   setRevertOptions: (options: RevertOptions) => void;
   setRebaseInProgress: (inProgress: boolean) => void;
   setPeerOperationInProgress: (busy: boolean) => void;
-  setFetchInProgress: (inProgress: boolean) => void;
+  setRepoFetching: (repoPath: string, fetching: boolean) => void;
   setBackgroundFetchRunning: (running: boolean) => void;
   setRebaseConflictInfo: (info: RebaseConflictInfo | undefined) => void;
   setRevertInProgress: (inProgress: boolean) => void;
@@ -681,7 +681,7 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
   revertOptions: { mode: 'commit' },
   rebaseInProgress: false,
   peerOperationInProgress: false,
-  fetchInProgress: false,
+  fetchingRepoPaths: new Set(),
   backgroundFetchRunning: false,
   rebaseConflictInfo: undefined,
   revertInProgress: false,
@@ -1034,7 +1034,12 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
   setRevertOptions: (revertOptions) => set({ revertOptions }),
   setRebaseInProgress: (rebaseInProgress) => set({ rebaseInProgress }),
   setPeerOperationInProgress: (peerOperationInProgress) => set({ peerOperationInProgress }),
-  setFetchInProgress: (fetchInProgress) => set({ fetchInProgress }),
+  setRepoFetching: (repoPath, fetching) => set((state) => {
+    const fetchingRepoPaths = new Set(state.fetchingRepoPaths);
+    if (fetching) fetchingRepoPaths.add(repoPath);
+    else fetchingRepoPaths.delete(repoPath);
+    return { fetchingRepoPaths };
+  }),
   setBackgroundFetchRunning: (backgroundFetchRunning) => set({ backgroundFetchRunning }),
   setRebaseConflictInfo: (rebaseConflictInfo) => set({ rebaseConflictInfo }),
   setRevertInProgress: (revertInProgress) => set({ revertInProgress }),

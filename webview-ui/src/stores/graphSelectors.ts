@@ -94,6 +94,16 @@ export function useAutolinkRules(): readonly AutolinkRule[] {
   );
 }
 
+/**
+ * Whether this view's own Fetch is running on the displayed repository. A fetch
+ * still running on a repository the view has left does not count.
+ */
+export function isDisplayedRepoFetching(
+  state: { fetchingRepoPaths: ReadonlySet<string>; displayedRepoPath: string },
+): boolean {
+  return state.fetchingRepoPaths.has(state.displayedRepoPath);
+}
+
 const NO_AUTHORS: Author[] = [];
 
 /**

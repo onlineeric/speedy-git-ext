@@ -12,7 +12,7 @@ import { addAllLocalBranches } from '../utils/branchSelection';
 import { ViewSettingsDialog } from './ViewSettingsDialog';
 import { ToolbarIconButton, RemoteButtonToggleItem, TOGGLE_BUTTON_TONES } from './ToolbarIconButton';
 import { useMinimumDuration } from '../hooks/useMinimumDuration';
-import { useOperationInProgress } from '../stores/graphSelectors';
+import { isDisplayedRepoFetching, useOperationInProgress } from '../stores/graphSelectors';
 import { peerActivityNotice } from '../utils/peerActivityNotice';
 import { WARNING_COLOR } from '../utils/themeColors';
 import {
@@ -45,6 +45,16 @@ const PANEL_TOGGLE_ACTIONS = {
 
 /** One full loop of `animate-fetch-arrow`: a quick fetch would otherwise end before the arrow is seen. */
 const FETCH_ANIMATION_MS = 1000;
+
+function fetchButtonTitle({ fetchInProgress, backgroundFetchRunning, hasConfiguredRemote }: {
+  fetchInProgress: boolean;
+  backgroundFetchRunning: boolean;
+  hasConfiguredRemote: boolean;
+}): string {
+  if (fetchInProgress) return 'Fetching all remotes…';
+  if (backgroundFetchRunning) return 'Fetching all remotes in the background…';
+  return hasConfiguredRemote ? 'Fetch all remotes' : 'No remotes configured';
+}
 
 export function ControlBar() {
   const { branches, filters, setFilters, mergedCommits, loading, totalLoadedWithoutFilter, setActiveToggleWidget, activeToggleWidget, isRefreshing } = useGraphStore();
@@ -106,18 +116,11 @@ export function ControlBar() {
     rpcClient.refresh(filters);
   };
 
-  const fetchInProgress = useGraphStore((state) => state.fetchInProgress);
+  const fetchInProgress = useGraphStore(isDisplayedRepoFetching);
   const backgroundFetchRunning = useGraphStore((state) => state.backgroundFetchRunning);
   // Never gated on `hasConfiguredRemote`: after a repo switch the remote list is
   // empty until the graph has loaded, which would hide most of a background fetch.
   const fetching = useMinimumDuration(fetchInProgress || backgroundFetchRunning, FETCH_ANIMATION_MS);
-  const fetchTitle = fetchInProgress
-    ? 'Fetching all remotes…'
-    : backgroundFetchRunning
-      ? 'Fetching all remotes in the background…'
-      : hasConfiguredRemote
-        ? 'Fetch all remotes'
-        : 'No remotes configured';
 
   const goToHeadBusy = useGraphStore((state) => state.goToHeadState !== 'idle');
   // Informational only — nothing below is disabled by it.
@@ -251,7 +254,7 @@ export function ControlBar() {
               {...(fetching
                 ? { ...TOGGLE_BUTTON_TONES.attention, className: 'disabled:!opacity-100' }
                 : TOGGLE_BUTTON_TONES.inactive)}
-              title={fetchTitle}
+              title={fetchButtonTitle({ fetchInProgress, backgroundFetchRunning, hasConfiguredRemote })}
             />
           ) },
           { key: 'navigationSeparator', pinned: true, element: <ToolbarSeparatorIcon className={separatorClass} /> },

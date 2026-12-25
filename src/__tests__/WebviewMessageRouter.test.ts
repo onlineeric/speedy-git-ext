@@ -386,7 +386,7 @@ describe('WebviewMessageRouter and the background fetch', () => {
     let finishBackgroundFetch!: () => void;
     waitForBackgroundFetch.mockReturnValueOnce(new Promise<void>((resolve) => { finishBackgroundFetch = resolve; }));
 
-    const dispatched = router.dispatch({ type: 'fetch', payload: {} });
+    const dispatched = router.dispatch({ type: 'fetch', payload: { repoPath: '/repo' } });
     await Promise.resolve();
     expect(fetch).not.toHaveBeenCalled();
 
@@ -396,23 +396,23 @@ describe('WebviewMessageRouter and the background fetch', () => {
   });
 
   it('answers every fetch with `fetchFinished`, even one refused or thrown', async () => {
-    const finished = { type: 'fetchFinished' };
+    const finished = { type: 'fetchFinished', payload: { repoPath: '/repo' } };
 
     const done = createTrackedTestSetup({
       gitBranchService: { fetch: vi.fn().mockResolvedValue({ success: true, value: 'Fetch completed' }) },
     });
-    await done.router.dispatch({ type: 'fetch', payload: {} });
+    await done.router.dispatch({ type: 'fetch', payload: { repoPath: '/repo' } });
     expect(done.postMessage).toHaveBeenLastCalledWith(finished);
 
     const refused = createTrackedTestSetup({});
     refused.waitForBackgroundFetch.mockImplementationOnce(async () => { refused.services.update({} as never); });
-    await refused.router.dispatch({ type: 'fetch', payload: {} });
+    await refused.router.dispatch({ type: 'fetch', payload: { repoPath: '/repo' } });
     expect(refused.postMessage).toHaveBeenLastCalledWith(finished);
 
     const thrown = createTrackedTestSetup({
       gitBranchService: { fetch: vi.fn().mockRejectedValue(new Error('spawn failed')) },
     });
-    await expect(thrown.router.dispatch({ type: 'fetch', payload: {} })).rejects.toThrow('spawn failed');
+    await expect(thrown.router.dispatch({ type: 'fetch', payload: { repoPath: '/repo' } })).rejects.toThrow('spawn failed');
     expect(thrown.postMessage).toHaveBeenLastCalledWith(finished);
   });
 

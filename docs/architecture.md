@@ -369,7 +369,7 @@ hooks/
 ├── useCopyFeedback.ts            # copyToClipboard + short "copied" flash, shared by every copy button
 ├── useSignatureColumnLoader.ts   # Async viewport-first signature verification loader (047)
 ├── useCountdown.ts               # Deadline-based countdown (survives background throttling); + PURE `remainingSeconds`
-├── useMinimumDuration.ts        # Keeps a short-lived flag true long enough to be seen (Fetch button animation)
+├── useMinimumDuration.ts         # Keeps a short-lived flag true long enough to be seen (Fetch button animation)
 ├── useCommitHookWait.ts          # idle → running → waitingOnHooks phase + timer for dialogs that write a commit
 ├── useGitVersion.ts              # Lazily requests the installed git version once per session (store: gitVersion)
 ├── useDialogTelemetry.ts         # One confirmed/cancelled outcome per dialog open cycle
