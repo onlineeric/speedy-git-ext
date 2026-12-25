@@ -53,8 +53,8 @@ To debug: use VS Code launch configs "Run Extension" or "Run Extension (Watch)" 
 
 ### User Manual
 
-`tools/manual/` holds the user manual, its demo environment and its screenshot scripts. Read `tools/manual/README.md`
-before any manual work; its Status list says where to resume. In short: `./tools/manual/start.sh [name]` builds the current
+`tools/manual/` holds the user manual, its demo environment and its screenshot scripts. Before any manual work read
+`specs/create-user-menu.md` (plan, progress, where to resume), then `tools/manual/README.md` (the environment). In short: `./tools/manual/start.sh [name]` builds the current
 source into a Docker demo, `./tools/manual/shoot.sh [--name <name>] <chapter>` retakes a chapter's screenshots. Each agent
 uses its own named environment. A change to a menu, dialog or toolbar item makes that chapter's screenshots out of date.
 
