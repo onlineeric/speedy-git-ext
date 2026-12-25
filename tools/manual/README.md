@@ -122,10 +122,7 @@ New sessions then start with the image on disk. Publish again after changing the
   that need GitHub sign-in must be captured by hand.
 - The image is for x86-64. Apple silicon runs it through emulation, which is slower.
 
-## Status
+## Plan and progress
 
-Update this list when you stop, so that the next session knows where to resume.
-
-- [x] Step 1: reusable demo environment
-- [ ] Step 2: draft chapters for a few features, to settle the style
-- [ ] Step 3: the remaining chapters
+See [`specs/create-user-menu.md`](../../specs/create-user-menu.md): what to write, how to write a chapter,
+and where to resume.
