@@ -4,6 +4,14 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.27.1] - 2026-12-25
+
+### Changed
+- **The Fetch button shows when a fetch is running.** Its arrow now moves down out of the cloud until the fetch ends, where before only the color changed. A background fetch shows the same animation, in every open graph of that repository, so you can see when Speedy Git is fetching on its own. The button is disabled meanwhile, so a click can't start a second fetch on top of it.
+
+### Fixed
+- **The Fetch button could stay disabled after a fetch had finished**, for over a minute when you fetched twice in a row. A message from another operation could also enable it again too early. It now follows the fetch itself.
+
 ## [5.27.0] - 2026-12-22
 
 ### Added
