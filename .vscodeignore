@@ -12,6 +12,8 @@ docs/**
 !docs/signing-verification.md
 !docs/telemetry.md
 scripts/**
+tools/**
+website/**
 specs/**
 AGENTS.md
 AGENTS.create.sh
