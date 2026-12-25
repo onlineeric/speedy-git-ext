@@ -42,15 +42,6 @@ const PANEL_TOGGLE_ACTIONS = {
   worktree: { open: 'worktreeOpen', close: 'worktreeClose' },
 } as const;
 
-/**
- * The Fetch spinner's fallback reset, for a reply it cannot detect (a repeat of
- * the same success text). It waits out the git command timeout plus a margin
- * for the reload that follows, and never less than the original 30s — which is
- * also what applies with no timeout (0), where nothing bounds the fetch.
- */
-const MIN_FETCH_SAFETY_NET_MS = 30_000;
-const FETCH_SAFETY_NET_MARGIN_MS = 15_000;
-
 export function ControlBar() {
   const { branches, filters, setFilters, mergedCommits, loading, totalLoadedWithoutFilter, setActiveToggleWidget, activeToggleWidget, isRefreshing } = useGraphStore();
   const graphFilters = useGraphStore((state) => state.filters);
@@ -111,7 +102,17 @@ export function ControlBar() {
     rpcClient.refresh(filters);
   };
 
-  const [fetching, setFetching] = useState(false);
+  const fetchInProgress = useGraphStore((state) => state.fetchInProgress);
+  const backgroundFetchRunning = useGraphStore((state) => state.backgroundFetchRunning);
+  // With no remote a background fetch ends at once and fetches nothing: not worth a flash.
+  const fetching = hasConfiguredRemote && (fetchInProgress || backgroundFetchRunning);
+  const fetchTitle = !hasConfiguredRemote
+    ? 'No remotes configured'
+    : fetchInProgress
+      ? 'Fetching all remotes…'
+      : backgroundFetchRunning
+        ? 'Fetching all remotes in the background…'
+        : 'Fetch all remotes';
 
   const goToHeadBusy = useGraphStore((state) => state.goToHeadState !== 'idle');
   // Informational only — nothing below is disabled by it.
@@ -135,24 +136,7 @@ export function ControlBar() {
 
   const handleFetch = () => {
     trackUiInteraction('toolbar', 'fetch');
-    setFetching(true);
-
     rpcClient.fetch(undefined, true, filters);
-
-    // Reset after success/error response, or a safety net that outlasts the git
-    // command timeout so the spinner never clears while the fetch still runs.
-    const { gitTimeoutSeconds } = useGraphStore.getState().userSettings;
-    const safetyNetMs = Math.max(MIN_FETCH_SAFETY_NET_MS, gitTimeoutSeconds * 1000 + FETCH_SAFETY_NET_MARGIN_MS);
-    const timeout = setTimeout(() => setFetching(false), safetyNetMs);
-    const prevSuccess = useGraphStore.getState().successMessage;
-    const prevError = useGraphStore.getState().error;
-    const unsub = useGraphStore.subscribe((state) => {
-      if (state.successMessage !== prevSuccess || state.error !== prevError) {
-        setFetching(false);
-        clearTimeout(timeout);
-        unsub();
-      }
-    });
   };
 
   const iconClass = 'w-6 h-6';
@@ -254,11 +238,15 @@ export function ControlBar() {
           { key: 'fetch', pinned: true, element: (
             <ToolbarIconButton
               label="Fetch"
-              icon={<FetchIcon className={iconClass} />}
+              icon={<FetchIcon className={iconClass} animating={fetching} />}
               onClick={handleFetch}
               disabled={fetching || loading || !hasConfiguredRemote}
-              {...(fetching ? TOGGLE_BUTTON_TONES.attention : TOGGLE_BUTTON_TONES.inactive)}
-              title={hasConfiguredRemote ? 'Fetch all remotes' : 'No remotes configured'}
+              aria-busy={fetching}
+              // Undimmed while fetching: it is disabled because it is working, and must be easy to see.
+              {...(fetching
+                ? { ...TOGGLE_BUTTON_TONES.attention, className: 'disabled:!opacity-100' }
+                : TOGGLE_BUTTON_TONES.inactive)}
+              title={fetchTitle}
             />
           ) },
           { key: 'navigationSeparator', pinned: true, element: <ToolbarSeparatorIcon className={separatorClass} /> },

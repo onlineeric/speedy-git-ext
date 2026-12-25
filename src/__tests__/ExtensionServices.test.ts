@@ -106,7 +106,7 @@ describe('ExtensionServices', () => {
   it('delivers an avatar batch to every open tab', () => {
     const services = createServices();
     const received: ResponseMessage[] = [];
-    services.connectTabs({ broadcast: (message) => received.push(message), reloadAll: vi.fn() });
+    services.connectTabs({ broadcast: (message) => received.push(message), reloadAll: vi.fn(), backgroundFetchChanged: vi.fn() });
 
     queueMock.options?.postAvatarUrls({ 'dev@example.com': 'https://avatars/1.png' });
 
@@ -118,7 +118,7 @@ describe('ExtensionServices', () => {
   it('broadcasts the auth state to every tab when the rate limit changes', () => {
     const services = createServices();
     const received: ResponseMessage[] = [];
-    services.connectTabs({ broadcast: (message) => received.push(message), reloadAll: vi.fn() });
+    services.connectTabs({ broadcast: (message) => received.push(message), reloadAll: vi.fn(), backgroundFetchChanged: vi.fn() });
 
     services.broadcastAvatarAuthState();
 
@@ -128,7 +128,7 @@ describe('ExtensionServices', () => {
   it('on `granted`, retires the budget, reopens cached answers and reloads every tab', () => {
     const services = createServices();
     const reloadAll = vi.fn();
-    services.connectTabs({ broadcast: vi.fn(), reloadAll });
+    services.connectTabs({ broadcast: vi.fn(), reloadAll, backgroundFetchChanged: vi.fn() });
     reopenUnresolved.mockReturnValue(['dev@example.com']);
 
     authMock.onStateChanged?.('granted');
@@ -140,7 +140,7 @@ describe('ExtensionServices', () => {
   it('on `refreshed`, does neither — the cached answers were obtained under this very authorization', () => {
     const services = createServices();
     const reloadAll = vi.fn();
-    services.connectTabs({ broadcast: vi.fn(), reloadAll });
+    services.connectTabs({ broadcast: vi.fn(), reloadAll, backgroundFetchChanged: vi.fn() });
 
     authMock.onStateChanged?.('refreshed');
 
@@ -152,7 +152,7 @@ describe('ExtensionServices', () => {
   it('on `revoked`, retires the budget but reopens nothing', () => {
     const services = createServices();
     const reloadAll = vi.fn();
-    services.connectTabs({ broadcast: vi.fn(), reloadAll });
+    services.connectTabs({ broadcast: vi.fn(), reloadAll, backgroundFetchChanged: vi.fn() });
 
     authMock.onStateChanged?.('revoked');
 

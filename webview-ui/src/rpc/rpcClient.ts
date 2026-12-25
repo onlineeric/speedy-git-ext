@@ -221,6 +221,12 @@ class RpcClient {
       case 'peerActivity':
         store.setPeerOperationInProgress(message.payload.busy);
         break;
+      case 'backgroundFetchState':
+        store.setBackgroundFetchRunning(message.payload.running);
+        break;
+      case 'fetchFinished':
+        store.setFetchInProgress(false);
+        break;
       case 'branches':
         store.setBranches(message.payload.branches);
         break;
@@ -574,6 +580,7 @@ class RpcClient {
   }
 
   fetch(remote?: string, prune?: boolean, filters?: Partial<{ branches?: string[]; author?: string; maxCount: number }>) {
+    useGraphStore.getState().setFetchInProgress(true);
     this.send({ type: 'fetch', payload: { remote, prune, filters } });
   }
 

@@ -17,6 +17,8 @@ export interface BackgroundFetchDependencies {
   readonly fetch: (repoPath: string) => Promise<Result<{ changed: boolean }>>;
   /** Refreshes the graphs showing this repository. Skipped when nothing changed. */
   readonly onFetched: (repoPath: string) => void;
+  /** A fetch started or ended: `isRunning` now answers differently for the graphs sharing its object store. */
+  readonly onRunningChanged: () => void;
 }
 
 /**
@@ -45,9 +47,18 @@ export class BackgroundFetchService {
     if (this.running.has(commonGitDir) || this.deps.isBusy(commonGitDir)) return;
 
     this.lastStartedAt.set(commonGitDir, Date.now());
-    const run = this.run(repoPath).finally(() => this.running.delete(commonGitDir));
+    const run = this.run(repoPath).finally(() => {
+      this.running.delete(commonGitDir);
+      this.deps.onRunningChanged();
+    });
     this.running.set(commonGitDir, run);
+    this.deps.onRunningChanged();
     await run;
+  }
+
+  /** Whether a background fetch is updating the remote refs this repository shows. */
+  isRunning(repoPath: string): boolean {
+    return this.runningFetch(repoPath) !== undefined;
   }
 
   /**
@@ -56,8 +67,7 @@ export class BackgroundFetchService {
    * and that error would land on the one the user asked for.
    */
   async waitUntilIdle(repoPath: string): Promise<void> {
-    const identity = this.deps.identities.peek(repoPath);
-    const run = identity && this.running.get(identity.commonGitDir);
+    const run = this.runningFetch(repoPath);
     if (!run) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -66,6 +76,11 @@ export class BackgroundFetchService {
     });
     await Promise.race([run, maxWait]);
     clearTimeout(timer);
+  }
+
+  private runningFetch(repoPath: string): Promise<void> | undefined {
+    const identity = this.deps.identities.peek(repoPath);
+    return identity ? this.running.get(identity.commonGitDir) : undefined;
   }
 
   private async run(repoPath: string): Promise<void> {

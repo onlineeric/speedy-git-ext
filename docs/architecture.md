@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-22**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-25**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -126,7 +126,8 @@ src/
 │                                 #   git dirs (so linked worktrees and submodules work), per-key debounce
 │   ├── GitRepoIdentityService.ts # Resolves+caches gitDir / commonGitDir / topLevel per repo, one spawn, coalesced
 │   ├── BackgroundFetchService.ts # Quiet fetch + prune of all remotes when a graph is opened/returned to: at most one a minute per
-│                                 #   object store; user remote operations wait (bounded) for a running one
+│                                 #   object store; user remote operations wait (bounded) for a running one, and
+│                                 #   every tab's Fetch button shows it (`backgroundFetchState`)
 │   ├── GitRepoDiscoveryService.ts # Multi-root workspace scanning (the removal NOTICE lives in ExtensionController)
 │   ├── GitHubAvatarService.ts    # Stateless one-shot GitHub avatar lookup + rate-limit tracking (reset on authorization)
 │   ├── avatarCachePolicy.ts      # PURE: avatar expiry, lookup-outcome state machine, queue priority, LRU eviction (bounds/clamp live in shared/types.ts)

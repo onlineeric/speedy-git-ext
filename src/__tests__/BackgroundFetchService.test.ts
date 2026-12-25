@@ -21,6 +21,7 @@ function createService() {
   const byPath = new Map([REPO, WORKTREE, OTHER].map((identity) => [identity.repoPath, identity]));
   const fetch = vi.fn<(repoPath: string) => Promise<Result<{ changed: boolean }>>>().mockResolvedValue(ok({ changed: true }));
   const onFetched = vi.fn();
+  const onRunningChanged = vi.fn();
   const isBusy = vi.fn(() => false);
   const service = new BackgroundFetchService({
     log: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } as never,
@@ -34,8 +35,9 @@ function createService() {
     isBusy,
     fetch,
     onFetched,
+    onRunningChanged,
   });
-  return { service, fetch, onFetched, isBusy };
+  return { service, fetch, onFetched, onRunningChanged, isBusy };
 }
 
 /** A fetch that stays running until the returned function is called. */
@@ -113,6 +115,35 @@ describe('BackgroundFetchService.request', () => {
     expect(fetch).not.toHaveBeenCalled();
     fetch.mockRejectedValueOnce(new Error('spawn failed'));
     await expect(service.request('/repos/a')).resolves.toBeUndefined();
+  });
+});
+
+describe('BackgroundFetchService.isRunning', () => {
+  it('is announced from start to end, for every worktree of the object store', async () => {
+    const { service, fetch, onRunningChanged } = createService();
+    const answers: boolean[][] = [];
+    onRunningChanged.mockImplementation(() => {
+      answers.push(['/repos/a', '/repos/wt', '/repos/b'].map((path) => service.isRunning(path)));
+    });
+    const finish = holdFetch(fetch);
+    const request = service.request('/repos/a');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(answers).toEqual([[true, true, false]]);
+
+    finish();
+    await request;
+    expect(answers).toEqual([[true, true, false], [false, false, false]]);
+  });
+
+  it('ends after a failure, and announces nothing for a skipped request', async () => {
+    const { service, fetch, onRunningChanged } = createService();
+    fetch.mockRejectedValueOnce(new Error('spawn failed'));
+    await service.request('/repos/a');
+    expect(service.isRunning('/repos/a')).toBe(false);
+    expect(onRunningChanged).toHaveBeenCalledTimes(2);
+
+    await service.request('/repos/a');
+    expect(onRunningChanged).toHaveBeenCalledTimes(2);
   });
 });
 

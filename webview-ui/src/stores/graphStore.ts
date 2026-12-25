@@ -161,6 +161,10 @@ interface GraphStore {
    * would disable every control in a view that has no way to cancel the work.
    */
   peerOperationInProgress: boolean;
+  /** This view's own Fetch request is running. */
+  fetchInProgress: boolean;
+  /** The extension is fetching the displayed repository on its own. */
+  backgroundFetchRunning: boolean;
   rebaseConflictInfo: RebaseConflictInfo | undefined;
   revertInProgress: boolean;
   /** A merge is paused mid-conflict, so Continue/Abort Merge apply. */
@@ -396,6 +400,8 @@ interface GraphStore {
   setRevertOptions: (options: RevertOptions) => void;
   setRebaseInProgress: (inProgress: boolean) => void;
   setPeerOperationInProgress: (busy: boolean) => void;
+  setFetchInProgress: (inProgress: boolean) => void;
+  setBackgroundFetchRunning: (running: boolean) => void;
   setRebaseConflictInfo: (info: RebaseConflictInfo | undefined) => void;
   setRevertInProgress: (inProgress: boolean) => void;
   setMergeInProgress: (inProgress: boolean) => void;
@@ -675,6 +681,8 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
   revertOptions: { mode: 'commit' },
   rebaseInProgress: false,
   peerOperationInProgress: false,
+  fetchInProgress: false,
+  backgroundFetchRunning: false,
   rebaseConflictInfo: undefined,
   revertInProgress: false,
   mergeInProgress: false,
@@ -1026,6 +1034,8 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
   setRevertOptions: (revertOptions) => set({ revertOptions }),
   setRebaseInProgress: (rebaseInProgress) => set({ rebaseInProgress }),
   setPeerOperationInProgress: (peerOperationInProgress) => set({ peerOperationInProgress }),
+  setFetchInProgress: (fetchInProgress) => set({ fetchInProgress }),
+  setBackgroundFetchRunning: (backgroundFetchRunning) => set({ backgroundFetchRunning }),
   setRebaseConflictInfo: (rebaseConflictInfo) => set({ rebaseConflictInfo }),
   setRevertInProgress: (revertInProgress) => set({ revertInProgress }),
   setMergeInProgress: (mergeInProgress) => set({ mergeInProgress }),

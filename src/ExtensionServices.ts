@@ -58,6 +58,7 @@ export class ExtensionServices implements vscode.Disposable {
   /** Wired to the tab registry after construction — the registry needs these services. */
   private broadcastToTabs: (message: ResponseMessage) => void = () => {};
   private reloadAllTabs: () => void = () => {};
+  private updateTabsBackgroundFetch: () => void = () => {};
 
   constructor(
     readonly context: vscode.ExtensionContext,
@@ -76,6 +77,7 @@ export class ExtensionServices implements vscode.Disposable {
         keepFetchHead: canFetchKeepingFetchHead(await this.getGitVersion(repoPath)),
       }),
       onFetched: (repoPath) => void this.watcherHub.notifyRepoChanged(repoPath),
+      onRunningChanged: () => this.updateTabsBackgroundFetch(),
     });
     this.whatsNew = new WhatsNewStore(context, log);
 
@@ -104,9 +106,12 @@ export class ExtensionServices implements vscode.Disposable {
   connectTabs(handlers: {
     broadcast: (message: ResponseMessage) => void;
     reloadAll: () => void;
+    /** Each tab answers for the repository it displays, so this carries no payload. */
+    backgroundFetchChanged: () => void;
   }): void {
     this.broadcastToTabs = handlers.broadcast;
     this.reloadAllTabs = handlers.reloadAll;
+    this.updateTabsBackgroundFetch = handlers.backgroundFetchChanged;
   }
 
   broadcast(message: ResponseMessage): void {

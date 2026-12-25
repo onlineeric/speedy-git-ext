@@ -395,6 +395,27 @@ describe('WebviewMessageRouter and the background fetch', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it('answers every fetch with `fetchFinished`, even one refused or thrown', async () => {
+    const finished = { type: 'fetchFinished' };
+
+    const done = createTrackedTestSetup({
+      gitBranchService: { fetch: vi.fn().mockResolvedValue({ success: true, value: 'Fetch completed' }) },
+    });
+    await done.router.dispatch({ type: 'fetch', payload: {} });
+    expect(done.postMessage).toHaveBeenLastCalledWith(finished);
+
+    const refused = createTrackedTestSetup({});
+    refused.waitForBackgroundFetch.mockImplementationOnce(async () => { refused.services.update({} as never); });
+    await refused.router.dispatch({ type: 'fetch', payload: {} });
+    expect(refused.postMessage).toHaveBeenLastCalledWith(finished);
+
+    const thrown = createTrackedTestSetup({
+      gitBranchService: { fetch: vi.fn().mockRejectedValue(new Error('spawn failed')) },
+    });
+    await expect(thrown.router.dispatch({ type: 'fetch', payload: {} })).rejects.toThrow('spawn failed');
+    expect(thrown.postMessage).toHaveBeenLastCalledWith(finished);
+  });
+
   it('refuses rather than push from a repository switched to during the wait', async () => {
     const push = vi.fn();
     const { router, waitForBackgroundFetch, services, postMessage, sendOperation } = createTrackedTestSetup({});
