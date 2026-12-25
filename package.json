@@ -2,9 +2,10 @@
   "name": "speedy-git-ext",
   "displayName": "Speedy Git",
   "description": "A performance-first, lightweight Git graph visualization extension for VS Code",
-  "version": "5.27.0",
+  "version": "5.27.1",
   "publisher": "onlineeric",
   "license": "MIT",
+  "homepage": "https://speedygit.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/onlineeric/speedy-git-ext"

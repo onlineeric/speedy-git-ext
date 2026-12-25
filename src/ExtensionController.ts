@@ -84,6 +84,9 @@ export class ExtensionController {
     this.shared.connectTabs({
       broadcast: (message) => this.registry.broadcast(message),
       reloadAll: () => this.registry.reloadAll(),
+      backgroundFetchChanged: () => {
+        for (const tab of this.registry.all()) tab.sendBackgroundFetchState();
+      },
     });
 
     this.context.subscriptions.push(

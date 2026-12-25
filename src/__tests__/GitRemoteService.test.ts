@@ -153,6 +153,22 @@ describe('GitRemoteService.getRemotes', () => {
     }
   });
 
+  it('reads a path with spaces, and a partial clone whose filter follows the URL', async () => {
+    const service = new GitRemoteService('/repo', mockLog);
+    vi.spyOn(service['executor'], 'execute').mockResolvedValue({
+      success: true,
+      value: {
+        stdout: 'origin\t/srv/my repos/x.git (fetch) [blob:none]\norigin\t/srv/my repos/x.git (push)\n',
+        stderr: '',
+      },
+    });
+
+    expect(await service.getRemotes()).toEqual({
+      success: true,
+      value: [{ name: 'origin', fetchUrl: '/srv/my repos/x.git', pushUrl: '/srv/my repos/x.git' }],
+    });
+  });
+
   it('returns empty array when no remotes configured', async () => {
     const service = new GitRemoteService('/repo', mockLog);
     vi.spyOn(service['executor'], 'execute').mockResolvedValue({

@@ -45,7 +45,7 @@ export type RequestMessage =
   | { type: 'getCommitDetails'; payload: { hash: string } }
   | { type: 'checkoutBranch'; payload: BranchCheckoutRequest }
   | { type: 'checkoutCommit'; payload: { hash: string } }
-  | { type: 'fetch'; payload: { remote?: string; prune?: boolean; filters?: Partial<GraphFilters> } }
+  | { type: 'fetch'; payload: { repoPath: string; remote?: string; prune?: boolean; filters?: Partial<GraphFilters> } }
   | { type: 'copyToClipboard'; payload: { text: string } }
   | { type: 'openDiff'; payload: { hash: string; filePath: string; parentHash?: string; status?: FileChangeStatus; isSubmodule?: boolean } }
   | { type: 'openFile'; payload: { hash: string; filePath: string } }
@@ -366,7 +366,14 @@ export type ResponseMessage =
    * Another Speedy Git view on THIS working tree is running a git operation.
    * A notice only — it never disables a control. See `RepoActivityRegistry`.
    */
-  | { type: 'peerActivity'; payload: { busy: boolean } };
+  | { type: 'peerActivity'; payload: { busy: boolean } }
+  /** Whether a background fetch of the displayed repository is running. Drives the Fetch button. */
+  | { type: 'backgroundFetchState'; payload: { running: boolean } }
+  /**
+   * This view's own `fetch` request ended, whatever the outcome; that arrives as `success` or `error`.
+   * `repoPath` echoes the request, since the view may show another repository by now.
+   */
+  | { type: 'fetchFinished'; payload: { repoPath: string } };
 
 export type Message = RequestMessage | ResponseMessage;
 
@@ -425,7 +432,7 @@ const RESPONSE_TYPES: Record<ResponseMessage['type'], true> = {
   whatsNew: true,
   initialData: true,
   compareResult: true, compareError: true,
-  peerActivity: true,
+  peerActivity: true, backgroundFetchState: true, fetchFinished: true,
 };
 
 export function isRequestMessage(msg: Message): msg is RequestMessage {

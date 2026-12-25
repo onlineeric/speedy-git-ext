@@ -13,10 +13,14 @@ export interface BackgroundFetchDependencies {
   readonly identities: Pick<GitRepoIdentityService, 'resolve' | 'peek'>;
   /** Whether a graph is running an operation on any working tree of this object store right now. */
   readonly isBusy: (commonGitDir: string) => boolean;
+  /** Without a remote there is nothing to fetch, so nothing starts and no Fetch button moves. */
+  readonly hasRemotes: (repoPath: string) => Promise<boolean>;
   /** Must never prompt: nobody asked for this fetch. */
   readonly fetch: (repoPath: string) => Promise<Result<{ changed: boolean }>>;
   /** Refreshes the graphs showing this repository. Skipped when nothing changed. */
   readonly onFetched: (repoPath: string) => void;
+  /** A fetch started or ended: `isRunning` now answers differently for the graphs sharing its object store. */
+  readonly onRunningChanged: () => void;
 }
 
 /**
@@ -39,15 +43,23 @@ export class BackgroundFetchService {
     if (!resolved.success) return;
 
     const { commonGitDir } = resolved.value;
-    const lastStartedAt = this.lastStartedAt.get(commonGitDir);
-    if (lastStartedAt !== undefined && Date.now() - lastStartedAt < BACKGROUND_FETCH_MIN_INTERVAL_MS) return;
-    // `running` outlives the interval when the remote is slow and the timeout is long or off.
-    if (this.running.has(commonGitDir) || this.deps.isBusy(commonGitDir)) return;
+    if (!this.mayStart(commonGitDir) || !(await this.deps.hasRemotes(repoPath))) return;
+    // Asked again: another request or an operation may have started during the read.
+    if (!this.mayStart(commonGitDir)) return;
 
     this.lastStartedAt.set(commonGitDir, Date.now());
-    const run = this.run(repoPath).finally(() => this.running.delete(commonGitDir));
+    const run = this.run(repoPath).finally(() => {
+      this.running.delete(commonGitDir);
+      this.deps.onRunningChanged();
+    });
     this.running.set(commonGitDir, run);
+    this.deps.onRunningChanged();
     await run;
+  }
+
+  /** Whether a background fetch is updating the remote refs this repository shows. */
+  isRunning(repoPath: string): boolean {
+    return this.runningFetch(repoPath) !== undefined;
   }
 
   /**
@@ -56,8 +68,7 @@ export class BackgroundFetchService {
    * and that error would land on the one the user asked for.
    */
   async waitUntilIdle(repoPath: string): Promise<void> {
-    const identity = this.deps.identities.peek(repoPath);
-    const run = identity && this.running.get(identity.commonGitDir);
+    const run = this.runningFetch(repoPath);
     if (!run) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -66,6 +77,18 @@ export class BackgroundFetchService {
     });
     await Promise.race([run, maxWait]);
     clearTimeout(timer);
+  }
+
+  private mayStart(commonGitDir: string): boolean {
+    const lastStartedAt = this.lastStartedAt.get(commonGitDir);
+    if (lastStartedAt !== undefined && Date.now() - lastStartedAt < BACKGROUND_FETCH_MIN_INTERVAL_MS) return false;
+    // `running` outlives the interval when the remote is slow and the timeout is long or off.
+    return !this.running.has(commonGitDir) && !this.deps.isBusy(commonGitDir);
+  }
+
+  private runningFetch(repoPath: string): Promise<void> | undefined {
+    const identity = this.deps.identities.peek(repoPath);
+    return identity ? this.running.get(identity.commonGitDir) : undefined;
   }
 
   private async run(repoPath: string): Promise<void> {

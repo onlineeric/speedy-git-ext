@@ -28,6 +28,16 @@
   50% { background-color: var(--vscode-inputValidation-warningBackground); }
 }
 
+/* The Fetch button while a fetch runs: the arrow drops out of the cloud and off
+   the icon's bottom edge, then starts again. Distances are in the icon's own
+   12-unit viewBox. Like Refresh's spin it is not gated on reduced motion: it
+   says that work is running. */
+@keyframes fetch-arrow {
+  0% { opacity: 0; transform: translateY(-3.5px); }
+  30%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(3.5px); }
+}
+
 /* What's New dialog. The countdown bar runs regardless of motion preference —
    it carries information (how long until Close enables), not decoration. */
 @keyframes whats-new-countdown {
@@ -268,6 +278,9 @@
   }
   .animate-head-flash {
     animation: head-flash 0.5s ease-in-out 3;
+  }
+  .animate-fetch-arrow {
+    animation: fetch-arrow 1s linear infinite;
   }
   .animate-unsaved-flash {
     animation: unsaved-flash 0.4s ease-in-out 2;

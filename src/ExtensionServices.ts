@@ -9,6 +9,7 @@ import { GitConfigService } from './services/GitConfigService.js';
 import { GitDiffService } from './services/GitDiffService.js';
 import { GitHubAuthService, type AvatarAuthChange } from './services/GitHubAuthService.js';
 import { GitHubAvatarService } from './services/GitHubAvatarService.js';
+import { GitRemoteService } from './services/GitRemoteService.js';
 import { GitRepoDiscoveryService } from './services/GitRepoDiscoveryService.js';
 import { GitRepoIdentityService } from './services/GitRepoIdentityService.js';
 import { GitWatcherHub } from './services/GitWatcherHub.js';
@@ -58,6 +59,7 @@ export class ExtensionServices implements vscode.Disposable {
   /** Wired to the tab registry after construction — the registry needs these services. */
   private broadcastToTabs: (message: ResponseMessage) => void = () => {};
   private reloadAllTabs: () => void = () => {};
+  private updateTabsBackgroundFetch: () => void = () => {};
 
   constructor(
     readonly context: vscode.ExtensionContext,
@@ -72,10 +74,16 @@ export class ExtensionServices implements vscode.Disposable {
       log,
       identities: this.identities,
       isBusy: (commonGitDir) => this.activity.isStoreBusy(commonGitDir),
+      hasRemotes: async (repoPath) => {
+        const remotes = await new GitRemoteService(repoPath, log).getRemotes();
+        // Unreadable is not "none": let the fetch itself decide.
+        return !remotes.success || remotes.value.length > 0;
+      },
       fetch: async (repoPath) => new GitBranchService(repoPath, log).fetchInBackground({
         keepFetchHead: canFetchKeepingFetchHead(await this.getGitVersion(repoPath)),
       }),
       onFetched: (repoPath) => void this.watcherHub.notifyRepoChanged(repoPath),
+      onRunningChanged: () => this.updateTabsBackgroundFetch(),
     });
     this.whatsNew = new WhatsNewStore(context, log);
 
@@ -104,9 +112,12 @@ export class ExtensionServices implements vscode.Disposable {
   connectTabs(handlers: {
     broadcast: (message: ResponseMessage) => void;
     reloadAll: () => void;
+    /** Each tab answers for the repository it displays, so this carries no payload. */
+    backgroundFetchChanged: () => void;
   }): void {
     this.broadcastToTabs = handlers.broadcast;
     this.reloadAllTabs = handlers.reloadAll;
+    this.updateTabsBackgroundFetch = handlers.backgroundFetchChanged;
   }
 
   broadcast(message: ResponseMessage): void {

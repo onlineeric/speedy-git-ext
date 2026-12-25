@@ -74,7 +74,8 @@ export class GitRemoteService {
       const trimmed = line.trim();
       if (!trimmed) continue;
       // Format: origin	https://github.com/user/repo.git (fetch)
-      const match = trimmed.match(/^(\S+)\s+(\S+)\s+\((fetch|push)\)$/);
+      // The URL may be a path with spaces, and a partial clone's filter follows: `(fetch) [blob:none]`.
+      const match = trimmed.match(/^(\S+)\s+(.+)\s+\((fetch|push)\)(?:\s+\[[^\]]*\])?$/);
       if (!match) continue;
       const [, name, url, type] = match;
       const existing = remoteMap.get(name) ?? { name, fetchUrl: '', pushUrl: '' };

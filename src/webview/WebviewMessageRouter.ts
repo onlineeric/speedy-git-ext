@@ -161,6 +161,10 @@ export class WebviewMessageRouter {
       throw error;
     } finally {
       activity?.dispose();
+      // Here rather than in the handler, so a refusal or a throw also releases the Fetch button.
+      if (message.type === 'fetch') {
+        this.context.postMessage({ type: 'fetchFinished', payload: { repoPath: message.payload.repoPath } });
+      }
       this.context.telemetry.sendOperation(
         message.type as TrackedOperation,
         outcome,

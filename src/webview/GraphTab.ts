@@ -159,6 +159,7 @@ export class GraphTab {
     // it — up front, so a tab created while a peer is mid-operation shows the
     // notice from its first paint rather than only after the next change.
     this.sendPeerActivity();
+    this.sendBackgroundFetchState();
   }
 
   reveal(preserveFocus = false): void {
@@ -199,6 +200,12 @@ export class GraphTab {
     this.postMessage({ type: 'peerActivity', payload: { busy } });
   }
 
+  /** Whether the displayed repository is being fetched in the background right now. */
+  sendBackgroundFetchState(): void {
+    const running = this.shared.backgroundFetch.isRunning(this.runtime.currentRepoPath);
+    this.postMessage({ type: 'backgroundFetchState', payload: { running } });
+  }
+
   /**
    * Show a different repository in this tab.
    *
@@ -217,6 +224,8 @@ export class GraphTab {
     this.dataLoader.resetRepoScopedState();
     this.panelHost.setTitle(panelTitleFor(repoPath));
     await this.resolveIdentity();
+    // The previous repository's fetch says nothing about this one.
+    this.sendBackgroundFetchState();
     this.options.onDisplayedRepoChanged(this);
     return generation;
   }

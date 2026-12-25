@@ -221,6 +221,12 @@ class RpcClient {
       case 'peerActivity':
         store.setPeerOperationInProgress(message.payload.busy);
         break;
+      case 'backgroundFetchState':
+        store.setBackgroundFetchRunning(message.payload.running);
+        break;
+      case 'fetchFinished':
+        store.setRepoFetching(message.payload.repoPath, false);
+        break;
       case 'branches':
         store.setBranches(message.payload.branches);
         break;
@@ -574,7 +580,9 @@ class RpcClient {
   }
 
   fetch(remote?: string, prune?: boolean, filters?: Partial<{ branches?: string[]; author?: string; maxCount: number }>) {
-    this.send({ type: 'fetch', payload: { remote, prune, filters } });
+    const { displayedRepoPath, setRepoFetching } = useGraphStore.getState();
+    setRepoFetching(displayedRepoPath, true);
+    this.send({ type: 'fetch', payload: { repoPath: displayedRepoPath, remote, prune, filters } });
   }
 
   fastForwardLocalBranch(remote: string, branch: string, setUpstream?: boolean) {

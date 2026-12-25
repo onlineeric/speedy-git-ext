@@ -292,8 +292,9 @@ export function RefreshIcon({ className }: IconProps) {
   );
 }
 
-/** Cloud with download arrow for fetch — 12×12, inherits text color via currentColor */
-export function FetchIcon({ className }: IconProps) {
+/** Cloud with download arrow for fetch — 12×12, inherits text color via currentColor.
+ *  `animating` drops the arrow out of the cloud in a loop, while a fetch runs. */
+export function FetchIcon({ className, animating = false }: IconProps & { animating?: boolean }) {
   return (
     <svg width={12} height={12} viewBox="0 0 12 12" fill="none" className={className} aria-hidden>
       <path
@@ -303,7 +304,14 @@ export function FetchIcon({ className }: IconProps) {
         strokeLinecap="round"
         fill="none"
       />
-      <path d="M 5.8 7.5 V 12 M 4 10.3 L 5.8 12 L 7.6 10.3" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        className={animating ? 'animate-fetch-arrow' : undefined}
+        d="M 5.8 7.5 V 12 M 4 10.3 L 5.8 12 L 7.6 10.3"
+        stroke="currentColor"
+        strokeWidth={1.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
