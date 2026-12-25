@@ -11,4 +11,7 @@ test-repo-submodules/
 Thumbs.db
 .worktrees/
 .claude/.gitignore/
+website/dist/
+website/.astro/
+website/.wrangler/
 AGENTS.md

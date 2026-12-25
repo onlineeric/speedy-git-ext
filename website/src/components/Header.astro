@@ -1,0 +1,71 @@
+---
+/**
+ * Wide windows show everything in one row. Narrower ones move the links and selectors into a
+ * menu. On a phone, pages with a sidebar already have Starlight's menu button, whose menu ends
+ * with the same `SiteMenu`, so ours is left out there.
+ */
+import { Icon } from '@astrojs/starlight/components';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import HeaderLinks from './HeaderLinks.astro';
+import Selectors from './Selectors.astro';
+import SiteMenu from './SiteMenu.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="header">
+  <SiteTitle />
+  <div class="links sl-hidden lg:sl-flex print:hidden"><HeaderLinks /></div>
+  <div class="search print:hidden"><Search /></div>
+  <div class="selectors sl-hidden lg:sl-flex print:hidden"><Selectors /></div>
+  <div class:list={['menu', 'lg:sl-hidden', 'print:hidden', { 'sl-hidden md:sl-block': hasSidebar }]}>
+    <button popovertarget="site-menu" aria-label={Astro.locals.t('menuButton.accessibleLabel')}>
+      <Icon name="bars" />
+    </button>
+    <div id="site-menu" popover><SiteMenu /></div>
+  </div>
+</div>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+  }
+
+  .links {
+    font-size: var(--sl-text-sm);
+  }
+
+  .search {
+    margin-inline-start: auto;
+  }
+
+  .selectors {
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .menu button {
+    display: flex;
+    border: 0;
+    padding: 0.5rem;
+    background: transparent;
+    color: var(--sl-color-white);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  #site-menu {
+    inset: var(--sl-nav-height) 0 auto;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    padding: 0 var(--sl-nav-pad-x);
+    background: var(--sl-color-bg-nav);
+    color: inherit;
+  }
+</style>

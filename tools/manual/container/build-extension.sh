@@ -10,7 +10,7 @@ source_dir=$WORK_DIR/source
 rm -rf "$source_dir" "$EXTENSIONS_DIR"
 mkdir -p "$source_dir" "$EXTENSIONS_DIR"
 tar -C /repo --exclude=.git --exclude=node_modules --exclude=./dist --exclude='*.vsix' \
-    --exclude=./tools --exclude='.env*' -cf - . | tar -C "$source_dir" -xf -
+    --exclude=./tools --exclude=./website --exclude='.env*' -cf - . | tar -C "$source_dir" -xf -
 
 cd "$source_dir"
 echo "Installing dependencies..."

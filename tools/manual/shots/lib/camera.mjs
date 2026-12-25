@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const SETTLE_MS = 350;
 
-/** Saves the pictures of one chapter to `images/<chapter>/<name>.png`. */
+/** Saves the pictures of one chapter to `website/src/assets/manual/<chapter>/<name>.png`. */
 export class Camera {
   #page;
   #graph;
