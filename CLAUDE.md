@@ -334,14 +334,33 @@ Menu/dialog composition:
 
 ## Restrictions
 
-- **Packages**: NEVER auto-install; provide install commands for me to run manually
-- **Git**: NEVER commit or merge; only readonly operations (`git log`, `git status`, `git diff`) and create PR, create branch only if I ask you to do so, or if speckit workflow requires it.
-- **Claude Code cloud sessions are the exception to the Git rule above.** That rule is for local sessions on my machine. A cloud session (claude.ai/code — a fresh, ephemeral container) loses anything not pushed, so there you may create branches, commit and push to the session's working branch without asking. Still never merge, never force-push a shared branch, and never push to a branch other than the one the session was given unless I ask.
-  - **Commit identity in cloud sessions: I am the author, Claude is the committer.** Before the first commit, set it in the repo's local config:
-    ```bash
-    git config author.name  "Eric Cheng"
-    git config author.email "online.eric@gmail.com"
-    git config committer.name  "Claude"
-    git config committer.email "noreply@anthropic.com"
-    ```
-    The author email is what GitHub counts on my Contributions graph. The committer must stay Claude because the container signs commits with Claude's key — a signature only shows **Verified** when it matches the committer. Check with `git log -1 --format='%an <%ae> | %cn <%ce>'`. Local sessions need none of this: my own `user.name`/`user.email` cover both roles there.
+### Local sessions (any agent on my machine)
+
+- **Packages**: NEVER install, add, upgrade or remove packages; provide the commands for me to run manually.
+- **Git**: read-only by default (`git log`, `git status`, `git diff`). NEVER stage, commit, merge, push, or create a branch or PR on your own initiative; do it only when I ask, and only the action I asked for. Asking for a commit is not asking for a push. Running a speckit workflow counts as asking for the branch it creates.
+
+### Claude Code cloud sessions (claude.ai/code)
+
+The local restrictions above do not apply here: the container is fresh and ephemeral, and anything not pushed is lost.
+
+- **Allowed without asking**: install packages, create branches, commit, and push to the session's working branch.
+- **Still only when I ask**: merge, force-push a shared branch, or push to any branch other than the session's own.
+
+### Commit identity (local and cloud sessions)
+
+**I am the author, Claude is the committer**, for every commit Claude Code makes, including one I ask for locally. The author email is what GitHub counts on my Contributions graph.
+
+- **Cloud**: set it once in the repo's local config, before the first commit:
+  ```bash
+  git config author.name  "Eric Cheng"
+  git config author.email "online.eric@gmail.com"
+  git config committer.name  "Claude"
+  git config committer.email "noreply@anthropic.com"
+  ```
+  The committer must stay Claude because the container signs commits with Claude's key, and a signature only shows **Verified** when it matches the committer.
+- **Local**: pass it on each command and NEVER write it to git config, because that would also make Claude the committer of the commits I make myself:
+  ```bash
+  git -c author.name="Eric Cheng" -c author.email="online.eric@gmail.com" \
+      -c committer.name="Claude" -c committer.email="noreply@anthropic.com" commit ...
+  ```
+- **Check** after committing: `git log -1 --format='%an <%ae> | %cn <%ce>'`.
