@@ -53,10 +53,24 @@ To debug: use VS Code launch configs "Run Extension" or "Run Extension (Watch)" 
 
 ### User Manual
 
-`tools/manual/` holds the user manual, its demo environment and its screenshot scripts. Before any manual work read
+The manual's text and pictures are part of the website (`website/`); `tools/manual/` holds its demo environment and
+screenshot scripts. Before any manual work read
 `specs/create-user-menu.md` (plan, progress, where to resume), then `tools/manual/README.md` (the environment). In short: `./tools/manual/start.sh [name]` builds the current
 source into a Docker demo, `./tools/manual/shoot.sh [--name <name>] <chapter>` retakes a chapter's screenshots. Each agent
 uses its own named environment. A change to a menu, dialog or toolbar item makes that chapter's screenshots out of date.
+
+### Website
+
+`website/` is the Astro + Starlight site for `speedygit.com`: the home page and the user manual. It has its own
+`package.json` and lockfile, and never ships with the extension. Before any website work read `specs/create-website.md`
+(rules, decisions, progress). No personal information may appear on it. Run in `website/`:
+
+```bash
+pnpm install   # once
+pnpm dev       # live preview, without search
+pnpm build     # build to website/dist/
+pnpm preview   # serve the build as Cloudflare does, with search
+```
 
 ## Architecture
 
@@ -68,6 +82,7 @@ VS Code extension with **backend** (Node.js extension host) and **frontend** (Re
 | `src/services/` | One `Git<Domain>Service` per git area; all repo-bound, all returning `Result<T, GitError>`. `GitExecutor` is the only place git is actually spawned (one timeout for every command, `speedyGit.git.timeoutSeconds` via `services/gitCommandTimeout.ts` — no per-call overrides, 0 = none — and a no-op `GIT_EDITOR` by default, so no command can hang waiting on an editor — pass `env` to override where a real one is needed) |
 | `src/webview/` | Backend webview subsystem (see below) |
 | `webview-ui/src/` | Frontend — Vite + React → `dist/webview/` |
+| `website/` | speedygit.com — Astro + Starlight → `website/dist/`. Separate from the extension |
 | `shared/` | Types shared across the boundary: `types.ts`, `messages.ts` (RPC unions), `errors.ts` (`Result`/`GitError`), `gitRefValidation.ts`, `telemetry.ts` |
 
 **`@shared/*` → `shared/*`** (configured in webview tsconfig, Vite, and vitest).

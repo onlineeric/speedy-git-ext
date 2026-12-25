@@ -5,6 +5,8 @@
 #   ./tools/manual/start.sh [name]     name defaults to "default"
 source "$(dirname "$0")/common.sh"
 
+images_dir=$REPO_DIR/website/src/assets/manual
+
 name=${1:-default}
 container=$(container_name "$name")
 ensure_docker
@@ -12,9 +14,15 @@ image=$(image_name)
 ensure_image "$image"
 
 docker rm --force "$container" > /dev/null 2>&1 || true
-mkdir -p "$MANUAL_DIR/images"
+mkdir -p "$images_dir"
+# Claude's cloud machines inspect TLS, so the container's pnpm must trust the same certificates.
+ca_args=()
+if [[ ${CLAUDE_CODE_REMOTE:-} == true && -f ${SSL_CERT_FILE:-} ]]; then
+  ca_args=(--volume "$SSL_CERT_FILE:/etc/manual-ca.crt:ro" --env NODE_EXTRA_CA_CERTS=/etc/manual-ca.crt)
+fi
 docker run --detach --name "$container" --platform linux/amd64 --shm-size 1g \
-  --volume "$REPO_DIR:/repo:ro" --volume "$MANUAL_DIR/images:/images" \
+  --volume "$REPO_DIR:/repo:ro" --volume "$images_dir:/images" \
+  ${ca_args[@]+"${ca_args[@]}"} \
   --publish 127.0.0.1::8080 "$image" > /dev/null
 
 echo "Building the extension from the current source..."

@@ -2,7 +2,7 @@
 
 Everything needed to write the Speedy Git user manual with real screenshots: a demo
 environment in Docker, and scripts that click through the extension and photograph it.
-All state lives in this folder, so any person or agent can stop and resume from the repository.
+The text and pictures it produces live in `website/`, so any person or agent can stop and resume from the repository.
 
 Nothing here ships with the extension (`tools/**` is in `.vscodeignore`).
 
@@ -40,12 +40,14 @@ tools/manual/
 ├── Dockerfile                    # Tools only, never the extension
 ├── container/                    # Scripts and settings used inside the container
 ├── demo/                         # Creates the demo repositories
-├── shots/
-│   ├── run.mjs                   # Runs the chapters
-│   ├── lib/                      # Open the editor, act in the graph, take pictures
-│   └── chapters/                 # One script per manual chapter
-└── images/<chapter>/             # Screenshots, committed (except smoke/)
+└── shots/
+    ├── run.mjs                   # Runs the chapters
+    ├── lib/                      # Open the editor, act in the graph, take pictures
+    └── chapters/                 # One script per manual chapter
 ```
+
+Screenshots go to `website/src/assets/manual/<chapter>/` and are committed, except `smoke/`. The chapter
+text is in `website/src/content/docs/manual/`.
 
 ## Write a chapter's screenshots
 
@@ -59,7 +61,7 @@ export const editor = { project: 'acme-docs', width: 1180, height: 700 };
 
 export default async function chapter({ page, graph, camera }) {
   await openMenu(graph, commit(graph, 'Add contact page'));
-  await camera.menu('commit-menu'); // images/<chapter>/commit-menu.png
+  await camera.menu('commit-menu'); // website/src/assets/manual/<chapter>/commit-menu.png
 }
 ```
 
@@ -125,4 +127,4 @@ New sessions then start with the image on disk. Publish again after changing the
 ## Plan and progress
 
 See [`specs/create-user-menu.md`](../../specs/create-user-menu.md): what to write, how to write a chapter,
-and where to resume.
+and where to resume. The website has its own plan: [`specs/create-website.md`](../../specs/create-website.md).

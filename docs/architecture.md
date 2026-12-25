@@ -539,8 +539,26 @@ tools/manual/                     # User manual workspace; never packaged (.vsco
 ├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store
 ├── container/                    # Runs inside: boot, build the extension from a copy of the source, reset the demo
 ├── demo/                         # Demo repositories: DemoRepo (repo.mjs) + one builder per repository
-├── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter)
-└── images/                       # Committed screenshots, one folder per chapter (smoke/ is ignored)
+└── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter)
+```
+
+```
+website/                          # speedygit.com (Astro + Starlight); never packaged. Plan: specs/create-website.md
+├── astro.config.mjs              # Languages, sidebar (the manual's table of contents), component overrides
+├── wrangler.jsonc                # Cloudflare Workers, static files only
+├── public/                       # Files served as they are (favicon)
+└── src/
+    ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
+    ├── components/
+    │   ├── Header.astro          # Replaces Starlight's header; one row when wide, a menu when narrow
+    │   ├── HeaderLinks.astro     # Features, Manual, Changelog, in the current language
+    │   ├── Selectors.astro       # GitHub link, then the theme, language and version selectors
+    │   ├── SiteMenu.astro        # Links and selectors for the narrow menus (also Starlight's MobileMenuFooter)
+    │   └── VersionSelect.astro   # One entry per major version; replaced by starlight-versions at version 6
+    ├── content/i18n/             # `site.*` strings per language
+    ├── content/docs/             # Pages: English at the root, translations in zh-tw/ and ja/
+    │   └── manual/               # Manual chapters
+    └── assets/manual/            # Committed screenshots, one folder per chapter (smoke/ is ignored)
 ```
 
 Tests live in `__tests__/` directories beside the code they cover (Vitest).

@@ -1,0 +1,16 @@
+---
+/**
+ * One entry per major version. Until version 6 there is nothing to archive, so this is a
+ * single entry; `starlight-versions` replaces it then (see specs/create-website.md).
+ */
+import Select from '@astrojs/starlight/components/Select.astro';
+
+const label = `v5.x (${Astro.locals.t('site.latest')})`;
+---
+
+<Select
+  icon="seti:git"
+  label={Astro.locals.t('site.version')}
+  options={[{ label, value: '5.x', selected: true }]}
+  width="9em"
+/>

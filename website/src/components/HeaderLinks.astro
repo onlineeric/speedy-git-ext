@@ -1,0 +1,32 @@
+---
+// The home page of the current language: `/`, `/zh-tw/` or `/ja/`.
+const home = Astro.locals.starlightRoute.siteTitleHref;
+
+const links = [
+  { label: Astro.locals.t('site.features'), href: `${home}#features` },
+  { label: Astro.locals.t('site.manual'), href: `${home}manual/getting-started/` },
+  { label: Astro.locals.t('site.changelog'), href: `${home}changelog/` },
+];
+---
+
+<nav aria-label={Astro.locals.t('site.links')}>
+  {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

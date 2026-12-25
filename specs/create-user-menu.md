@@ -2,11 +2,13 @@
 
 This file is the plan and the progress tracker for the user manual. A new session needs only this
 file to resume. It says **what** to do and **where we are**; `tools/manual/README.md` says **how**
-the demo environment works.
+the demo environment works. The manual is published on the website, which has its own plan:
+[`create-website.md`](create-website.md).
 
 ## Resume here
 
-**Next action:** draft the three prototype chapters: Toolbar, Commit details, Tags (Create Tag only).
+**Next action:** wait for phases 1 and 2 of [`create-website.md`](create-website.md) (website skeleton, then
+look and feel). After them, draft the three prototype chapters: Toolbar, Commit details, Tags (Create Tag only).
 
 **Branch:** `feature/user-manual-env`, created from `dev`. Once it is merged, start from `dev`.
 
@@ -24,14 +26,15 @@ Steps for the agent:
 ## Goal
 
 A complete user manual for people who use the extension, covering every screen, feature and button,
-with real screenshots. It lives in this repository as Markdown and is easy to update after a UI change.
+with real screenshots. It is published at `speedygit.com`, lives in this repository as Markdown, and is easy to update after a UI change.
 
 ## Decisions
 
 Agreed with Eric:
 
-- Everything for the manual stays in `tools/manual/`, so work can stop and resume from the repository.
-- The manual is Markdown, built feature by feature.
+- The text and pictures live in `website/`; the demo environment and screenshot scripts stay in `tools/manual/`.
+  Work can stop and resume from the repository.
+- The manual is Markdown, built feature by feature, and published as web pages with Starlight.
 - Screenshots come from the Docker demo environment, never from a personal machine or a real repository.
 - Start with a few prototype chapters and settle the style. Only then write the rest.
 
@@ -49,15 +52,21 @@ Working defaults, until Eric decides at the prototype review:
 
 | File | Purpose | Written by |
 | --- | --- | --- |
-| `tools/manual/docs/<chapter>.md` | The manual text that users read | Agent, reviewed by Eric |
+| `website/src/content/docs/manual/<chapter>.md` | The manual text that users read | Agent, reviewed by Eric |
 | `tools/manual/shots/chapters/<chapter>.mjs` | Clicks through the extension and takes the pictures | Agent |
-| `tools/manual/images/<chapter>/*.png` | The pictures | `shoot.sh`, never by hand |
+| `website/src/assets/manual/<chapter>/*.png` | The pictures | `shoot.sh`, never by hand |
 
-`tools/manual/docs/README.md` is the manual's table of contents. Create it with the first chapter.
-All three files use the same `<chapter>` name, and the text links to pictures by fixed file name:
+All three files use the same `<chapter>` name. The website's sidebar is the table of contents: add each new
+chapter to `sidebar` in `website/astro.config.mjs`. Start a chapter with front matter instead of a `#` heading,
+and link to pictures by fixed file name:
 
 ```md
-![The Speedy Git toolbar](../images/toolbar/overview.png)
+---
+title: Toolbar
+description: What every button in the Speedy Git toolbar does.
+---
+
+![The Speedy Git toolbar](../../../assets/manual/toolbar/overview.png)
 ```
 
 ## Workflow per chapter
@@ -82,7 +91,8 @@ A first draft, to be corrected during the prototype review:
 - Start each chapter with one or two sentences on what the feature is for, then a picture.
 - Use numbered steps for tasks, and a table for a set of buttons or options.
 - Put UI labels in bold, spelled exactly as in the extension.
-- Say clearly when an action can lose work or rewrite history.
+- Say clearly when an action can lose work or rewrite history: `:::caution` for rewriting history,
+  `:::danger` for losing work.
 - Crop pictures to what the text discusses.
 
 ## Plan and progress
@@ -101,8 +111,8 @@ Status values: `todo`, `doing`, `review`, `done`.
 Published image: `ghcr.io/onlineeric/speedy-git-manual:3299df6fe8d7`. `start.sh` works out this tag from the
 image's build files, so publish again only after changing one of them.
 
-Eric built, tested and published it from WSL. Still untested: the cloud environment's setup script, and
-downloading the image in a new cloud session.
+Eric built, tested and published it from WSL. Downloading the image in a new cloud session works too. Still untested:
+the cloud environment's setup script.
 
 ### Phase 2: Prototype
 
@@ -146,9 +156,9 @@ chapters and its own named environment, as described in `tools/manual/README.md`
 | Task | Status |
 | --- | --- |
 | Check that every component, command and setting is covered by a chapter | todo |
-| Retake all pictures from one version, and state that version in the table of contents | todo |
+| Retake all pictures from one version, and state that version in the manual | todo |
 | Link the manual from the main `README.md` | todo |
-| Decide whether to publish it as a website | todo |
+| Decide whether to publish it as a website | done: yes, see [`create-website.md`](create-website.md) |
 
 ## After a new Speedy Git version
 
@@ -171,6 +181,7 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-25: Decided to publish the manual on the website. Text and pictures moved to `website/`.
 - 2026-12-25: Eric published the tools image and made it public.
 - 2026-12-25: Wrote this plan. Agreed on Markdown and one set of files per feature.
 - 2026-12-24: Built and tested the demo environment (Speedy Git 5.27.0).
