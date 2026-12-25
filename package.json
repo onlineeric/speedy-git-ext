@@ -5,6 +5,7 @@
   "version": "5.27.0",
   "publisher": "onlineeric",
   "license": "MIT",
+  "homepage": "https://speedygit.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/onlineeric/speedy-git-ext"
