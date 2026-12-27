@@ -7,8 +7,9 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** wait for Eric's review of `toolbar` and `commit-details`. Apply his comments, update the style rules,
-then do `tags`. `getting-started` is a short first version, so that the site has an entry page.
+**Next action:** wait. The [table of contents](#chapters) is agreed, but Eric has not asked to start the remaining
+chapters, and has not yet commented on `toolbar` and `commit-details`. When he says go: first move the screenshots to
+`test-repo` (see [Screenshot repository](#screenshot-repository)), then split the sidebar into the eight groups.
 
 **Branch:** `feature/user-manual-env`, created from `dev`. Once it is merged, start from `dev`.
 
@@ -45,8 +46,19 @@ Working defaults, until Eric decides at the prototype review:
 | Manual language | English, matching the extension's UI and the main README |
 | Theme | VS Code Dark Modern |
 | Picture area | The first overview shows the whole VS Code window; all others show only Speedy Git |
-| Demo content | The `acme-shop` repository as it is |
-| Small features | Grouped by topic: all tag actions are in `tags.md` |
+| Demo content | `test-repo` and its submodules; see [Screenshot repository](#screenshot-repository) |
+| Chapter size | One feature per chapter, as listed under [Chapters](#chapters) |
+
+## Screenshot repository
+
+Eric asked to use `test-repo` for the screenshots where possible. It has two submodules, so one picture can show all
+three dropdowns: repositories, submodules and branches. Not done yet; the demo still uses `acme-shop` and `acme-docs`.
+
+- `scripts/main.ts` and `scripts/generate-submodule-repos.ts` create it, with made-up authors. It has 20,000 commits
+  and takes more than two minutes to create, so keep a prepared copy instead of creating it before every chapter.
+- The scripts add no remote, stash or uncommitted changes. Add what a chapter needs to the copy inside the demo
+  container, never to the `test-repo` on Eric's computer.
+- Retake the pictures of `toolbar`, `commit-details` and the home page after the move.
 
 ## Files per chapter
 
@@ -99,7 +111,7 @@ A first draft, to be corrected during the prototype review:
 
 Status values: `todo`, `doing`, `review`, `done`.
 
-### Phase 1: Environment
+### Environment
 
 | Task | Owner | Status |
 | --- | --- | --- |
@@ -114,44 +126,116 @@ image's build files, so publish again only after changing one of them.
 Eric built, tested and published it from WSL. Downloading the image in a new cloud session works too. Still untested:
 the cloud environment's setup script.
 
-### Phase 2: Prototype
+### Chapters
 
-| Chapter | Covers | Main source (`webview-ui/src/components/`) | Status |
-| --- | --- | --- | --- |
-| `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | review |
-| `commit-details` | The details panel: commit information, files, list and tree view, diffs, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | review |
-| `tags` | Create Tag only; the other tag actions follow in phase 3 | `TagCreationDialog` | todo |
+Eric approved this table of contents on 27 December 2026: 8 groups, 46 chapters. **Do not start a `todo` chapter until
+Eric asks.** The groups become the groups of the website's sidebar, in this order.
 
-The prototype ends when Eric approves the style. Then update the working defaults and style rules above.
+A source without a path is a component in `webview-ui/src/components/`.
 
-### Phase 3: Remaining chapters
+| Group | Chapters | Done | In review | In progress |
+| --- | --- | --- | --- | --- |
+| 1. Get started | 4 | 0 | 1 | 1 |
+| 2. Choose what to show | 5 | 0 | 0 | 0 |
+| 3. Explore history | 6 | 0 | 1 | 0 |
+| 4. Work with changes | 6 | 0 | 0 | 0 |
+| 5. Worktrees | 4 | 0 | 0 | 0 |
+| 6. Edit history | 10 | 0 | 0 | 0 |
+| 7. Remotes | 5 | 0 | 0 | 0 |
+| 8. Customize and reference | 6 | 0 | 0 | 0 |
+| **Total** | **46** | **0** | **2** | **1** |
 
-A proposed split. Adjust it after the prototype.
+#### 1. Get started
 
-| Chapter | Covers | Main source | Status |
-| --- | --- | --- | --- |
-| `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | doing |
-| `graph` | Rows, lines, badges, columns, tooltip, signatures | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefBadgeLegend`, `SignatureColumnCell` | todo |
-| `search-and-filter` | Search, branch filter, author, message and date filters | `SearchWidget`, `FilterWidget`, `MultiBranchDropdown`, `AuthorContextMenu`, `DateContextMenu` | todo |
-| `compare` | Compare two commits, branches or the working tree | `CompareWidget`, `CompareMenuItems` | todo |
-| `uncommitted-changes` | Stage, unstage, select files, discard | `UncommittedContextMenu`, `FilePickerDialog`, `DiscardDialog`, `DiscardAllDialog` | todo |
-| `stashes` | Create, apply, pop and drop a stash | `StashDialog`, `StashContextMenu` | todo |
-| `commit-actions` | Checkout, cherry-pick, revert, reset, copy, and the menu as a whole | `useCommitMenuItems`, `CherryPickDialog`, `RevertDialog`, `MenuCopySubmenu` | todo |
-| `branches` | Create, checkout, rename, delete, fast-forward | `BranchContextMenu`, `BranchCheckoutDialogs`, `CreateBranchDialog`, `DeleteBranchDialog` | todo |
-| `tags` (rest) | Push and delete tags | `PushTagDialog`, `DeleteTagDialog` | todo |
-| `merge-and-rebase` | Merge, rebase, interactive rebase, autosquash | `MergeDialog`, `RebaseConfirmDialog`, `InteractiveRebaseDialog`, `AutosquashWarnings` | todo |
-| `edit-history` | Amend, fixup, drop | `AmendCommitDialog`, `FixupCommitDialog`, `DropCommitDialog`, `CommitHookWait` | todo |
-| `conflicts` | Continue or abort after a conflict | `RebaseConflictBanner`, `CherryPickConflictBanner` | todo |
-| `remotes` | Fetch, pull, push, manage remotes | `PushDialog`, `CheckoutWithPullDialog`, `RemoteManagementDialog` | todo |
-| `worktrees` | Create, open and remove a worktree | `WorktreeWidget`, `CreateWorktreeDialog`, `RemoveWorktreeDialog`, `WorktreeMenuItems` | todo |
-| `multiple-graphs` | Several graph tabs, repositories and submodules | `RepoSelector`, `SubmoduleSelector` | todo |
-| `settings` | View settings dialog and every VS Code setting | `ViewSettingsDialog`, `AvatarSettingsSection`, `AutolinkSettingsSection`, `GitSettingsSection`, `package.json` (configuration) | todo |
-| `help` | Help dialog, News, telemetry, common problems | `HelpDialog`, `WhatsNewDialog` | todo |
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1.1 | Getting started | `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | doing |
+| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | review |
+| 1.3 | Right-click menus | `right-click-menus` | An index of every item in the commit, branch, tag, stash, uncommitted, author, date and toolbar menus, each linked to its chapter | `CommitContextMenu`, `BranchContextMenu`, `StashContextMenu`, `UncommittedContextMenu`, `useCommitMenuItems` | todo |
+| 1.4 | Help and News | `help-and-news` | Help dialog, badge legend, release notes | `HelpDialog`, `WhatsNewDialog`, `RefBadgeLegend` | todo |
 
-After the prototype, several agents can write chapters at the same time. Give each agent its own
-chapters and its own named environment, as described in `tools/manual/README.md`.
+#### 2. Choose what to show
 
-### Phase 4: Finish
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 2.1 | Filter repositories | `filter-repositories` | First dropdown: switch between repositories in the open folder | `RepoSelector` | todo |
+| 2.2 | Filter submodules | `filter-submodules` | Second dropdown: switch between a repository and its submodules | `SubmoduleSelector` | todo |
+| 2.3 | Filter branches | `filter-branches` | Third dropdown: choose branches, all local branches, and adding or removing a branch from its badge | `MultiBranchDropdown`, `BranchContextMenu` | todo |
+| 2.4 | Filter panel | `filter-panel` | Authors, commit date, message, **Always show badged commits**, and filtering from the author and date cells | `FilterWidget`, `AuthorContextMenu`, `DateContextMenu` | todo |
+| 2.5 | Multiple graph tabs | `graph-tabs` | New Tab, splitting the editor, what each tab keeps for itself | `ControlBar`, `src/ExtensionController.ts` | todo |
+
+#### 3. Explore history
+
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | todo |
+| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | review |
+| 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | todo |
+| 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | todo |
+| 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | todo |
+| 3.6 | Copy | `copy` | Commit hash, short hash, commit message, branch and tag names, file paths, Git commands | `MenuCopySubmenu`, `CommandPreview`, `FileChangeShared` | todo |
+
+#### 4. Work with changes
+
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 4.1 | Uncommitted changes | `uncommitted-changes` | Stage, unstage and discard | `UncommittedContextMenu`, `DiscardDialog`, `DiscardAllDialog` | todo |
+| 4.2 | Select files for… | `select-files` | Stage, unstage, discard or stash only the chosen files | `FilePickerDialog` | todo |
+| 4.3 | Stashes | `stashes` | Create, apply, pop and drop a stash | `StashDialog`, `StashContextMenu` | todo |
+| 4.4 | Checkout | `checkout` | Check out a branch or a commit, double-click a badge, stash first, pull after checkout | `BranchCheckoutDialogs`, `CheckoutWithPullDialog` | todo |
+| 4.5 | Branches | `branches` | Create, rename, delete local and remote branches | `CreateBranchDialog`, `DeleteBranchDialog`, `BranchContextMenu` | todo |
+| 4.6 | Tags | `tags` | Create, push and delete tags | `TagCreationDialog`, `PushTagDialog`, `DeleteTagDialog` | todo |
+
+#### 5. Worktrees
+
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 5.1 | Create a worktree | `worktree-create` | The Create worktree dialog, folder choice, copying `.env` files | `CreateWorktreeDialog` | todo |
+| 5.2 | Open a worktree | `worktree-open` | The Worktrees panel, **Open**, **Reveal**, worktree badges | `WorktreeWidget`, `WorktreeMenuItems` | todo |
+| 5.3 | Remove a worktree | `worktree-remove` | Remove a worktree and, if wanted, its branch | `RemoveWorktreeDialog` | todo |
+| 5.4 | Prune worktrees | `worktree-prune` | Clean up worktrees whose folders are missing | `WorktreeWidget` | todo |
+
+#### 6. Edit history
+
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 6.1 | Cherry-pick | `cherry-pick` | One commit, or several selected commits | `CherryPickDialog` | todo |
+| 6.2 | Revert | `revert` | Undo a commit with a new one | `RevertDialog` | todo |
+| 6.3 | Amend | `amend` | Change the last commit, force push after it, waiting on commit hooks | `AmendCommitDialog`, `CommitHookWait` | todo |
+| 6.4 | Fixup | `fixup` | Fixup, squash, amend and reword commits | `FixupCommitDialog` | todo |
+| 6.5 | Reset | `reset` | Soft, mixed and hard | `useCommitMenuItems` | todo |
+| 6.6 | Drop | `drop` | Remove a commit from the branch | `DropCommitDialog` | todo |
+| 6.7 | Merge | `merge` | Merge a branch or commit into the current branch | `MergeDialog` | todo |
+| 6.8 | Rebase | `rebase` | Rebase the current branch onto a branch or commit | `RebaseConfirmDialog` | todo |
+| 6.9 | Interactive rebase | `interactive-rebase` | Reorder, squash, reword and drop commits, autosquash | `InteractiveRebaseDialog`, `AutosquashWarnings` | todo |
+| 6.10 | Resolve conflicts | `resolve-conflicts` | Continue or abort a merge, rebase, cherry-pick or revert | `RebaseConflictBanner`, `CherryPickConflictBanner`, `useCommitMenuItems` | todo |
+
+#### 7. Remotes
+
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 7.1 | Fetch | `fetch` | The Fetch button and background fetch | `ControlBar`, `src/services/BackgroundFetchService.ts` | todo |
+| 7.2 | Pull | `pull` | Pull the current branch | `BranchContextMenu` | todo |
+| 7.3 | Push | `push` | Push a branch, force push | `PushDialog` | todo |
+| 7.4 | Fast-forward local branch from remote | `fast-forward` | Update a local branch without checking it out | `BranchContextMenu` | todo |
+| 7.5 | Manage remotes | `manage-remotes` | Add, edit and remove remotes | `RemoteManagementDialog` | todo |
+
+#### 8. Customize and reference
+
+| No. | Chapter | File name | Covers | Main source | Status |
+| --- | --- | --- | --- | --- | --- |
+| 8.1 | View settings | `view-settings` | The View dialog: columns, order and widths, the Git tab | `ViewSettingsDialog`, `GitSettingsSection` | todo |
+| 8.2 | Avatars | `avatars` | Author pictures, GitHub sign-in, cache | `AvatarSettingsSection` | todo |
+| 8.3 | Autolinks | `autolinks` | Links for issues, pull requests and tickets | `AutolinkSettingsSection` | todo |
+| 8.4 | All settings | `all-settings` | Every VS Code setting | `package.json` (configuration) | todo |
+| 8.5 | Keyboard shortcuts | `keyboard-shortcuts` | Every key in the graph, panels and dialogs | `webview-ui/src/App.tsx`, `package.json` (keybindings) | todo |
+| 8.6 | Troubleshooting | `troubleshooting` | Common problems; replaces that part of the Support page | `website/src/content/docs/support.md` | todo |
+
+Checked against the code: every item in the right-click menus and the toolbar, the main dialogs and all settings in
+`package.json` have a chapter. Initializing and updating a submodule exist only in the backend, without a button, so
+they are left out.
+
+### Finish
 
 | Task | Status |
 | --- | --- |
@@ -175,12 +259,13 @@ and update their text. A script that fails usually means that a label changed.
 
 At the end of every session, or when a chapter changes status:
 
-1. Update the status tables.
+1. Update the chapter's status and the totals at the top of [Chapters](#chapters).
 2. Update **Next action** and **Branch** under [Resume here](#resume-here).
 3. Add one line to the log, newest first.
 
 ### Log
 
+- 2026-12-27: Agreed on the table of contents with Eric: 8 groups, 46 chapters. Screenshots will move to `test-repo`.
 - 2026-12-27: Drafted `toolbar` and `commit-details` for Eric's review.
 - 2026-12-25: Decided to publish the manual on the website. Text and pictures moved to `website/`.
 - 2026-12-25: Eric published the tools image and made it public.
