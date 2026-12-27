@@ -6,9 +6,9 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 
 ## Resume here
 
-**Next action:** wait. The website without the manual, and manual groups 1 and 2, are ready for Eric's inspection. Apply
-his comments first; he will then say how much of the manual to complete next. The chapters are tracked in
-[`create-user-menu.md`](create-user-menu.md#chapters). Do not plan or do any deployment work in this phase.
+**Next action:** wait. The whole website, with the complete manual, is ready for Eric's inspection. Apply his comments first.
+The chapters are tracked in [`create-user-menu.md`](create-user-menu.md#chapters). Do not plan or do any deployment work until
+he is happy with the website.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
 another branch, and do not merge it until Eric asks. It was rebased on `main` (5.27.2) on 27 December 2026.
@@ -286,6 +286,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Completed the manual: 46 chapters in three languages.
 - 2026-12-28: Eric's inspection: "On this page" was too wide. It is now 14 rem, and the text uses the rest.
 - 2026-12-27: Completed every page except the manual in all three languages, the picture for shared links, and a first
   accessibility and speed check. Eric decided that the changelog stays in English. Waiting for his inspection.

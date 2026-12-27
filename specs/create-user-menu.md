@@ -7,8 +7,8 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** complete every remaining chapter, group by group, in order. For each group: write it in all three languages,
-commit and push, then let a sub-agent check it for correctness and completeness, verify its findings, and commit the fixes.
+**Next action:** wait. All 46 chapters are written and checked in all three languages, and ready for Eric's inspection. Apply his
+comments. After a new Speedy Git version, follow [After a new Speedy Git version](#after-a-new-speedy-git-version).
 
 **Branch:** `feature/user-manual-env`, rebased on `main` (5.27.2) on 27 December 2026. Do not merge it until Eric asks.
 
@@ -192,8 +192,8 @@ A source without a path is a component in `webview-ui/src/components/`.
 | 5. Worktrees | 4 | 4 | 0 | 0 |
 | 6. Edit history | 10 | 10 | 0 | 0 |
 | 7. Remotes | 5 | 5 | 0 | 0 |
-| 8. Customize and reference | 6 | 0 | 6 | 0 |
-| **Total** | **46** | **40** | **6** | **0** |
+| 8. Customize and reference | 6 | 6 | 0 | 0 |
+| **Total** | **46** | **46** | **0** | **0** |
 
 #### 1. Get started
 
@@ -274,12 +274,12 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 8.1 | View settings | `view-settings` | The View dialog: columns, order and widths, the Git tab | `ViewSettingsDialog`, `GitSettingsSection` | review |
-| 8.2 | Avatars | `avatars` | Author pictures, GitHub sign-in, cache | `AvatarSettingsSection` | review |
-| 8.3 | Autolinks | `autolinks` | Links for issues, pull requests and tickets | `AutolinkSettingsSection` | review |
-| 8.4 | All settings | `all-settings` | Every VS Code setting | `package.json` (configuration) | review |
-| 8.5 | Keyboard shortcuts | `keyboard-shortcuts` | Every key in the graph, panels and dialogs | `webview-ui/src/App.tsx`, `package.json` (keybindings) | review |
-| 8.6 | Troubleshooting | `troubleshooting` | Common problems; replaces that part of the Support page | `website/src/content/docs/support.md` | review |
+| 8.1 | View settings | `view-settings` | The View dialog: columns, order and widths, the Git tab | `ViewSettingsDialog`, `GitSettingsSection` | done |
+| 8.2 | Avatars | `avatars` | Author pictures, GitHub sign-in, cache | `AvatarSettingsSection` | done |
+| 8.3 | Autolinks | `autolinks` | Links for issues, pull requests and tickets | `AutolinkSettingsSection` | done |
+| 8.4 | All settings | `all-settings` | Every VS Code setting | `package.json` (configuration) | done |
+| 8.5 | Keyboard shortcuts | `keyboard-shortcuts` | Every key in the graph, panels and dialogs | `webview-ui/src/App.tsx`, `package.json` (keybindings) | done |
+| 8.6 | Troubleshooting | `troubleshooting` | Common problems; replaces that part of the Support page | `website/src/content/docs/support.md` | done |
 
 Checked against the code: every item in the right-click menus and the toolbar, the main dialogs and all settings in
 `package.json` have a chapter. Initializing and updating a submodule exist only in the backend, without a button, so
@@ -289,9 +289,9 @@ they are left out.
 
 | Task | Status |
 | --- | --- |
-| Check that every component, command and setting is covered by a chapter | todo |
-| Retake all pictures from one version, and state that version in the manual | todo |
-| Link the manual from the main `README.md` | todo |
+| Check that every component, command and setting is covered by a chapter | done |
+| Retake all pictures from one version, and state that version in the manual | done: 5.27.2, stated in `getting-started` |
+| Link the manual from the main `README.md` | waits for deployment: the address still redirects to the Marketplace |
 | Decide whether to publish it as a website | done: yes, see [`create-website.md`](create-website.md) |
 
 ## After a new Speedy Git version
@@ -315,6 +315,8 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-28: Completed groups 3 to 8. Every group was checked by a sub-agent, and the valid findings were fixed. Linked the overview
+  chapters to the new ones, and moved the common problems from the Support page to `troubleshooting`.
 - 2026-12-28: Eric approved groups 1 and 2, and asked to complete the whole manual: one commit per group, then a check by a
   sub-agent, then a commit with the fixes. Checked groups 1 and 2 this way.
 - 2026-12-27: Eric answered the last questions: how to translate names and Git terms, who checks each language, and no

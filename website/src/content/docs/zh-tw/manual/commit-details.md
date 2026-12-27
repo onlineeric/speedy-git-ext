@@ -30,7 +30,7 @@ description: 查看 commit 的作者、原因和變更內容。
 | **Date**（日期） | 撰寫變更的時間 |
 | **Committer**（提交者） | 建立 commit 的人。與作者不同時才會顯示 |
 
-這些列的下方是 commit 訊息的其餘部分。如果已設定自動連結，`#123` 或工作單編號等參照會成為連結。
+這些列的下方是 commit 訊息的其餘部分。如果已設定[自動連結](/zh-tw/manual/autolinks/)，`#123` 或工作單編號等參照會成為連結。
 
 ### 前往父 commit 或子 commit
 
@@ -49,7 +49,7 @@ description: 查看 commit 的作者、原因和變更內容。
 | **Signed, …**（已簽署） | commit 已簽署，但你電腦上的 Git 無法確認。標示會說明原因 |
 | **No signature**（沒有簽章） | commit 沒有簽署 |
 
-按 **ⓘ** 圖示，可閱讀檢查簽章的方式。
+按 **ⓘ** 圖示，可閱讀檢查簽章的方式，也可以參閱[簽章](/zh-tw/manual/signatures/)。
 
 ## 查看變更內容
 
@@ -96,6 +96,8 @@ description: 查看 commit 的作者、原因和變更內容。
 **Discard changes** 無法復原。對於未追蹤的檔案或資料夾，它會刪除該檔案，或資料夾中未追蹤的檔案。Speedy Git 會先請你確認，並顯示即將執行的 Git 指令。
 :::
 
+其他準備 commit 的方式，請參閱[未提交的變更](/zh-tw/manual/uncommitted-changes/)。
+
 ## 查看 stash 的內容
 
-按一下 stash（貯藏）即可查看它的變更。一併收起來的新檔案會另外列在 **Untracked Files**（未追蹤的檔案）下。
+按一下 [stash](/zh-tw/manual/stashes/)（貯藏）即可查看它的變更。一併收起來的新檔案會另外列在 **Untracked Files**（未追蹤的檔案）下。

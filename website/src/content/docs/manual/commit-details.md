@@ -33,7 +33,7 @@ Git remembers both.
 | **Committer** | Who created the commit. Shown only when it is someone other than the author |
 
 Below these rows is the rest of the commit message. References such as `#123` or a ticket number are links when
-automatic links are set up for them.
+[automatic links](/manual/autolinks/) are set up for them.
 
 ### Go to a parent or child
 
@@ -52,7 +52,7 @@ A note appears when some children may be missing, for example because a date fil
 | **Signed, …** | The commit is signed, but Git on your computer cannot confirm it. The label says why |
 | **No signature** | The commit is not signed |
 
-Click the **ⓘ** icon to read how signatures are checked.
+Click the **ⓘ** icon to read how signatures are checked, or see [Signatures](/manual/signatures/).
 
 ## See what changed
 
@@ -105,6 +105,8 @@ Click **Uncommitted Changes** at the top of the graph. The panel then groups you
 files in the folder. Speedy Git asks you to confirm and shows the Git command first.
 :::
 
+For more ways to prepare a commit, see [Uncommitted changes](/manual/uncommitted-changes/).
+
 ## See what is in a stash
 
-Click a stash to see its changes. New files that were stashed are listed separately, under **Untracked Files**.
+Click a [stash](/manual/stashes/) to see its changes. New files that were stashed are listed separately, under **Untracked Files**.

@@ -18,9 +18,9 @@ opens the settings and help.
 | Second dropdown | [Chooses the parent repository or a submodule](/manual/filter-submodules/), when there are submodules |
 | **All Branches** | [Limits the graph to the branches you choose](/manual/filter-branches/) |
 | **Filter** | Opens [a panel](/manual/filter-panel/) to filter by author, commit date and message |
-| **Search** | Opens a panel to find commits, authors, branches and tags |
-| **Compare** | Opens a panel to compare two commits, branches or tags, or your working tree |
-| **Worktrees** | Lists the worktrees of the repository |
+| **Search** | Opens [a panel](/manual/search/) to find commits, authors, branches and tags |
+| **Compare** | Opens [a panel](/manual/compare/) to compare two commits, branches or tags, or your working tree |
+| **Worktrees** | Lists the [worktrees](/manual/worktree-open/) of the repository |
 
 Only one of the four panels is open at a time. Click its button again, or press `Esc`, to close it. If the
 commit details are open too, the first `Esc` closes those.
@@ -40,7 +40,7 @@ The exact colors come from your editor's theme.
 | Button | What it does |
 | --- | --- |
 | **Refresh** | Reads the repository again. You rarely need it, because the graph follows changes by itself. The `R` key does the same |
-| **Fetch** | Gets new commits from all remotes, and removes remote branches that no longer exist there. Your own branches do not change |
+| **Fetch** | [Gets new commits](/manual/fetch/) from all remotes, and removes remote branches that no longer exist there. Your own branches do not change |
 | **HEAD** | Jumps to the commit you have checked out, even if it is not loaded yet |
 | **New Tab** | Opens [another graph](/manual/graph-tabs/) in its own editor tab, with its own filters and scroll position |
 
@@ -55,9 +55,9 @@ when the repository has no remote.
 | Item | What it does |
 | --- | --- |
 | **1000 loaded** | How many commits are loaded. More load as you scroll down |
-| **View** | Chooses columns and their order, author pictures, automatic links and the time limit for Git commands |
-| **Remote** | Adds, edits and removes remotes |
-| **Settings** | Opens the Speedy Git section of your editor's settings |
+| **View** | Opens the [View settings](/manual/view-settings/): columns and their order, author pictures, automatic links and the time limit for Git commands |
+| **Remote** | [Adds, edits and removes remotes](/manual/manage-remotes/) |
+| **Settings** | Opens the [Speedy Git section](/manual/all-settings/) of your editor's settings |
 | **News** | Shows the [release notes](/manual/help-and-news/#read-the-release-notes) of each version |
 | **Help** | [Explains the badges](/manual/help-and-news/) in the graph, and links to support |
 

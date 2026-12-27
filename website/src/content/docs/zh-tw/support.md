@@ -20,18 +20,4 @@ issue 是公開的。張貼螢幕截圖或記錄之前，請移除私人的儲�
 
 ## 常見問題
 
-### 缺少某些 commit
-
-圖形可能使用了篩選。查看工具列左側的 branch 清單：顯示所有 branch 時，它的文字是 **All Branches**（所有分支）。**Filter**（篩選）按鈕變成黃色，表示正在使用 branch、作者或日期篩選。請參閱[篩選面板](/zh-tw/manual/filter-panel/)。
-
-### Fetch 按鈕無法使用
-
-可能是儲存庫沒有 remote（遠端），或 fetch（擷取）正在執行。把滑鼠停在按鈕上即可知道原因。若要新增 remote，按 **Remote**。
-
-### Git 指令在一分鐘後停止
-
-執行超過 60 秒的 Git 指令會被 Speedy Git 停止。如果儲存庫非常大，或 commit（提交）hook 較慢，請開啟工具列的 **View**（檢視），選擇 **Git** 分頁，調高 **Git command timeout**（Git 指令逾時）。設為 0 即沒有時間限制。
-
-### 作者圖片顯示為英文縮寫
-
-找不到作者電子郵件地址對應的圖片時，Speedy Git 會顯示縮寫。要使用 GitHub 的圖片，儲存庫的 `origin` remote 必須在 github.com。新的圖片會在背景逐漸出現。
+請參閱使用手冊的[疑難排解](/zh-tw/manual/troubleshooting/)。內容包括缺少的 commit（提交）、呈灰色的指令、被拒絕的 push（推送）、一分鐘後停止的指令等。

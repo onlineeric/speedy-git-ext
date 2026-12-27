@@ -17,9 +17,9 @@ description: Speedy Git 工具列上每個按鈕的功能。
 | 第二個下拉選單 | 有 submodule（子模組）時，[選擇父儲存庫或 submodule](/zh-tw/manual/filter-submodules/) |
 | **All Branches**（所有分支） | [只顯示你選擇的 branch（分支）](/zh-tw/manual/filter-branches/) |
 | **Filter**（篩選） | 開啟[面板](/zh-tw/manual/filter-panel/)，依作者、commit（提交）日期和訊息篩選 |
-| **Search**（搜尋） | 開啟面板，尋找 commit、作者、branch 和 tag（標籤） |
-| **Compare**（比較） | 開啟面板，比較兩個 commit、branch 或 tag，或你目前的檔案 |
-| **Worktrees**（工作目錄樹） | 列出儲存庫的 worktree |
+| **Search**（搜尋） | 開啟[面板](/zh-tw/manual/search/)，尋找 commit、作者、branch 和 tag（標籤） |
+| **Compare**（比較） | 開啟[面板](/zh-tw/manual/compare/)，比較兩個 commit、branch 或 tag，或你目前的檔案 |
+| **Worktrees**（工作目錄樹） | 列出儲存庫的 [worktree](/zh-tw/manual/worktree-open/) |
 
 這四個面板一次只會開啟一個。再按一次按鈕，或按 `Esc`，即可關閉。如果也開著 commit 詳細資料，第一次按 `Esc` 會先關閉它。
 
@@ -37,7 +37,7 @@ description: Speedy Git 工具列上每個按鈕的功能。
 | 按鈕 | 功能 |
 | --- | --- |
 | **Refresh**（重新整理） | 重新讀取儲存庫。圖形會自動更新，所以很少需要使用。也可以按 `R` 鍵 |
-| **Fetch**（擷取） | 從所有 remote（遠端）取得新的 commit，並移除遠端已不存在的 remote branch。你自己的 branch 不會改變 |
+| **Fetch**（擷取） | 從所有 remote（遠端）[取得新的 commit](/zh-tw/manual/fetch/)，並移除遠端已不存在的 remote branch。你自己的 branch 不會改變 |
 | **HEAD**（目前位置） | 跳到你目前 checkout（簽出）的 commit，即使它尚未載入 |
 | **New Tab**（新分頁） | 在新的編輯器分頁開啟[另一個圖形](/zh-tw/manual/graph-tabs/)，有自己的篩選條件和捲動位置 |
 
@@ -50,9 +50,9 @@ description: Speedy Git 工具列上每個按鈕的功能。
 | 項目 | 功能 |
 | --- | --- |
 | **1000 loaded**（已載入 1000 個） | 已載入的 commit 數量。向下捲動時會載入更多 |
-| **View**（檢視） | 選擇欄位及其順序、作者圖片、自動連結，以及 Git 指令的時間限制 |
-| **Remote**（遠端） | 新增、編輯和移除 remote |
-| **Settings**（設定） | 開啟編輯器設定中的 Speedy Git 部分 |
+| **View**（檢視） | 開啟[檢視設定](/zh-tw/manual/view-settings/)：欄位及其順序、作者圖片、自動連結，以及 Git 指令的時間限制 |
+| **Remote**（遠端） | [新增、編輯和移除 remote](/zh-tw/manual/manage-remotes/) |
+| **Settings**（設定） | 開啟編輯器設定中的 [Speedy Git 部分](/zh-tw/manual/all-settings/) |
 | **News**（最新消息） | 顯示每個版本的[版本說明](/zh-tw/manual/help-and-news/#閱讀版本說明) |
 | **Help**（說明） | [解釋圖形中的標記](/zh-tw/manual/help-and-news/)，並提供支援連結 |
 
