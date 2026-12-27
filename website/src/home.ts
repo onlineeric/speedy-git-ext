@@ -130,6 +130,46 @@ const zhTw: HomeText = {
   },
 };
 
+const zhCn: HomeText = {
+  title: '快速看清\n整个 Git 历史',
+  summary: '适用于 VS Code 与 Grok Build (Cursor) 的 Git 图形、历史编辑与 worktree（工作树）管理工具。',
+  imageAlt: '示例仓库的 Speedy Git 图形',
+  installVsCode: '安装到 VS Code',
+  installCursor: '安装到 Grok Build (Cursor)',
+  readManual: '阅读使用手册',
+  viewOnGitHub: '在 GitHub 上查看',
+  readChapter: '在使用手册中了解更多',
+  open: ['安装后按下 ', ''],
+  openMac: ['Mac 请按 ', ''],
+  highlights: [
+    { title: '大型仓库（repository）也流畅', text: '只绘制屏幕上看得到的行，commit（提交）分批加载，历史再长也能顺畅操作。' },
+    { title: '先看命令再运行', text: '主要的对话框会先显示即将运行的 Git 命令。' },
+    { title: '一个 branch（分支），一个文件夹', text: '创建、打开和移除 worktree，不必切换主要的工作目录。' },
+  ],
+  features: {
+    search: {
+      title: '搜索与筛选',
+      text: '搜索消息、hash（哈希值）、作者、branch 和 tag（标签），再按 branch、作者或 commit 日期缩小范围。',
+      imageAlt: '搜索 commit',
+    },
+    compare: {
+      title: '比较',
+      text: '任选两个 commit、branch 或 tag，或是当前的工作目录，查看两者之间的变更。',
+      imageAlt: '比较 tag 与 branch',
+    },
+    history: {
+      title: '编辑历史',
+      text: '在 commit 的右键菜单中 rebase（变基）、amend（修改）、fixup（修正）、cherry-pick（拣选）、revert（还原）、reset（重置）或 drop（移除）。',
+      imageAlt: 'commit 的右键菜单',
+    },
+    worktrees: {
+      title: 'Worktree',
+      text: '同时处理多个 branch，每个都有自己的文件夹和编辑器窗口。',
+      imageAlt: 'worktree 列表',
+    },
+  },
+};
+
 const ja: HomeText = {
   title: 'Git の履歴全体を、すばやく見渡す',
   summary: 'VS Code と Grok Build (Cursor) のための Git グラフ、履歴編集、ワークツリー（worktree）管理ツール。',
@@ -170,5 +210,45 @@ const ja: HomeText = {
   },
 };
 
+const de: HomeText = {
+  title: 'Die ganze\nGit-Historie\nauf einen Blick',
+  summary: 'Git-Graph, Bearbeitung der Historie und Verwaltung von Worktrees (Arbeitsverzeichnissen) für VS Code und Grok Build (Cursor).',
+  imageAlt: 'Der Graph von Speedy Git mit einem Beispiel-Repository',
+  installVsCode: 'Für VS Code installieren',
+  installCursor: 'Für Grok Build (Cursor) installieren',
+  readManual: 'Handbuch lesen',
+  viewOnGitHub: 'Auf GitHub ansehen',
+  readChapter: 'Mehr dazu im Handbuch',
+  open: ['Installieren und ', ' drücken'],
+  openMac: ['', ' auf dem Mac'],
+  highlights: [
+    { title: 'Schnell, auch bei großen Repositorys', text: 'Nur die sichtbaren Zeilen werden gezeichnet, und Commits (gespeicherte Stände) werden in Paketen geladen. So bleibt auch eine lange Historie flüssig.' },
+    { title: 'Erst den Befehl sehen', text: 'Die wichtigsten Dialoge zeigen den genauen Git-Befehl, bevor Sie ihn ausführen.' },
+    { title: 'Ein Branch (Zweig), ein Ordner', text: 'Worktrees erstellen, öffnen und entfernen, ohne das Hauptverzeichnis umzuschalten.' },
+  ],
+  features: {
+    search: {
+      title: 'Suchen und filtern',
+      text: 'Durchsuchen Sie Nachrichten, Hashes (Prüfsummen), Autoren, Branches und Tags (Markierungen). Grenzen Sie den Graphen dann nach Branch, Autor oder Commit-Datum ein.',
+      imageAlt: 'Suche nach Commits',
+    },
+    compare: {
+      title: 'Vergleichen',
+      text: 'Wählen Sie zwei Commits, Branches oder Tags oder Ihre aktuellen Dateien, und sehen Sie, was sich dazwischen geändert hat.',
+      imageAlt: 'Vergleich eines Tags mit einem Branch',
+    },
+    history: {
+      title: 'Historie bearbeiten',
+      text: 'Rebase (auf neue Basis setzen), Amend (ändern), Fixup (korrigieren), Cherry-Pick (übernehmen), Revert (rückgängig machen), Reset (zurücksetzen) oder Drop (entfernen): alles im Kontextmenü eines Commits.',
+      imageAlt: 'Das Kontextmenü eines Commits',
+    },
+    worktrees: {
+      title: 'Worktrees',
+      text: 'Arbeiten Sie an mehreren Branches gleichzeitig, jeder in seinem eigenen Ordner und Editorfenster.',
+      imageAlt: 'Die Liste der Worktrees',
+    },
+  },
+};
+
 /** By page language, as in `astro.config.mjs`. */
-export const texts: Record<string, HomeText> = { en, 'zh-TW': zhTw, ja };
+export const texts: Record<string, HomeText> = { en, 'zh-TW': zhTw, 'zh-CN': zhCn, ja, de };

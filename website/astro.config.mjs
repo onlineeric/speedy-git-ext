@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import { rename } from 'node:fs/promises';
 
 const SITE = 'https://speedygit.com';
-const TRANSLATIONS = ['zh-tw', 'ja'];
+const TRANSLATIONS = ['zh-tw', 'zh-cn', 'ja', 'de'];
 
 /** Cloudflare answers a missing address with the nearest `404.html`; Astro writes only the English one there. */
 const translatedNotFoundPages = {
@@ -33,19 +33,31 @@ export default defineConfig({
       locales: {
         root: { label: 'English', lang: 'en' },
         'zh-tw': { label: '繁體中文', lang: 'zh-TW' },
+        'zh-cn': { label: '简体中文', lang: 'zh-CN' },
         ja: { label: '日本語', lang: 'ja' },
+        de: { label: 'Deutsch', lang: 'de' },
       },
       // The manual's table of contents: add each new chapter to its group. The groups still without
       // a chapter are listed in specs/create-user-menu.md.
       sidebar: [
         {
           label: 'Get started',
-          translations: { 'zh-TW': '開始使用', ja: 'はじめに' },
+          translations: {
+            'zh-TW': '開始使用',
+            'zh-CN': '开始使用',
+            ja: 'はじめに',
+            de: 'Erste Schritte',
+          },
           items: ['manual/getting-started', 'manual/toolbar', 'manual/right-click-menus', 'manual/help-and-news'],
         },
         {
           label: 'Choose what to show',
-          translations: { 'zh-TW': '選擇顯示內容', ja: '表示内容を選ぶ' },
+          translations: {
+            'zh-TW': '選擇顯示內容',
+            'zh-CN': '选择显示内容',
+            ja: '表示内容を選ぶ',
+            de: 'Anzeige auswählen',
+          },
           items: [
             'manual/filter-repositories',
             'manual/filter-submodules',
@@ -56,7 +68,12 @@ export default defineConfig({
         },
         {
           label: 'Explore history',
-          translations: { 'zh-TW': '瀏覽歷史', ja: '履歴を調べる' },
+          translations: {
+            'zh-TW': '瀏覽歷史',
+            'zh-CN': '浏览历史',
+            ja: '履歴を調べる',
+            de: 'Historie erkunden',
+          },
           items: [
             'manual/graph',
             'manual/commit-details',
@@ -68,7 +85,12 @@ export default defineConfig({
         },
         {
           label: 'Work with changes',
-          translations: { 'zh-TW': '處理變更', ja: '変更を扱う' },
+          translations: {
+            'zh-TW': '處理變更',
+            'zh-CN': '处理变更',
+            ja: '変更を扱う',
+            de: 'Mit Änderungen arbeiten',
+          },
           items: [
             'manual/uncommitted-changes',
             'manual/select-files',
@@ -80,7 +102,12 @@ export default defineConfig({
         },
         {
           label: 'Worktrees',
-          translations: { 'zh-TW': 'Worktree（工作目錄樹）', ja: 'ワークツリー（worktree）' },
+          translations: {
+            'zh-TW': 'Worktree（工作目錄樹）',
+            'zh-CN': 'Worktree（工作树）',
+            ja: 'ワークツリー（worktree）',
+            de: 'Worktrees (Arbeitsverzeichnisse)',
+          },
           items: [
             'manual/worktree-create',
             'manual/worktree-open',
@@ -90,7 +117,12 @@ export default defineConfig({
         },
         {
           label: 'Edit history',
-          translations: { 'zh-TW': '編輯歷史', ja: '履歴を編集する' },
+          translations: {
+            'zh-TW': '編輯歷史',
+            'zh-CN': '编辑历史',
+            ja: '履歴を編集する',
+            de: 'Historie bearbeiten',
+          },
           items: [
             'manual/cherry-pick',
             'manual/revert',
@@ -106,7 +138,12 @@ export default defineConfig({
         },
         {
           label: 'Remotes',
-          translations: { 'zh-TW': '遠端', ja: 'リモート' },
+          translations: {
+            'zh-TW': '遠端',
+            'zh-CN': '远程',
+            ja: 'リモート',
+            de: 'Remotes (entfernte Repositorys)',
+          },
           items: [
             'manual/fetch',
             'manual/pull',
@@ -117,7 +154,12 @@ export default defineConfig({
         },
         {
           label: 'Customize and reference',
-          translations: { 'zh-TW': '自訂與參考', ja: 'カスタマイズとリファレンス' },
+          translations: {
+            'zh-TW': '自訂與參考',
+            'zh-CN': '自定义与参考',
+            ja: 'カスタマイズとリファレンス',
+            de: 'Anpassen und Nachschlagen',
+          },
           items: [
             'manual/view-settings',
             'manual/avatars',

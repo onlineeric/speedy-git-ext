@@ -565,7 +565,7 @@ website/                          # speedygit.com (Astro + Starlight); never pac
     ├── releases.ts              # Content loader: the current major version's releases from CHANGELOG.md
     ├── styles/                  # theme.css (colours, type, every page) and home.css (home page only)
     ├── content/i18n/             # `site.*` strings per language
-    ├── content/docs/             # Pages: English at the root, translations in zh-tw/ and ja/
+    ├── content/docs/             # Pages: English at the root, translations in zh-tw/, zh-cn/, ja/ and de/
     │   └── manual/               # Manual chapters
     └── assets/manual/            # Committed screenshots, one folder per chapter (smoke/ is ignored)
 ```

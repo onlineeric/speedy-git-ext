@@ -55,14 +55,14 @@ Agreed with Eric:
 | Page layout | Follow [Biome](https://biomejs.dev/) for both the home page and the manual |
 | Look and feel | Our own: modern and clean, easy to maintain and extend, and not reminiscent of a popular product. See [Chosen style](#chosen-style-lane) |
 | Theme | Light and dark, with a selector |
-| Languages | English, Traditional Chinese and Japanese, with a selector. All three are written from the start, page by page |
+| Languages | English, Traditional Chinese, Simplified Chinese, Japanese and German, with a selector. Every page exists in all of them, except the changelog |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
 | Cursor's name | Always "Grok Build (Cursor)", because Cursor was [renamed](https://grok.com/news/cursor-is-now-grok-build) but is still the better-known name. |
 | Editor icons | On buttons and in tables, each editor's own icon comes before its name: `<span class="vscode-icon">` and `<span class="cursor-icon">` |
 | License link | Stays in the footer |
 | Links | A link to another website opens in a new tab, one within the website in the same tab. `src/middleware.ts` does this on every page, so write links as usual |
 | Changelog | English only. Readers can use their browser's translation |
-| Japanese text | Checked by the agent. When Japanese is selected, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
+| Simplified Chinese, Japanese and German text | Checked by the agent. In these languages, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
 | Manual | Published as web pages on this site, still written in Markdown |
 | Deployment | Automatic through GitHub Actions when `main` changes, but only if the website version number changed. Its own phase, after Eric is happy with the website |
 | Statistics | Only what Cloudflare provides by itself. No analytics code in the website |
@@ -72,7 +72,7 @@ Working defaults, until Eric says otherwise:
 | Topic | Default |
 | --- | --- |
 | Main language | English, at the root address without a prefix |
-| Translations | Traditional Chinese under `/zh-tw/` and Japanese under `/ja/`, written by the agent as separate pages. No automatic translation |
+| Translations | `/zh-tw/`, `/zh-cn/`, `/ja/` and `/de/`, as separate pages. Nothing is translated while the site runs. Simplified Chinese was converted from the Traditional Chinese text that Eric checks, with mainland terms, then corrected |
 | Theme at first visit | Follow the visitor's system setting |
 | Screenshots | One English set shared by all languages, because the extension's interface is English |
 | Website version number | `version` in `website/package.json`, separate from the extension's version |
@@ -189,14 +189,14 @@ Check this when the plugin is added.
 
 **At the version 6 release,** two things still say version 5 and must change together with the extension: `MAJOR_VERSION` in
 `src/releases.ts`, which the changelog page needs once `CHANGELOG.md` has a version 6 entry, and "5.27.2" in
-`getting-started` and `select-files`, in all three languages.
+`getting-started` and `select-files`, in every language.
 
 ## Languages and theme
 
 Starlight provides both selectors, so neither needs custom code.
 
-- **Language:** configure English as the `root` locale, `zh-tw` with `lang: 'zh-TW'`, and `ja` with
-  `lang: 'ja'`. Starlight already translates its own labels into Chinese (Taiwan) and Japanese.
+- **Language:** English is the `root` locale; the others are `zh-tw`, `zh-cn`, `ja` and `de`. Starlight already
+  translates its own labels into all of them.
 - **Missing translations:** a page without a translation shows the English text with a notice. This is
   only for pages still being written, and for the changelog, which stays in English.
 - **Terms:** translated pages follow the rules in
@@ -224,7 +224,7 @@ website/
     │   ├── index.mdx              # Home page
     │   ├── changelog.md, support.md, privacy.md
     │   ├── manual/<chapter>.md    # English manual
-    │   └── zh-tw/, ja/            # Same files, translated
+    │   └── zh-tw/, zh-cn/, ja/, de/ # Same files, translated
     └── styles/                    # Colours and type for both themes
 tools/demo-env-screenshots/        # Demo environment and screenshot scripts
 ```
@@ -263,11 +263,11 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | Part | State | Left to do |
 | --- | --- | --- |
 | Style, header, footer, selectors, search | Ready for inspection | |
-| Home page | Ready for inspection, in all three languages | |
+| Home page | Ready for inspection, in all five languages | |
 | Changelog | Ready for inspection, generated from `CHANGELOG.md` in English | |
-| Support | Ready for inspection, in all three languages | |
-| Privacy | Ready for inspection, in all three languages; matches 5.27.2 | |
-| 404 | Ready for inspection, in all three languages | |
+| Support | Ready for inspection, in all five languages | |
+| Privacy | Ready for inspection, in all five languages; matches 5.27.2 | |
+| 404 | Ready for inspection, in all five languages | |
 | Preview picture for shared links | Ready for inspection: `website/public/social.png` | |
 | Manual | All 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
 | Accessibility and speed check | Done on 28 December 2026: accessibility, best practices and SEO 100 on four pages, every page checked at three widths, keyboard and search tested | |
@@ -296,6 +296,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Eric asked for Simplified Chinese and German. Added both to the selector, with every page except the manual.
 - 2026-12-28: Links to other websites open in a new tab.
 - 2026-12-28: The version selector says v6.x, because the website launches with version 6. Added the VS Code icon.
 - 2026-12-28: Added GitHub to the home page buttons and the footer, and a label to its header icon. Cursor is now called

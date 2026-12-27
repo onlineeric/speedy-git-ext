@@ -38,12 +38,12 @@ Agreed with Eric:
 - Screenshots come from the Docker demo environment, never from a personal machine or a real repository.
 - Start with a few prototype chapters and settle the style. Only then write the rest.
 - `toolbar` and `commit-details` are good. They are the standard for every other chapter.
-- Every chapter is written in English, Traditional Chinese and Japanese from the start, not translated at the end.
+- Every chapter exists in English, Traditional Chinese, Simplified Chinese, Japanese and German.
 - Eric says how many chapters to complete before each inspection. Stop there and show him.
 - The manual describes version 5.27.2.
 - `avatars` describes GitHub sign-in in words, without a picture.
 - Translated pages follow the rules under [Translations](#translations), in every language, including any added later.
-- The agent checks the Japanese text; Eric checks the Traditional Chinese. When Japanese is selected, the footer of every
+- The agent checks the Simplified Chinese, Japanese and German text; Eric checks the Traditional Chinese. When Japanese is selected, the footer of every
   page asks readers to report a wrong translation, with a correction, as a GitHub issue.
 
 Working defaults, until Eric says otherwise:
@@ -93,7 +93,7 @@ Check that these exist, and add what is missing, when their chapters start:
 | --- | --- | --- |
 | `website/src/content/docs/manual/<chapter>.md` | The English text | Agent, reviewed by Eric |
 | `website/src/content/docs/zh-tw/manual/<chapter>.md` | The Traditional Chinese text | Agent, reviewed by Eric |
-| `website/src/content/docs/ja/manual/<chapter>.md` | The Japanese text | Agent, who also checks it |
+| `website/src/content/docs/<zh-cn, ja, de>/manual/<chapter>.md` | The other languages | Agent, who also checks them |
 | `tools/demo-env-screenshots/shots/chapters/<chapter>.mjs` | Clicks through the extension and takes the pictures | Agent |
 | `website/src/assets/manual/<chapter>/*.png` | The pictures | `shoot.sh`, never by hand |
 
@@ -116,8 +116,8 @@ description: What every button in the Speedy Git toolbar does.
    source decides what exists, not the README and not memory.
 2. **Shoot.** Write the `.mjs`, run `./tools/demo-env-screenshots/shoot.sh <chapter>`, and look at every picture.
 3. **Write.** Write the `.md`, using the exact labels shown in the UI.
-4. **Translate.** Once the English text is right, write the Traditional Chinese and Japanese pages from it. Change all
-   three whenever one changes.
+4. **Translate.** Once the English text is right, write the other languages from it. Change all of them
+   whenever one changes.
 5. **Check.** Compare the text with the list, the source and the pictures. Every item is covered,
    every label matches, and every picture link works.
 6. **Review.** Commit, push and set the chapter to `review`. Ask Eric to look when the agreed number is complete.
@@ -152,15 +152,19 @@ Eric approved the style of `toolbar` and `commit-details` on 27 December 2026:
 | --- | --- | --- |
 | Traditional Chinese | English（translation） | commit（提交）, branch（分支）, tag（標籤）, stash（貯藏）, worktree（工作目錄樹）, submodule（子模組）, rebase（重定基底）, merge（合併）, cherry-pick（揀選）, revert（還原）, amend（修改）, fetch（擷取）, checkout（簽出）, remote（遠端）, stage（暫存） |
 | Traditional Chinese, exception | 儲存庫（repository） | The Chinese word is the common one |
+| Simplified Chinese | English（translation） | commit（提交）, branch（分支）, tag（标签）, stash（储藏）, worktree（工作树）, submodule（子模块）, rebase（变基）, merge（合并）, cherry-pick（拣选）, revert（还原）, amend（修改）, fetch（抓取）, checkout（检出）, remote（远程）, stage（暂存） |
+| Simplified Chinese, exception | 仓库（repository） | The Chinese word is the common one |
+| German | English (translation), as German developers use the English words | Commit (gespeicherter Stand), Branch (Zweig), Tag (Markierung), Stash (beiseitegelegte Änderungen), Worktree (Arbeitsverzeichnis), Repository (Projektarchiv), Submodul (submodule), Rebase (auf neue Basis setzen), Merge (Zusammenführung), Cherry-Pick (einzelne Commits übernehmen), Revert (rückgängig machen), Reset (zurücksetzen), Amend (letzten Commit ändern), Fetch (abrufen), Pull (holen und zusammenführen), Push (hochladen), Checkout (auschecken), Remote (entferntes Repository), Hash (Prüfsumme), stagen (vormerken) |
 | Japanese | Katakana（English） | コミット（commit）, ブランチ（branch）, タグ（tag）, スタッシュ（stash）, ワークツリー（worktree）, リポジトリ（repository）, サブモジュール（submodule）, リベース（rebase）, マージ（merge）, チェリーピック（cherry-pick）, リバート（revert）, フェッチ（fetch） |
 
-- Links inside a translated page need its prefix, `/zh-tw/` or `/ja/`, and the translated heading in an anchor.
+- Links inside a translated page need its prefix, such as `/ja/`, and the translated heading in an anchor.
+- German addresses the reader as "Sie".
 - To add a language, add its row here, its locale in `astro.config.mjs`, and a `site.translationNote` in its `i18n` file
   if nobody on the project can check it.
 
 ## Plan and progress
 
-Status values: `todo`, `doing`, `review`, `done`. A chapter is `done` when Eric approves it in all three languages.
+Status values: `todo`, `doing`, `review`, `done`. A chapter is `done` when Eric approves it in every language.
 
 ### Environment
 

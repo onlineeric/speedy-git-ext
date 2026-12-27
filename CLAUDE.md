@@ -75,7 +75,7 @@ pnpm preview   # serve the build as Cloudflare does, with search
 ### Keep the Website Current (required)
 
 When a change affects what users see or do (a menu, dialog, button, setting, shortcut or behavior), update the website in
-the same change: the manual chapter in all three languages, its screenshots, and the home, Support or Privacy page if
+the same change: the manual chapter in every language of the website, its screenshots, and the home, Support or Privacy page if
 affected. If nothing needs updating, say so in the summary.
 
 - The "Chapters" tables in `specs/create-user-menu.md` show which chapter covers which component.
