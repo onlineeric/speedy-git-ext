@@ -21,6 +21,14 @@ export async function chooseCommand(graph, ...labels) {
   }
 }
 
+/** Show a column that is hidden by default, through the View dialog. */
+export async function showColumn(page, graph, label) {
+  await graph.getByTitle('Commit list settings').click();
+  await graph.getByRole('button', { name: `Drag to reorder ${label}` }).locator('..').getByRole('checkbox').check();
+  await page.keyboard.press('Escape');
+  await dialog(graph).waitFor({ state: 'detached' });
+}
+
 export function dialog(graph) {
   return graph.locator('[role=dialog], [role=alertdialog]').last();
 }

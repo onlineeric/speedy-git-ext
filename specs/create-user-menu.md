@@ -179,8 +179,7 @@ the cloud environment's setup script.
 
 ### Chapters
 
-Eric approved this table of contents on 27 December 2026: 8 groups, 46 chapters. **Do not start a `todo` chapter until
-Eric asks.** The groups become the groups of the website's sidebar, in this order.
+Eric approved this table of contents on 27 December 2026: 8 groups, 46 chapters. On 28 December he asked for all of them. The groups become the groups of the website's sidebar, in this order.
 
 A source without a path is a component in `webview-ui/src/components/`.
 
@@ -188,13 +187,13 @@ A source without a path is a component in `webview-ui/src/components/`.
 | --- | --- | --- | --- | --- |
 | 1. Get started | 4 | 4 | 0 | 0 |
 | 2. Choose what to show | 5 | 5 | 0 | 0 |
-| 3. Explore history | 6 | 1 | 0 | 5 |
+| 3. Explore history | 6 | 1 | 5 | 0 |
 | 4. Work with changes | 6 | 0 | 0 | 0 |
 | 5. Worktrees | 4 | 0 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **10** | **0** | **5** |
+| **Total** | **46** | **10** | **5** | **0** |
 
 #### 1. Get started
 
@@ -219,12 +218,12 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | todo |
+| 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | review |
 | 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | done |
-| 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | todo |
-| 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | todo |
-| 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | todo |
-| 3.6 | Copy | `copy` | Commit hash, short hash, commit message, branch and tag names, file paths, Git commands | `MenuCopySubmenu`, `CommandPreview`, `FileChangeShared` | todo |
+| 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | review |
+| 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | review |
+| 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | review |
+| 3.6 | Copy | `copy` | Commit hash, short hash, commit message, branch and tag names, file paths, Git commands | `MenuCopySubmenu`, `CommandPreview`, `FileChangeShared` | review |
 
 #### 4. Work with changes
 
@@ -316,6 +315,8 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-28: Eric approved groups 1 and 2, and asked to complete the whole manual: one commit per group, then a check by a
+  sub-agent, then a commit with the fixes. Checked groups 1 and 2 this way.
 - 2026-12-27: Eric answered the last questions: how to translate names and Git terms, who checks each language, and no
   translated changelog. Moved the demo to `test-repo`, retook every picture from 5.27.2, and wrote groups 1 and 2 and
   `commit-details` in all three languages. Waiting for his inspection.

@@ -58,7 +58,14 @@ export default defineConfig({
         {
           label: 'Explore history',
           translations: { 'zh-TW': '瀏覽歷史', ja: '履歴を調べる' },
-          items: ['manual/commit-details'],
+          items: [
+            'manual/graph',
+            'manual/commit-details',
+            'manual/search',
+            'manual/compare',
+            'manual/signatures',
+            'manual/copy',
+          ],
         },
       ],
       customCss: ['./src/styles/theme.css'],

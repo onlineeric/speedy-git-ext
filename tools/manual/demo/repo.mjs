@@ -57,6 +57,21 @@ export class DemoRepo {
     this.#run(['commit', ...signFlag(by), '--message', message], identity(by, hoursAgo));
   }
 
+  /**
+   * Add an empty commit to a branch without checking it out, and create the branch if needed.
+   * `signingKey` signs it with another key than the repository's.
+   */
+  commitTo(branch, { by, hoursAgo, message, start = 'HEAD', signingKey }) {
+    const parent = this.#has(branch) ? branch : start;
+    const sign = signingKey ? [`--gpg-sign=${signingKey}`] : signFlag(by);
+    const hash = this.#run(
+      ['commit-tree', `${parent}^{tree}`, '-p', parent, ...sign, '-m', message],
+      identity(by, hoursAgo),
+    );
+    this.git('update-ref', `refs/heads/${branch}`, hash);
+    return hash;
+  }
+
   merge({ by, hoursAgo, branch }) {
     const message = `Merge branch '${branch}'`;
     this.#run(['merge', '--no-ff', ...signFlag(by), '--message', message, branch], identity(by, hoursAgo));
@@ -77,6 +92,10 @@ export class DemoRepo {
 
   createBranch(branch) {
     this.git('switch', '--quiet', '--create', branch);
+  }
+
+  #has(branch) {
+    return this.git('for-each-ref', `refs/heads/${branch}`) !== '';
   }
 
   #writeWith(writer, file, content) {

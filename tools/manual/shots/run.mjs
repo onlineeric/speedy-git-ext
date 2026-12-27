@@ -2,16 +2,20 @@
  * Runs chapter scripts: every file in `chapters/`, or only the ones named.
  *
  * A chapter exports a default async function receiving `{ page, graph, camera }`,
- * and may export `editor` to choose the project and window size (see `openGraph`).
+ * and may export `editor` to choose the window size (see `openGraph`) and `prepare`,
+ * which receives the demo's `test-repo` as a `DemoRepo` before the editor opens.
  */
 import { execFileSync } from 'node:child_process';
 import { readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { alice } from '../demo/people.mjs';
+import { DemoRepo } from '../demo/repo.mjs';
 import { Camera } from './lib/camera.mjs';
 import { openGraph } from './lib/editor.mjs';
 
 const IMAGES_DIR = '/images';
+const TEST_REPO = '/home/demo/projects/test-repo';
 const SMOKE_TEST = 'smoke';
 const shotsDir = dirname(fileURLToPath(import.meta.url));
 const chaptersDir = join(shotsDir, 'chapters');
@@ -47,7 +51,8 @@ if (failed.length > 0) {
 
 async function shoot(chapter) {
   execFileSync('bash', [join(shotsDir, '../container/reset-demo.sh')], { stdio: ['ignore', 'ignore', 'inherit'] });
-  const { default: run, editor } = await import(join(chaptersDir, `${chapter}.mjs`));
+  const { default: run, editor, prepare } = await import(join(chaptersDir, `${chapter}.mjs`));
+  prepare?.(DemoRepo.open(TEST_REPO, alice));
   const { page, graph, close } = await openGraph(editor);
   try {
     const camera = new Camera({ page, graph, directory: join(IMAGES_DIR, chapter) });
