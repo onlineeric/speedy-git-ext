@@ -60,6 +60,7 @@ Agreed with Eric:
 | Cursor's name | Always "Grok Build (Cursor)", because Cursor was [renamed](https://grok.com/news/cursor-is-now-grok-build) but is still the better-known name. |
 | Editor icons | On buttons and in tables, each editor's own icon comes before its name: `<span class="vscode-icon">` and `<span class="cursor-icon">` |
 | License link | Stays in the footer |
+| Links | A link to another website opens in a new tab, one within the website in the same tab. `src/middleware.ts` does this on every page, so write links as usual |
 | Changelog | English only. Readers can use their browser's translation |
 | Japanese text | Checked by the agent. When Japanese is selected, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
 | Manual | Published as web pages on this site, still written in Markdown |
@@ -218,6 +219,7 @@ website/
 └── src/
     ├── assets/manual/<chapter>/   # Screenshots, written by shoot.sh
     ├── components/                # Header, version selector, home page sections
+    ├── middleware.ts              # Opens links to other websites in a new tab
     ├── content/docs/
     │   ├── index.mdx              # Home page
     │   ├── changelog.md, support.md, privacy.md
@@ -294,6 +296,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Links to other websites open in a new tab.
 - 2026-12-28: The version selector says v6.x, because the website launches with version 6. Added the VS Code icon.
 - 2026-12-28: Added GitHub to the home page buttons and the footer, and a label to its header icon. Cursor is now called
   "Grok Build (Cursor)" on every page.
