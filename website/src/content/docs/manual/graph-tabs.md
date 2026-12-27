@@ -11,7 +11,8 @@ one repository in two ways.
 ## Open another graph
 
 Click **New Tab** in the toolbar, or run **Speedy Git: Open New Graph Tab** from the Command Palette. The new graph shows
-the same repository, without the filters or search of the first. Choose another repository in its
+the same repository, without the filters or search of the first. If the first shows a submodule, the new one starts at its
+parent repository. Choose another repository in its
 [first dropdown](/manual/filter-repositories/) if you want one.
 
 Each tab is named after the repository or submodule it shows.

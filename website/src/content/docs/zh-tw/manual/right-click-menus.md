@@ -17,7 +17,7 @@ description: Speedy Git 右鍵選單中的所有指令。
 | --- | --- |
 | **Checkout this commit**（簽出此提交） | 把檔案切換到這個 commit，不使用任何 branch（分支） |
 | **Amend Last Commit...**（修改上次提交） | 修改最後一個 commit |
-| **Cherry-Pick Commit**（揀選提交） | 把這個 commit 複製到目前的 branch。選取多個 commit 時，會全部複製 |
+| **Cherry-Pick Commit**（揀選提交）或 **Cherry-Pick Selected Commits**（揀選所選的提交） | 把這個 commit 複製到目前的 branch。選取多個 commit 時，會全部複製 |
 | **Merge into Current Branch**（合併到目前分支） | 合併這個 commit 及它之前的所有內容 |
 | **Create Fixup Commit...**（建立修正提交） | 建立一個之後會併入這個 commit 的 commit |
 | **Rebase Current Branch onto This Commit**（將目前分支重定基底到此提交） | 移動你的 branch，讓它從這裡開始 |
@@ -34,7 +34,7 @@ description: Speedy Git 右鍵選單中的所有指令。
 當 merge（合併）或 revert（還原）正在等待你處理時，選單也會有對應的 **Continue**（繼續）和 **Abort**（中止）。
 
 :::danger
-使用 **Reset Current Branch to Here** 的 **Hard (discard all)**（全部捨棄）會丟失你尚未 commit 的變更。Speedy Git 會先請你確認。
+使用 **Reset Current Branch to Here** 的 **Hard (discard all)**（全部捨棄）會捨棄你尚未 commit 的變更。Speedy Git 會先請你確認。
 :::
 
 ## Branch
@@ -55,13 +55,14 @@ description: Speedy Git 右鍵選單中的所有指令。
 | **Fast-forward Local Branch from Remote**（從遠端快轉本機分支） | 不必 checkout，就能更新 local branch |
 | **Create worktree…**（建立工作目錄樹） | 在獨立的資料夾中開啟這個 branch |
 | **Open Worktree in New Window**（在新視窗開啟工作目錄樹）與 **Remove Worktree…**（移除工作目錄樹） | 適用於已在 worktree 中 checkout 的 branch |
+| **Set as Compare Base** 與 **Compare with Base** | 將這個 branch 與另一個 branch、tag 或 commit 比較 |
 | **Copy**（複製） | 複製 branch 名稱，或其 commit 的 hash 或訊息 |
 
 ## Tag
 
 ![tag 的右鍵選單](../../../../assets/manual/right-click-menus/tag.png)
 
-tag 的選單有 **Merge into Current Branch**、**Push Tag**（推送標籤）、**Delete Tag**（刪除標籤）和 **Copy Tag Name**（複製標籤名稱），以及與 branch 選單相同的 commit 指令。
+tag 的選單有 **Merge into Current Branch**、**Push Tag**（推送標籤）、**Delete Tag**（刪除標籤）、**Create worktree…**、兩個比較指令和 **Copy Tag Name**（複製標籤名稱），以及與 branch 選單相同的 commit 指令。
 
 ## Stash
 
@@ -84,8 +85,12 @@ tag 的選單有 **Merge into Current Branch**、**Push Tag**（推送標籤）�
 | **Select files for...**（選擇檔案以進行…） | 只對你挑選的檔案 stage（暫存）、unstage、stash 或捨棄 |
 | **Stash Everything…**（貯藏全部） | 把所有變更先收起來，之後再用 |
 | **Discard All Unstaged Changes**（捨棄所有未暫存的變更） | 捨棄所有尚未 stage 的變更 |
-| **Set as Compare Base**（設為比較基準） | 將你的檔案與另一個 commit 比較 |
+| **Set as Compare Base** 與 **Compare with Base** | 將你的檔案與 commit、branch 或 tag 比較 |
 | **Refresh**（重新整理） | 重新讀取儲存庫（repository） |
+
+## Worktree
+
+有些 worktree（工作目錄樹）簽出的是 commit 而不是 branch，它們有自己的標記。這個標記的選單有 **Open Worktree in New Window** 和 **Remove Worktree…**。
 
 ## 作者、日期和工具列
 

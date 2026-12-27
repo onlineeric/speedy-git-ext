@@ -7,8 +7,8 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** wait. Groups 1 and 2, and `commit-details`, are ready in all three languages for Eric's inspection.
-Apply his comments first. He will then say how many chapters to complete before the next inspection.
+**Next action:** complete every remaining chapter, group by group, in order. For each group: write it in all three languages,
+commit and push, then let a sub-agent check it for correctness and completeness, verify its findings, and commit the fixes.
 
 **Branch:** `feature/user-manual-env`, rebased on `main` (5.27.2) on 27 December 2026. Do not merge it until Eric asks.
 
@@ -186,41 +186,41 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | Group | Chapters | Done | In review | In progress |
 | --- | --- | --- | --- | --- |
-| 1. Get started | 4 | 0 | 4 | 0 |
-| 2. Choose what to show | 5 | 0 | 5 | 0 |
-| 3. Explore history | 6 | 0 | 1 | 0 |
+| 1. Get started | 4 | 4 | 0 | 0 |
+| 2. Choose what to show | 5 | 5 | 0 | 0 |
+| 3. Explore history | 6 | 1 | 0 | 5 |
 | 4. Work with changes | 6 | 0 | 0 | 0 |
 | 5. Worktrees | 4 | 0 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **0** | **10** | **0** |
+| **Total** | **46** | **10** | **0** | **5** |
 
 #### 1. Get started
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1.1 | Getting started | `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | review |
-| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | review: English approved, check the translations |
-| 1.3 | Right-click menus | `right-click-menus` | An index of every item in the commit, branch, tag, stash, uncommitted, author, date and toolbar menus, linked to their chapters once those exist | `CommitContextMenu`, `BranchContextMenu`, `StashContextMenu`, `UncommittedContextMenu`, `useCommitMenuItems` | review |
-| 1.4 | Help and News | `help-and-news` | Help dialog, badge legend, release notes | `HelpDialog`, `WhatsNewDialog`, `RefBadgeLegend` | review |
+| 1.1 | Getting started | `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | done |
+| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | done |
+| 1.3 | Right-click menus | `right-click-menus` | An index of every item in the commit, branch, tag, stash, uncommitted, author, date and toolbar menus, linked to their chapters once those exist | `CommitContextMenu`, `BranchContextMenu`, `StashContextMenu`, `UncommittedContextMenu`, `useCommitMenuItems` | done |
+| 1.4 | Help and News | `help-and-news` | Help dialog, badge legend, release notes | `HelpDialog`, `WhatsNewDialog`, `RefBadgeLegend` | done |
 
 #### 2. Choose what to show
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 2.1 | Filter repositories | `filter-repositories` | First dropdown: switch between repositories in the open folder | `RepoSelector` | review |
-| 2.2 | Filter submodules | `filter-submodules` | Second dropdown: switch between a repository and its submodules | `SubmoduleSelector` | review |
-| 2.3 | Filter branches | `filter-branches` | Third dropdown: choose branches, all local branches, and adding or removing a branch from its badge | `MultiBranchDropdown`, `BranchContextMenu` | review |
-| 2.4 | Filter panel | `filter-panel` | Authors, commit date, message, **Always show badged commits**, and filtering from the author and date cells | `FilterWidget`, `AuthorContextMenu`, `DateContextMenu` | review |
-| 2.5 | Multiple graph tabs | `graph-tabs` | New Tab, splitting the editor, what each tab keeps for itself | `ControlBar`, `src/ExtensionController.ts` | review |
+| 2.1 | Filter repositories | `filter-repositories` | First dropdown: switch between repositories in the open folder | `RepoSelector` | done |
+| 2.2 | Filter submodules | `filter-submodules` | Second dropdown: switch between a repository and its submodules | `SubmoduleSelector` | done |
+| 2.3 | Filter branches | `filter-branches` | Third dropdown: choose branches, all local branches, and adding or removing a branch from its badge | `MultiBranchDropdown`, `BranchContextMenu` | done |
+| 2.4 | Filter panel | `filter-panel` | Authors, commit date, message, **Always show badged commits**, and filtering from the author and date cells | `FilterWidget`, `AuthorContextMenu`, `DateContextMenu` | done |
+| 2.5 | Multiple graph tabs | `graph-tabs` | New Tab, splitting the editor, what each tab keeps for itself | `ControlBar`, `src/ExtensionController.ts` | done |
 
 #### 3. Explore history
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
 | 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | todo |
-| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | review: English approved, check the translations |
+| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | done |
 | 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | todo |
 | 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | todo |
 | 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | todo |

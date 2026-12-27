@@ -9,9 +9,9 @@ description: 開啟多個圖形，各有自己的儲存庫、篩選和位置。
 
 ## 開啟另一個圖形
 
-按工具列的 **New Tab**（新分頁），或在 Command Palette（命令選擇區）執行 **Speedy Git: Open New Graph Tab**（開啟新的圖形分頁）。新圖形會顯示同一個儲存庫，但不帶有原本的篩選和搜尋。如有需要，可在它的[第一個下拉選單](/zh-tw/manual/filter-repositories/)選擇另一個儲存庫。
+按工具列的 **New Tab**（新分頁），或在 Command Palette（命令選擇區）執行 **Speedy Git: Open New Graph Tab**（開啟新的圖形分頁）。新圖形會顯示同一個儲存庫，但不帶有原本的篩選和搜尋。如果原本的圖形顯示的是 submodule（子模組），新圖形會從它的上層儲存庫開始。如有需要，可在它的[第一個下拉選單](/zh-tw/manual/filter-repositories/)選擇另一個儲存庫。
 
-每個分頁以它顯示的儲存庫或 submodule（子模組）命名。
+每個分頁以它顯示的儲存庫或 submodule 命名。
 
 ## 並排查看兩個圖形
 

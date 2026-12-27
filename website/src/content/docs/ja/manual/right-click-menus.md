@@ -17,12 +17,12 @@ description: Speedy Git の右クリックメニューにあるすべてのコ�
 | --- | --- |
 | **Checkout this commit**（このコミットをチェックアウト） | ブランチ（branch）を使わずに、ファイルをこのコミットの状態に切り替えます |
 | **Amend Last Commit...**（最後のコミットを修正） | 最後のコミットを修正します |
-| **Cherry-Pick Commit**（コミットをチェリーピック） | コミットを現在のブランチにコピーします。複数のコミットを選択している場合は、すべてコピーします |
+| **Cherry-Pick Commit**（コミットをチェリーピック）または **Cherry-Pick Selected Commits**（選択したコミットをチェリーピック） | コミットを現在のブランチにコピーします。複数のコミットを選択している場合は、すべてコピーします |
 | **Merge into Current Branch**（現在のブランチにマージ） | このコミットと、それより前のすべての内容をマージ（merge）します |
 | **Create Fixup Commit...**（fixup コミットを作成） | 後でこのコミットにまとめるためのコミットを作成します |
 | **Rebase Current Branch onto This Commit**（現在のブランチをこのコミットにリベース） | 現在のブランチを、このコミットから始まるように移動します |
 | **Interactive Rebase onto This Commit**（このコミットに対話的リベース） | このコミットより後のコミットを並べ替え、統合、書き換え、削除できます |
-| **Revert Commit**（コミットを打ち消す） | このコミットの変更を取り消す、新しいコミットを作成します |
+| **Revert Commit**（コミットをリバート） | このコミットの変更を取り消す、新しいコミットを作成します |
 | **Drop Commit**（コミットを削除） | 現在のブランチからコミットを削除します |
 | **Reset Current Branch to Here**（現在のブランチをここにリセット） | 現在のブランチをこのコミットに移動します。**Soft**、**Mixed**、**Hard** から選びます |
 | **Set as Compare Base**（比較の基準に設定）と **Compare with Base**（基準と比較） | このコミットを別のコミットと比較します |
@@ -55,13 +55,14 @@ description: Speedy Git の右クリックメニューにあるすべてのコ�
 | **Fast-forward Local Branch from Remote**（リモートからローカルブランチを早送り） | チェックアウトせずにローカルブランチを更新します |
 | **Create worktree…**（ワークツリーを作成） | このブランチを専用のフォルダーで開きます |
 | **Open Worktree in New Window**（ワークツリーを新しいウィンドウで開く）と **Remove Worktree…**（ワークツリーを削除） | すでにワークツリー（worktree）でチェックアウトされているブランチに使います |
+| **Set as Compare Base** と **Compare with Base** | このブランチを別のブランチ、タグ、コミットと比較します |
 | **Copy**（コピー） | ブランチ名、またはコミットのハッシュやメッセージをコピーします |
 
 ## タグ
 
 ![タグの右クリックメニュー](../../../../assets/manual/right-click-menus/tag.png)
 
-タグのメニューには、**Merge into Current Branch**、**Push Tag**（タグをプッシュ）、**Delete Tag**（タグを削除）、**Copy Tag Name**（タグ名をコピー）と、ブランチと同じコミット用のコマンドがあります。
+タグのメニューには、**Merge into Current Branch**、**Push Tag**（タグをプッシュ）、**Delete Tag**（タグを削除）、**Create worktree…**、二つの比較コマンド、**Copy Tag Name**（タグ名をコピー）と、ブランチと同じコミット用のコマンドがあります。
 
 ## スタッシュ
 
@@ -84,8 +85,12 @@ description: Speedy Git の右クリックメニューにあるすべてのコ�
 | **Select files for...**（ファイルを選んで実行） | 選んだファイルだけをステージ（stage）、ステージ解除、スタッシュ、破棄します |
 | **Stash Everything…**（すべてをスタッシュ） | すべての変更を、後で使えるように退避します |
 | **Discard All Unstaged Changes**（ステージしていない変更をすべて破棄） | ステージしていない変更をすべて破棄します |
-| **Set as Compare Base**（比較の基準に設定） | 現在のファイルを別のコミットと比較します |
+| **Set as Compare Base** と **Compare with Base** | 現在のファイルをコミット、ブランチ、タグと比較します |
 | **Refresh**（更新） | リポジトリ（repository）を読み直します |
+
+## ワークツリー
+
+ブランチではなくコミットをチェックアウトしているワークツリーには、専用のバッジが付きます。そのメニューには **Open Worktree in New Window** と **Remove Worktree…** があります。
 
 ## 作者、日付、ツールバー
 

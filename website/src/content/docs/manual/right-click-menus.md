@@ -20,7 +20,7 @@ Right-click a commit's row, away from its badges.
 | --- | --- |
 | **Checkout this commit** | Switches your files to this commit, without a branch |
 | **Amend Last Commit...** | Changes the last commit |
-| **Cherry-Pick Commit** | Copies the commit onto the current branch. With several commits selected, it copies them all |
+| **Cherry-Pick Commit** or **Cherry-Pick Selected Commits** | Copies the commit onto the current branch. With several commits selected, it copies them all |
 | **Merge into Current Branch** | Merges this commit and everything before it |
 | **Create Fixup Commit...** | Creates a commit that will later be combined with this one |
 | **Rebase Current Branch onto This Commit** | Moves your branch so that it starts here |
@@ -59,14 +59,15 @@ Right-click a branch badge. The first group acts on the branch. Below it are the
 | **Fast-forward Local Branch from Remote** | Updates a local branch without checking it out |
 | **Create worktree…** | Opens the branch in a folder of its own |
 | **Open Worktree in New Window** and **Remove Worktree…** | For a branch that is already checked out in a worktree |
+| **Set as Compare Base** and **Compare with Base** | Compare this branch with another branch, tag or commit |
 | **Copy** | Copies the branch's name, or the hash or message of its commit |
 
 ## Tag
 
 ![The right-click menu of a tag](../../../assets/manual/right-click-menus/tag.png)
 
-A tag's menu has **Merge into Current Branch**, **Push Tag**, **Delete Tag** and **Copy Tag Name**, and the same commands
-for the commit as a branch.
+A tag's menu has **Merge into Current Branch**, **Push Tag**, **Delete Tag**, **Create worktree…**, the two compare
+commands and **Copy Tag Name**, and the same commands for the commit as a branch.
 
 ## Stash
 
@@ -89,8 +90,13 @@ for the commit as a branch.
 | **Select files for...** | Stages, unstages, stashes or discards only the files you pick |
 | **Stash Everything…** | Puts all changes away for later |
 | **Discard All Unstaged Changes** | Throws away every change that is not staged |
-| **Set as Compare Base** | Compares your files with another commit |
+| **Set as Compare Base** and **Compare with Base** | Compare your files with a commit, branch or tag |
 | **Refresh** | Reads the repository again |
+
+## Worktree
+
+A worktree that has a commit checked out instead of a branch has a badge of its own. Its menu has **Open Worktree in New
+Window** and **Remove Worktree…**.
 
 ## Authors, dates and the toolbar
 

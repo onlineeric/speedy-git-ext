@@ -22,7 +22,8 @@ opens the settings and help.
 | **Compare** | Opens a panel to compare two commits, branches or tags, or your working tree |
 | **Worktrees** | Lists the worktrees of the repository |
 
-Only one of the four panels is open at a time. Click its button again, or press `Esc`, to close it.
+Only one of the four panels is open at a time. Click its button again, or press `Esc`, to close it. If the
+commit details are open too, the first `Esc` closes those.
 
 A button's color tells you about its panel:
 

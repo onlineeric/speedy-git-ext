@@ -9,7 +9,7 @@ the lines between the rest.
 ![The Filter panel under the toolbar](../../../assets/manual/filter-panel/panel.png)
 
 Click **Filter** in the toolbar to open or close it. Closing the panel does not turn the filters off: the button is
-yellow while a branch, author or date filter is on.
+yellow while a branch, author or date filter is on. A message filter alone does not change its color.
 
 | Row | What it filters by |
 | --- | --- |
@@ -65,7 +65,7 @@ keep every commit that has a branch, tag or HEAD badge.
 
 ![Commits kept for their badges, shown dimmed](../../../assets/manual/filter-panel/badged.png)
 
-These commits are dimmed, so that you can still tell which ones match. **Opacity** sets how much. Speedy Git remembers
+These commits are dimmed, so that you can still tell which ones match. **Opacity** sets how strongly they show: 60% or 40%. Speedy Git remembers
 both choices. They have no effect on the branch and date filters.
 
 ## Commits shown in spite of the filter

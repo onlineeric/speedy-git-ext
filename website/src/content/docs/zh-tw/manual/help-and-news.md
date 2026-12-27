@@ -18,7 +18,7 @@ description: 查詢標記的意思、取得支援，以及閱讀版本說明。
 | 分岔 | 不在 remote 上的 local branch（本機分支） |
 | 雲 | remote branch（遠端分支），而且本機沒有同名的 branch |
 | 分岔和雲 | 兩邊都有這個 branch。如果有多個 remote，雲後面的數字表示數量 |
-| 外框和 worktree 圖示 | 這個 branch 已在另一個 worktree（工作目錄樹）中 checkout（簽出） |
+| 外框和 worktree 圖示 | 這個 branch 已在連結的 worktree（工作目錄樹）中 checkout（簽出） |
 | 標記前的圓環 | HEAD（目前位置），也就是你目前 checkout 的 commit（提交） |
 | 標籤圖示 | tag（標籤） |
 | 沒有圖示 | stash（貯藏） |
@@ -41,4 +41,4 @@ Speedy Git 的版本顯示在左下角，回報問題時請附上。[支援](/zh
 
 ![其中一個版本的說明](../../../../assets/manual/help-and-news/news.png)
 
-更新到有新功能的版本後，第一次開啟圖形時，這個對話框會自動顯示一次。三秒後才能按 **Close**（關閉）。並非每個版本都有說明，完整清單請看[更新紀錄](/zh-tw/changelog/)。
+安裝 Speedy Git 或更新到有新說明的版本後，第一次開啟圖形時，這個對話框會自動顯示一次。三秒後才能按 **Close**（關閉）。並非每個版本都有說明，完整清單請看[更新紀錄](/zh-tw/changelog/)。

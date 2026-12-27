@@ -7,7 +7,7 @@ description: 只顯示特定作者、日期或訊息的 commit。
 
 ![工具列下方的篩選面板](../../../../assets/manual/filter-panel/panel.png)
 
-按工具列的 **Filter**（篩選）開啟或關閉面板。關閉面板不會取消篩選：使用 branch（分支）、作者或日期篩選時，按鈕是黃色。
+按工具列的 **Filter**（篩選）開啟或關閉面板。關閉面板不會取消篩選：使用 branch（分支）、作者或日期篩選時，按鈕是黃色。只有訊息篩選時，按鈕顏色不變。
 
 | 列 | 篩選依據 |
 | --- | --- |
@@ -58,7 +58,7 @@ commit 必須符合每一列的條件才會顯示。按 **Reset All**（全部�
 
 ![因為有標記而保留的 commit，以較淡的顏色顯示](../../../../assets/manual/filter-panel/badged.png)
 
-這些 commit 的顏色較淡，讓你仍能分辨哪些真正符合條件。**Opacity**（不透明度）可調整深淺。Speedy Git 會記住這兩項選擇。它們不影響 branch 和日期篩選。
+這些 commit 的顏色較淡，讓你仍能分辨哪些真正符合條件。**Opacity**（不透明度）可選擇 60% 或 40%。Speedy Git 會記住這兩項選擇。它們不影響 branch 和日期篩選。
 
 ## 不符合篩選但仍顯示的 commit
 
