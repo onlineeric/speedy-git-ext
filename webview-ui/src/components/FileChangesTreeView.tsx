@@ -9,6 +9,7 @@ interface FileChangesTreeViewProps {
   commitHash?: string;
   parentHash?: string;
   onFileNameClick?: (file: FileChange) => void;
+  onDiscardClick?: (file: FileChange) => void;
   selectedPaths?: Set<string>;
   onTogglePath?: (path: string) => void;
   onToggleFolderPaths?: (paths: string[], checked: boolean) => void;
@@ -21,6 +22,7 @@ export function FileChangesTreeView({
   commitHash,
   parentHash,
   onFileNameClick,
+  onDiscardClick,
   selectedPaths,
   onTogglePath,
   onToggleFolderPaths,
@@ -61,6 +63,7 @@ export function FileChangesTreeView({
           commitHash={commitHash}
           parentHash={parentHash}
           onFileNameClick={onFileNameClick}
+          onDiscardClick={onDiscardClick}
           selectedPaths={selectedPaths}
           onTogglePath={onTogglePath}
           onToggleFolderPaths={onToggleFolderPaths}
@@ -79,6 +82,7 @@ function TreeNode({
   commitHash,
   parentHash,
   onFileNameClick,
+  onDiscardClick,
   selectedPaths,
   onTogglePath,
   onToggleFolderPaths,
@@ -91,6 +95,7 @@ function TreeNode({
   commitHash?: string;
   parentHash?: string;
   onFileNameClick?: (file: FileChange) => void;
+  onDiscardClick?: (file: FileChange) => void;
   selectedPaths?: Set<string>;
   onTogglePath?: (path: string) => void;
   onToggleFolderPaths?: (paths: string[], checked: boolean) => void;
@@ -106,6 +111,7 @@ function TreeNode({
         commitHash={commitHash}
         parentHash={parentHash}
         onFileNameClick={onFileNameClick}
+        onDiscardClick={onDiscardClick}
         selectedPaths={selectedPaths}
         onToggleFolderPaths={onToggleFolderPaths}
         onTogglePath={onTogglePath}
@@ -121,6 +127,7 @@ function TreeNode({
       commitHash={commitHash}
       parentHash={parentHash}
       onFileNameClick={onFileNameClick}
+      onDiscardClick={onDiscardClick}
       selectedPaths={selectedPaths}
       onTogglePath={onTogglePath}
       hideActions={hideActions}
@@ -136,6 +143,7 @@ function FolderNode({
   commitHash,
   parentHash,
   onFileNameClick,
+  onDiscardClick,
   selectedPaths,
   onToggleFolderPaths,
   onTogglePath,
@@ -148,6 +156,7 @@ function FolderNode({
   commitHash?: string;
   parentHash?: string;
   onFileNameClick?: (file: FileChange) => void;
+  onDiscardClick?: (file: FileChange) => void;
   selectedPaths?: Set<string>;
   onToggleFolderPaths?: (paths: string[], checked: boolean) => void;
   onTogglePath?: (path: string) => void;
@@ -205,6 +214,7 @@ function FolderNode({
           commitHash={commitHash}
           parentHash={parentHash}
           onFileNameClick={onFileNameClick}
+          onDiscardClick={onDiscardClick}
           selectedPaths={selectedPaths}
           onTogglePath={onTogglePath}
           onToggleFolderPaths={onToggleFolderPaths}
@@ -221,6 +231,7 @@ function FileNode({
   commitHash,
   parentHash,
   onFileNameClick,
+  onDiscardClick,
   selectedPaths,
   onTogglePath,
   hideActions,
@@ -230,6 +241,7 @@ function FileNode({
   commitHash?: string;
   parentHash?: string;
   onFileNameClick?: (file: FileChange) => void;
+  onDiscardClick?: (file: FileChange) => void;
   selectedPaths?: Set<string>;
   onTogglePath?: (path: string) => void;
   hideActions?: boolean;
@@ -275,6 +287,7 @@ function FileNode({
           file={file}
           commitHash={commitHash}
           parentHash={parentHash}
+          onDiscardClick={onDiscardClick}
         />
       )}
     </div>
