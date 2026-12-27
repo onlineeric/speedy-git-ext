@@ -24,6 +24,8 @@ rebase（重定基底）會將目前 branch（分支）的 commit（提交）重
 每個 rebase 過的 commit 都會得到新的 hash（雜湊值）。如果 branch 已經 push（推送），之後需要 force push（強制推送）。請勿 rebase 其他人正在使用的 branch。
 :::
 
+如果警告指出某個 fixup commit 不會套用，表示它要修正的 commit 不在這次 rebase 的範圍內。請改為 rebase 到更早的 commit。
+
 merge（合併）commit 不會保留，只有一般的 commit 會重新寫入。
 
 如果某個 commit 不適合新的位置，Git 會停下來，要求你[解決衝突](/zh-tw/manual/resolve-conflicts/)。你也可以中止，branch 會恢復原狀。

@@ -27,6 +27,9 @@ Every rebased commit gets a new hash. If you have pushed the branch, you need to
 other people work on.
 :::
 
+If a warning says that a fixup commit won't be applied, the commit it corrects is not among the rebased ones. Rebase onto an earlier
+commit instead.
+
 Merge commits are left out: only the ordinary commits are written again.
 
 If a commit does not fit in its new place, Git stops and asks you to [resolve the conflicts](/manual/resolve-conflicts/). You can also

@@ -32,6 +32,8 @@ fixup（修正）commit（提交）的意思是「這屬於那個較舊的 commi
 
 未追蹤的新檔案一定不會包含在內，請先 stage。
 
+如果沒有任何已 stage 的檔案，會預先選擇 **All tracked changes**，請確認你要全部包含。如果沒有任何變更，則只能使用 **Amend** 和 **Reword**。
+
 ![只取代舊 commit 的訊息](../../../../assets/manual/fixup/reword.png)
 
 新的 commit 會出現在 branch（分支）的最上方。它的訊息以 `fixup!`、`squash!` 或 `amend!` 開頭，後面是舊 commit 的第一行。請勿更改這一行，Git 靠它找到舊的 commit。

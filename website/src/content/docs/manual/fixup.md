@@ -33,6 +33,9 @@ two. This is useful while your work is being reviewed: reviewers see each correc
 
 New, untracked files are never included. Stage them first.
 
+If nothing is staged, **All tracked changes** is already chosen, so check that you want them all. If nothing has changed at all, only
+**Amend** and **Reword** can be used.
+
 ![Replacing only the message of an older commit](../../../assets/manual/fixup/reword.png)
 
 The new commit appears at the top of your branch. Its message starts with `fixup!`, `squash!` or `amend!`, followed by the first

@@ -25,6 +25,8 @@ the two split, Git only moves it forward. This is called a *fast-forward*, and n
 | **--no-commit** | Merges, but stops before the commit, so you can look at the result first |
 | **--no-ff** | Always creates a merge commit, also when Git could fast-forward |
 
+**--no-commit** also turns on **--no-ff**. Do not combine **--squash** with either of them, because Git refuses.
+
 After **--no-commit**, commit in VS Code's **Source Control** view. Or right-click a commit and choose **Continue Merge** or **Abort
 Merge**.
 

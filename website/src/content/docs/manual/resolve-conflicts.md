@@ -3,8 +3,8 @@ title: Resolve conflicts
 description: Finish or abort a merge, rebase, cherry-pick or revert that stopped.
 ---
 
-A conflict happens when two commits change the same lines and Git cannot choose. Git stops in the middle and waits for you. Nothing is
-lost, and you can always go back.
+A conflict happens when two commits change the same lines and Git cannot choose. Git stops in the middle and waits for you. You can
+fix the files and continue, or go back to where you were.
 
 ![A rebase that stopped, with the conflicting file in the details panel](../../../assets/manual/resolve-conflicts/rebase.png)
 
@@ -15,7 +15,7 @@ lost, and you can always go back.
 3. Save the file and stage it with **+** in the **Source Control** view. Staging tells Git that the conflict is solved.
 4. Continue, as described below.
 
-The files are also listed when you click **Uncommitted Changes** in the graph. The row is missing if you have no changes other than the
+During a merge, rebase or cherry-pick, the files are also listed when you click **Uncommitted Changes** in the graph. The row is missing if you have no changes other than the
 conflicts. During a rebase, the yellow bar names them too.
 
 ## Continue or abort
@@ -29,10 +29,13 @@ conflicts. During a rebase, the yellow bar names them too.
 
 ![Continue Merge and Abort Merge in a commit's right-click menu](../../../assets/manual/resolve-conflicts/merge.png)
 
-A rebase writes several commits, so it can stop more than once. Fix the files and continue each time.
+A rebase, or a cherry-pick of several commits, can stop more than once. Fix the files and continue each time.
 
-If you chose an option that does not commit, such as **Stage only** or **--squash**, there may be no Continue command. Fix the files,
-stage them and commit in the **Source Control** view.
+A rebase also stops when a commit has nothing left to change. The yellow bar then says that the commit became empty. Click **Continue
+Rebase** to leave it out.
+
+After a merge with **--squash**, or a cherry-pick with **Stage changes only**, the commands above are missing or do not work. Fix the
+files, stage them and commit in the **Source Control** view.
 
 ## Why other commands are gray
 

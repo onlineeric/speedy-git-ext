@@ -23,6 +23,8 @@ merge（合併）會將另一個 branch（分支）有、而你沒有的所有�
 | **--no-commit** | 執行 merge，但在 commit 前停下，讓你先查看結果 |
 | **--no-ff** | 一定建立 merge commit，即使 Git 可以 fast-forward |
 
+勾選 **--no-commit** 會同時啟用 **--no-ff**。請勿將 **--squash** 與這兩者之一併用，Git 會拒絕執行。
+
 使用 **--no-commit** 之後，請在 VS Code 的 **Source Control**（原始檔控制）檢視中 commit。也可以在 commit 上按右鍵，選擇 **Continue Merge**（繼續合併）或 **Abort Merge**（中止合併）。
 
 如果兩個 branch 修改了相同的行，Git 會停下來，要求你[解決衝突](/zh-tw/manual/resolve-conflicts/)。

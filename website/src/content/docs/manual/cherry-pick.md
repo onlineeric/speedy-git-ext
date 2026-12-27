@@ -16,7 +16,7 @@ where it is, and the copy gets a hash of its own.
 
 | Option | What it does | Git option |
 | --- | --- | --- |
-| **Append source commit reference** | Adds the hash of the original commit to the message | `-x` |
+| **Append source commit reference** | Adds the hash of the original commit to the message. Has no effect when you only stage | `-x` |
 | **Stage changes only (do not commit)** | Puts the changes in your staged files, so you can edit them and commit yourself | `--no-commit` |
 
 Speedy Git remembers both options until you close the graph.
@@ -38,4 +38,5 @@ merge was made into, usually **Parent 1**. The copy then contains everything the
 ![Choosing the mainline parent of a merge](../../../assets/manual/cherry-pick/merge.png)
 
 If the changes do not fit your branch, Git stops and asks you to [resolve the conflicts](/manual/resolve-conflicts/). If your
-branch already has the changes, nothing is committed and a message says so.
+branch already has the changes, nothing is committed and a message says so. If a yellow bar appears
+afterwards, click **Abort**. This cancels the whole cherry-pick, including commits that were already copied.

@@ -14,6 +14,11 @@ An interactive rebase lets you clean up a series of commits in one go.
 
 The commit you clicked does not change. The list shows the commits after it, with the **oldest at the top**.
 
+:::caution
+Click a commit of your **current branch**, with no merge between it and the end of the branch. If the list contains a merge, Git
+stops there, and all you can do is abort. To move your commits onto another branch, use [Rebase](/manual/rebase/).
+:::
+
 ## 1. Configure
 
 Drag the handle at the left to move a commit, and choose an action for each one:
@@ -26,12 +31,14 @@ Drag the handle at the left to move a commit, and choose an action for each one:
 | **fixup** | Combines it with the commit above, and throws away its message |
 | **drop** | Removes the commit and its changes |
 
-A blue line joins the commits that will become one. They move together when you drag them.
+The first commit cannot be **squash** or **fixup**, because there is nothing above it. A blue line joins the commits that will become
+one. They move together when you drag them.
 
 If the list has [fixup commits](/manual/fixup/), **Autosquash fixup/squash/amend commits** is checked, and they are already below the
-commits they correct. Clear the box to place them yourself.
+commits they correct. Clear the box to place them yourself. A warning tells you when a fixup commit cannot be combined, because the commit it corrects is not in
+the list. Start again from an earlier commit.
 
-## 2. Squash messages
+## 2. Squash Messages
 
 ![Editing the message of the combined commit](../../../assets/manual/interactive-rebase/messages.png)
 

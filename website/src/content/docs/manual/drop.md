@@ -19,7 +19,7 @@ you need to force push afterwards. If other people use the branch, [Revert](/man
 :::
 
 **Drop Commit** appears only for commits that can be removed one by one: commits of the current branch with no merge between them
-and the end of the branch. A merge itself cannot be dropped.
+and the end of the branch. A merge itself, or the very first commit of the repository, cannot be dropped.
 
 If a later commit needs the changes you removed, Git stops and asks you to [resolve the conflicts](/manual/resolve-conflicts/). You
 can also abort, and everything is as before.

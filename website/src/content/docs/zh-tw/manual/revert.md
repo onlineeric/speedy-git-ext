@@ -23,6 +23,8 @@ revert（還原）會建立一個新的 commit（提交），內容與舊 commit
 
 使用 **Commit now** 和 **Edit message** 時，不能有已 stage 的檔案。請先 commit 或取消 stage。
 
+使用 **Stage only** 之後，在你 commit 之前，其他指令可能呈灰色。如要放棄這次 revert，請在 commit 上按右鍵，選擇 **Abort Revert**（中止還原）。在你關閉圖形之前，Speedy Git 會記住所選的模式。
+
 ## Revert 一個 merge
 
 選擇要回到哪一個父 commit。通常是 **Parent 1**（父提交 1），也就是當初 merge（合併）進去的 branch（分支）。選擇之前，**Revert** 會呈灰色。

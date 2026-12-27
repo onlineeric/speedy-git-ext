@@ -24,6 +24,9 @@ undo a commit that other people already have.
 
 **Commit now** and **Edit message** need an empty staged list. Commit or unstage your files first.
 
+After **Stage only**, other commands can be gray until you commit. To throw the revert away, right-click a commit and choose **Abort
+Revert**. Speedy Git remembers the mode until you close the graph.
+
 ## Revert a merge
 
 Choose which parent to go back to. Usually that is **Parent 1**, the branch the merge was made into. **Revert** is gray until

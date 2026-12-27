@@ -15,7 +15,7 @@ cherry-pick（揀選）會從另一個 branch（分支）複製 commit（提交�
 
 | 選項 | 功能 | Git 選項 |
 | --- | --- | --- |
-| **Append source commit reference**（附加來源提交的參照） | 在訊息中加上原本 commit 的 hash | `-x` |
+| **Append source commit reference**（附加來源提交的參照） | 在訊息中加上原本 commit 的 hash。只 stage 時沒有作用 | `-x` |
 | **Stage changes only (do not commit)**（只暫存變更，不提交） | 將變更放到已 stage（暫存）的檔案，讓你修改後自行 commit | `--no-commit` |
 
 在你關閉圖形之前，Speedy Git 會記住這兩個選項。
@@ -35,4 +35,4 @@ merge 有兩個以上的父 commit，Git 需要知道要與哪一個比較。請
 
 ![選擇 merge 的主線父 commit](../../../../assets/manual/cherry-pick/merge.png)
 
-如果變更與你的 branch 不合，Git 會停下來，要求你[解決衝突](/zh-tw/manual/resolve-conflicts/)。如果 branch 已經有這些變更，就不會建立 commit，並顯示訊息。
+如果變更與你的 branch 不合，Git 會停下來，要求你[解決衝突](/zh-tw/manual/resolve-conflicts/)。如果 branch 已經有這些變更，就不會建立 commit，並顯示訊息。如果之後出現黃色橫條，請按 **Abort**（中止）。這會取消整個 cherry-pick，包括已經複製的 commit。
