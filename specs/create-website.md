@@ -6,9 +6,8 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 
 ## Resume here
 
-**Next action:** wait for Eric's review of the first draft (phase 3): the home page in three languages, the
-changelog, support, privacy and 404 pages, and the manual chapters Toolbar and Commit details. Apply his comments, then
-do phase 4.
+**Next action:** wait for Eric's review of the first draft (phase 3). The manual's table of contents is agreed and tracked
+in [`create-user-menu.md`](create-user-menu.md#chapters); do not start its remaining chapters until Eric asks.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
 another branch, and do not merge it into `dev` until Eric asks.
@@ -252,7 +251,7 @@ Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show
 | 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | done |
 | 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | review |
 | 4. First launch | Finish the home page, changelog, support and privacy pages, then deploy by hand. Show only languages that have a translated home page in the selector | `speedygit.com` answers 200 over HTTPS without a redirect, and no page or picture shows personal information | todo |
-| 5. Full manual | Write the remaining chapters in the order set in `specs/create-user-menu.md` | Every chapter there is `done` | todo |
+| 5. Full manual | Write the remaining chapters listed in `specs/create-user-menu.md` | Every chapter there is `done` | todo |
 | 6. Translations | Translate the home page, then the manual chapter by chapter: first Traditional Chinese, then Japanese | Both languages are complete | todo |
 | 7. Automatic deployment | Add a GitHub Actions workflow that runs when `main` changes and deploys only if the version in `website/package.json` changed. Eric adds the Cloudflare API token as a repository secret | A push without a version change deploys nothing, and one with a version change updates the site | todo |
 | 8. Verified publisher request | Eric sends it from the Marketplace publisher page. This depends on the date, not on phases 5 to 7: any time from 25 June 2027, once the site is live | The badge is granted | todo |
@@ -270,6 +269,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-27: Eric approved the manual's table of contents: 8 groups, 46 chapters.
 - 2026-12-27: Eric chose Lane. Built the first draft of the whole site, with the Toolbar and Commit details chapters.
 - 2026-12-27: Built three style prototypes for phase 2 and took the home page's pictures from the demo. The
   Chinese and Japanese home pages stay plain until a style is chosen.
