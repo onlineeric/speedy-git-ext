@@ -73,6 +73,14 @@ export class DemoRepo {
     return hash;
   }
 
+  /** Add empty commits to a branch on the remote only, as if somebody else had pushed them. */
+  commitToRemote(branch, commits) {
+    const temporary = `pushed-by-others/${branch}`;
+    for (const commit of commits) this.commitTo(temporary, { ...commit, start: `origin/${branch}` });
+    this.git('push', '--quiet', 'origin', `${temporary}:${branch}`);
+    this.git('branch', '--quiet', '-D', temporary);
+  }
+
   merge({ by, hoursAgo, branch }) {
     const message = `Merge branch '${branch}'`;
     this.#run(['merge', '--no-ff', ...signFlag(by), '--message', message, branch], identity(by, hoursAgo));

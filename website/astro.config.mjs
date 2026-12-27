@@ -105,6 +105,17 @@ export default defineConfig({
             'manual/resolve-conflicts',
           ],
         },
+        {
+          label: 'Remotes',
+          translations: { 'zh-TW': '遠端', ja: 'リモート' },
+          items: [
+            'manual/fetch',
+            'manual/pull',
+            'manual/push',
+            'manual/fast-forward',
+            'manual/manage-remotes',
+          ],
+        },
       ],
       customCss: ['./src/styles/theme.css'],
       components: {
