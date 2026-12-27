@@ -27,7 +27,7 @@ export const features: { id: FeatureId; image: { light: ImageMetadata; dark: Ima
   { id: 'search', image: { light: searchLight, dark: searchDark }, chapter: 'search' },
   { id: 'compare', image: { light: compareLight, dark: compareDark }, chapter: 'compare' },
   { id: 'history', image: { light: historyLight, dark: historyDark }, chapter: 'right-click-menus' },
-  { id: 'worktrees', image: { light: worktreesLight, dark: worktreesDark } },
+  { id: 'worktrees', image: { light: worktreesLight, dark: worktreesDark }, chapter: 'worktree-create' },
 ];
 
 type FeatureId = 'search' | 'compare' | 'history' | 'worktrees';

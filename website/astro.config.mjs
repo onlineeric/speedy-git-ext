@@ -79,6 +79,16 @@ export default defineConfig({
             'manual/tags',
           ],
         },
+        {
+          label: 'Worktrees',
+          translations: { 'zh-TW': 'Worktree（工作目錄樹）', ja: 'ワークツリー（worktree）' },
+          items: [
+            'manual/worktree-create',
+            'manual/worktree-open',
+            'manual/worktree-remove',
+            'manual/worktree-prune',
+          ],
+        },
       ],
       customCss: ['./src/styles/theme.css'],
       components: {
