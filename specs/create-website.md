@@ -241,6 +241,34 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | `starlight-versions` | 0.10.2 (not installed until version 6) |
 | `wrangler` | 4.177.0 |
 
+## State of each part
+
+| Part | State | Left to do |
+| --- | --- | --- |
+| Style, header, footer, selectors, search | Draft done | Eric's review |
+| Home page | Draft done in English, Traditional Chinese and Japanese | Link each feature to its chapter once it exists; take the pictures again from `test-repo` |
+| Changelog | Draft done, generated from `CHANGELOG.md` | Nothing |
+| Support | Draft done | Move the common problems to the `troubleshooting` chapter and link to it |
+| Privacy | Draft done | After pull request 234 is merged: remove the sentence about Gravatar in the details panel and author filter. At launch: match Cloudflare's settings |
+| 404 | Draft done | Nothing |
+| Manual | 2 of 46 chapters in review | See [`create-user-menu.md`](create-user-menu.md#chapters) |
+| Preview picture for shared links | Not started | One picture from the home page, set as `og:image` |
+| Accessibility and speed check | Not started | Keyboard, contrast and Lighthouse, before launch |
+| Hosting, domain, `www` redirect | Configuration written, never deployed | Needs Eric's Cloudflare account |
+| Automatic deployment | Not started | Phase 7; needs a Cloudflare API token from Eric |
+
+## Open questions
+
+Asked on 27 December 2026. Until Eric answers, nothing here is decided.
+
+| No. | Question | Recommendation |
+| --- | --- | --- |
+| 5 | Launch before the manual is complete? | Yes, after groups 1 to 3 of the manual. Show only finished chapters, and add the rest group by group |
+| 6 | Which languages show at launch? | English and Traditional Chinese. Hide Japanese until someone who reads it has checked it |
+| 7 | How does the first deployment happen? | Eric runs `wrangler login` and the deploy command on his computer; the steps will be written here before launch |
+
+Questions about the manual are in [`create-user-menu.md`](create-user-menu.md#open-questions).
+
 ## Plan and progress
 
 Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show Eric before going on.
@@ -269,6 +297,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-27: Recorded the state of every part and the open questions for Eric.
 - 2026-12-27: Eric approved the manual's table of contents: 8 groups, 46 chapters.
 - 2026-12-27: Eric chose Lane. Built the first draft of the whole site, with the Toolbar and Commit details chapters.
 - 2026-12-27: Built three style prototypes for phase 2 and took the home page's pictures from the demo. The

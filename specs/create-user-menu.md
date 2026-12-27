@@ -60,6 +60,24 @@ three dropdowns: repositories, submodules and branches. Not done yet; the demo s
   container, never to the `test-repo` on Eric's computer.
 - Retake the pictures of `toolbar`, `commit-details` and the home page after the move.
 
+### What the demo must contain
+
+The generated `test-repo` has commits and branches only. Add these to the copy in the demo container:
+
+| Needed | For chapters |
+| --- | --- |
+| Two more repositories in the open folder | `filter-repositories` |
+| The two submodules, from `generate-submodule-repos` | `filter-submodules`, `commit-details` |
+| A local bare remote, with branches ahead, behind and only on one side | `fetch`, `pull`, `push`, `fast-forward`, `branches`, `checkout` |
+| A second remote | `manage-remotes`, `push` |
+| Tags, some not pushed | `tags`, `compare` |
+| Staged, changed and untracked files, and a stash with an untracked file | `uncommitted-changes`, `select-files`, `stashes` |
+| Linked worktrees, one with its folder deleted, and an `.env` file | All `worktree-*` chapters |
+| Signed commits with different results | `signatures` |
+| Two branches that conflict | `resolve-conflicts` |
+| `fixup!` and `squash!` commits | `fixup`, `interactive-rebase` |
+| Messages with ticket numbers and a custom rule for them | `autolinks` |
+
 ## Files per chapter
 
 | File | Purpose | Written by |
@@ -97,8 +115,11 @@ If the manual work uncovers a bug in the extension, report it. Do not fix it in 
 
 ## Style rules
 
-A first draft, to be corrected during the prototype review:
+A first draft, to be corrected when Eric reviews `toolbar` and `commit-details`:
 
+- Use American spelling, as the extension does ("color"). `toolbar` still has "colour"; correct it.
+- Use this order: purpose, picture, how to open it, steps, table of options, warnings, related chapters.
+- For an action that runs Git, show the command that the dialog previews.
 - Write for someone who knows basic Git but is new to Speedy Git.
 - Start each chapter with one or two sentences on what the feature is for, then a picture.
 - Use numbered steps for tasks, and a table for a set of buttons or options.
@@ -106,6 +127,19 @@ A first draft, to be corrected during the prototype review:
 - Say clearly when an action can lose work or rewrite history: `:::caution` for rewriting history,
   `:::danger` for losing work.
 - Crop pictures to what the text discusses.
+
+## Open questions
+
+Asked on 27 December 2026. Until Eric answers, nothing here is decided.
+
+| No. | Question | Recommendation |
+| --- | --- | --- |
+| 1 | Are the style, detail and pictures of `toolbar` and `commit-details` right? | Use them as the standard for all chapters |
+| 2 | Review after every chapter, or after every group? | After every group, and go on with the next group while Eric reviews |
+| 3 | Which extension version does the manual describe? | 5.27.2, after pull request 234 is merged and in this branch. It changes `commit-details`, `avatars` and the Privacy page |
+| 4 | How to show GitHub sign-in in `avatars`? | Describe it in words. A picture would need a real account |
+
+Questions about the website are in [`create-website.md`](create-website.md#open-questions).
 
 ## Plan and progress
 
@@ -265,6 +299,7 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-27: Listed the demo data each chapter needs and the open questions for Eric.
 - 2026-12-27: Agreed on the table of contents with Eric: 8 groups, 46 chapters. Screenshots will move to `test-repo`.
 - 2026-12-27: Drafted `toolbar` and `commit-details` for Eric's review.
 - 2026-12-25: Decided to publish the manual on the website. Text and pictures moved to `website/`.
