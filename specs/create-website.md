@@ -260,7 +260,7 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | 404 | Ready for inspection, in all three languages | |
 | Preview picture for shared links | Ready for inspection: `website/public/social.png` | |
 | Manual | All 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
-| Accessibility and speed check | Lighthouse on 27 December 2026, on the home page and two chapters: accessibility 100, performance 97 to 98 | Repeat at the end of phase 4, with a keyboard test |
+| Accessibility and speed check | Done on 28 December 2026: accessibility, best practices and SEO 100 on four pages, every page checked at three widths, keyboard and search tested | |
 | Hosting, domain and automatic deployment | Not in this phase | Phase 5 |
 
 ## Plan and progress
