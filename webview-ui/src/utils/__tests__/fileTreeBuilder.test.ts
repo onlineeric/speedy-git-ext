@@ -46,6 +46,14 @@ describe('buildFileTree', () => {
     expect(tree[0].children![0].name).toBe('Button.tsx');
   });
 
+  it('names an untracked folder entry instead of leaving a blank leaf', () => {
+    const tree = buildFileTree([fc('newdir/', 'untracked'), fc('src/nested/', 'untracked')]);
+    const [src, newdir] = tree;
+    expect(newdir).toMatchObject({ name: 'newdir/', isFolder: false, fileChange: { path: 'newdir/' } });
+    expect(src.name).toBe('src');
+    expect(src.children![0]).toMatchObject({ name: 'nested/', isFolder: false });
+  });
+
   it('does not compact a folder if it has multiple children', () => {
     const tree = buildFileTree([
       fc('src/a.ts'),

@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-25**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-27**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -202,7 +202,7 @@ components/
 │                                 #   (inset box-shadow, so a box adds no width) and SEARCH_MATCH_RING_STYLE
 ├── DetachedWorktreeBadge.tsx     # Badge for a detached-HEAD worktree row (046)
 ├── SignatureColumnCell.tsx       # Grouped signature glyphs in the optional "Signature" column (047)
-├── AuthorAvatar.tsx              # Gravatar/GitHub avatar with initials fallback + load-state cache
+├── AuthorAvatar.tsx              # Gravatar/GitHub avatar with initials fallback + load-state cache; renders nothing when avatars are off
 ├── AuthorBadge.tsx               # Author chip/inline label wrapping AuthorAvatar
 └── icons/index.tsx               # All SVG icon components
 

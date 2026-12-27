@@ -2,7 +2,7 @@
   "name": "speedy-git-ext",
   "displayName": "Speedy Git",
   "description": "A performance-first, lightweight Git graph visualization extension for VS Code",
-  "version": "5.27.1",
+  "version": "5.27.2",
   "publisher": "onlineeric",
   "license": "MIT",
   "homepage": "https://speedygit.com",
@@ -200,7 +200,7 @@
         "speedyGit.avatars.enabled": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Show author avatars in the commit graph. Initials are used when an avatar is unavailable."
+          "markdownDescription": "Show author avatars in the commit graph, the commit details panel and the Filter panel. Initials are used when an avatar is unavailable. When disabled, no author avatar images are requested from Gravatar or GitHub."
         },
         "speedyGit.avatars.refreshDays": {
           "type": "number",

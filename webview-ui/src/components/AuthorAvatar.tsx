@@ -8,7 +8,17 @@ interface AuthorAvatarProps {
   email: string;
 }
 
-export function AuthorAvatar({ author, email }: AuthorAvatarProps) {
+/**
+ * Renders nothing while `speedyGit.avatars.enabled` is off. The check lives here,
+ * not in the callers, because rendering an avatar is what sends the author's email
+ * hash to Gravatar: a caller that forgot the check would leak it.
+ */
+export function AuthorAvatar(props: AuthorAvatarProps) {
+  const avatarsEnabled = useGraphStore((s) => s.userSettings.avatarsEnabled);
+  return avatarsEnabled ? <EnabledAuthorAvatar {...props} /> : null;
+}
+
+function EnabledAuthorAvatar({ author, email }: AuthorAvatarProps) {
   const cachedState = getGravatarCacheState(email);
   const gitHubAvatarUrl = useGraphStore((s) => s.gitHubAvatarUrls[email.toLowerCase()]);
   const [loadState, setLoadState] = useState<{ email: string; state: 'loading' | 'loaded' | 'failed' }>(() => ({

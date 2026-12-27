@@ -135,7 +135,7 @@ export const CommitTableRow = memo(function CommitTableRow({
   onNodeMouseLeave,
   style,
 }: CommitTableRowProps) {
-  const { avatarsEnabled, dateFormat, dateFormatCustom, showRemoteBranches, showTags, graphColors } = userSettings;
+  const { dateFormat, dateFormatCustom, showRemoteBranches, showTags, graphColors } = userSettings;
   const dateFormatter = getDateFormatter(dateFormat, dateFormatCustom);
   const isStash = isStashPseudoCommit(commit);
   const isUncommitted = commit.refs.some((ref) => ref.type === 'uncommitted');
@@ -208,7 +208,6 @@ export const CommitTableRow = memo(function CommitTableRow({
           isHead,
           visibleRefs,
           overflowRefs,
-          avatarsEnabled,
           dateFormatter,
           laneColor,
           laneColorStyle,
@@ -273,7 +272,6 @@ function renderColumn({
   isHead,
   visibleRefs,
   overflowRefs,
-  avatarsEnabled,
   dateFormatter,
   laneColor,
   laneColorStyle,
@@ -300,7 +298,6 @@ function renderColumn({
   isHead: boolean;
   visibleRefs: ReturnType<typeof mergeRefs>['displayRefs'];
   overflowRefs: ReturnType<typeof mergeRefs>['displayRefs'];
-  avatarsEnabled: boolean;
   dateFormatter: DateFormatter;
   laneColor: string | undefined;
   laneColorStyle: React.CSSProperties | undefined;
@@ -398,7 +395,7 @@ function renderColumn({
     case 'author': {
       const authorContent = (
         <div className="flex h-full items-center gap-2 overflow-hidden">
-          {avatarsEnabled && commit.author && !isUncommitted ? (
+          {commit.author && !isUncommitted ? (
             <AuthorAvatar author={commit.author} email={commit.authorEmail} />
           ) : null}
           <span

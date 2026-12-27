@@ -21,6 +21,19 @@ export function getDescendantFilePaths(node: FileTreeNode): string[] {
   return paths;
 }
 
+/** Git lists a wholly untracked folder as one entry whose path ends in a slash: `newdir/`. */
+export function isUntrackedFolderPath(path: string): boolean {
+  return path.endsWith('/');
+}
+
+/** Splits a path into folder names and a leaf name. An untracked folder is a leaf that keeps its slash. */
+function splitPath(path: string): { folders: string[]; leaf: string } {
+  const leafEnd = isUntrackedFolderPath(path) ? path.length - 1 : path.length;
+  const folders = path.slice(0, leafEnd).split('/');
+  const leaf = folders.pop()! + path.slice(leafEnd);
+  return { folders, leaf };
+}
+
 /**
  * Builds a hierarchical file tree from a flat array of FileChange objects.
  * Applies folder compaction: single-child intermediate folders are merged
@@ -31,22 +44,20 @@ export function buildFileTree(files: FileChange[]): FileTreeNode[] {
   const root: Map<string, IntermediateNode> = new Map();
 
   for (const file of files) {
-    const segments = file.path.split('/');
+    const { folders, leaf } = splitPath(file.path);
     let currentLevel = root;
 
-    for (let i = 0; i < segments.length - 1; i++) {
-      const segment = segments[i];
+    for (const segment of folders) {
       if (!currentLevel.has(segment)) {
         currentLevel.set(segment, { children: new Map(), files: [] });
       }
       currentLevel = currentLevel.get(segment)!.children;
     }
 
-    const fileName = segments[segments.length - 1];
-    if (!currentLevel.has(fileName)) {
-      currentLevel.set(fileName, { children: new Map(), files: [] });
+    if (!currentLevel.has(leaf)) {
+      currentLevel.set(leaf, { children: new Map(), files: [] });
     }
-    currentLevel.get(fileName)!.files.push(file);
+    currentLevel.get(leaf)!.files.push(file);
   }
 
   return buildNodes(root, 0, '');
