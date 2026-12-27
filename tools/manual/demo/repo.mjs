@@ -59,14 +59,15 @@ export class DemoRepo {
 
   /**
    * Add an empty commit to a branch without checking it out, and create the branch if needed.
-   * `signingKey` signs it with another key than the repository's.
+   * `signingKey` signs it with another key than the repository's. `authoredHoursAgo` gives it an older author date,
+   * as after a rebase.
    */
-  commitTo(branch, { by, hoursAgo, message, start = 'HEAD', signingKey }) {
+  commitTo(branch, { by, hoursAgo, message, start = 'HEAD', signingKey, authoredHoursAgo = hoursAgo }) {
     const parent = this.#has(branch) ? branch : start;
     const sign = signingKey ? [`--gpg-sign=${signingKey}`] : signFlag(by);
     const hash = this.#run(
       ['commit-tree', `${parent}^{tree}`, '-p', parent, ...sign, '-m', message],
-      identity(by, hoursAgo),
+      identity(by, hoursAgo, authoredHoursAgo),
     );
     this.git('update-ref', `refs/heads/${branch}`, hash);
     return hash;
@@ -118,14 +119,14 @@ function signFlag(person) {
   return person.signs ? ['--gpg-sign'] : [];
 }
 
-function identity(person, hoursAgo) {
-  const date = `${Math.floor(Date.now() / 1000 - hoursAgo * HOUR_SECONDS)} +0000`;
+function identity(person, hoursAgo, authoredHoursAgo = hoursAgo) {
+  const date = (hours) => `${Math.floor(Date.now() / 1000 - hours * HOUR_SECONDS)} +0000`;
   return {
     GIT_AUTHOR_NAME: person.name,
     GIT_AUTHOR_EMAIL: person.email,
-    GIT_AUTHOR_DATE: date,
+    GIT_AUTHOR_DATE: date(authoredHoursAgo),
     GIT_COMMITTER_NAME: person.name,
     GIT_COMMITTER_EMAIL: person.email,
-    GIT_COMMITTER_DATE: date,
+    GIT_COMMITTER_DATE: date(hoursAgo),
   };
 }

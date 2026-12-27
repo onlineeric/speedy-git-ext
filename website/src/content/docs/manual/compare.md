@@ -24,7 +24,7 @@ Besides branches and tags, the lists offer:
 
 | Item | What it is |
 | --- | --- |
-| **Working Tree** | Your files as they are now, with your uncommitted changes. While you edit, the result updates by itself |
+| **Working Tree** | Your files as they are now, with your uncommitted changes. New files that Git does not track yet are not included. The result updates by itself when you save a file |
 | **HEAD** | The commit you have checked out |
 | Items marked **recent** | What you compared before |
 | Anything else you type | A hash or an expression that Git understands, such as `HEAD~3` |

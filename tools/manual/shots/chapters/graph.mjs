@@ -1,7 +1,13 @@
 /** The graph: rows and badges, the tooltip of a commit, several selected commits, and a hidden column. */
+import { bob } from '../../demo/people.mjs';
 import { commit, showColumn } from '../lib/actions.mjs';
 
 export const editor = { width: 1400, height: 820 };
+
+/** A commit written two days before it was rebased, so its two dates differ. */
+export function prepare(repo) {
+  repo.commitTo('feature/order-export', { by: bob, hoursAgo: 1, authoredHoursAgo: 50, message: 'Export orders as a CSV file' });
+}
 
 export default async function graphChapter({ page, graph, camera }) {
   await camera.graph('overview', { height: 560 });
@@ -22,12 +28,12 @@ export default async function graphChapter({ page, graph, camera }) {
   await camera.graph('tooltip', { height: 780 });
   await page.mouse.move(0, 0);
 
+  await showColumn(page, graph, 'Commit Date');
+  await camera.graph('commit-date', { height: 420 });
+
   for (const subject of ['Add newsletter sign-up form', 'Cache product images for faster loading', 'Improve color contrast on buttons']) {
     await commit(graph, subject).click({ modifiers: ['Control'] });
   }
   await page.mouse.move(0, 0);
   await camera.graph('selection', { height: 480 });
-
-  await showColumn(page, graph, 'Commit Date');
-  await camera.graph('commit-date', { height: 420 });
 }

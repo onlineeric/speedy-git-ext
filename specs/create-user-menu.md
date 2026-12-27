@@ -187,13 +187,13 @@ A source without a path is a component in `webview-ui/src/components/`.
 | --- | --- | --- | --- | --- |
 | 1. Get started | 4 | 4 | 0 | 0 |
 | 2. Choose what to show | 5 | 5 | 0 | 0 |
-| 3. Explore history | 6 | 1 | 5 | 0 |
-| 4. Work with changes | 6 | 0 | 0 | 0 |
+| 3. Explore history | 6 | 6 | 0 | 0 |
+| 4. Work with changes | 6 | 0 | 0 | 6 |
 | 5. Worktrees | 4 | 0 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **10** | **5** | **0** |
+| **Total** | **46** | **15** | **0** | **6** |
 
 #### 1. Get started
 
@@ -218,23 +218,23 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | review |
+| 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | done |
 | 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | done |
-| 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | review |
-| 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | review |
-| 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | review |
-| 3.6 | Copy | `copy` | Commit hash, short hash, commit message, branch and tag names, file paths, Git commands | `MenuCopySubmenu`, `CommandPreview`, `FileChangeShared` | review |
+| 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | done |
+| 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | done |
+| 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | done |
+| 3.6 | Copy | `copy` | Commit hash, short hash, commit message, branch and tag names, file paths, Git commands | `MenuCopySubmenu`, `CommandPreview`, `FileChangeShared` | done |
 
 #### 4. Work with changes
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 4.1 | Uncommitted changes | `uncommitted-changes` | Stage, unstage and discard | `UncommittedContextMenu`, `DiscardDialog`, `DiscardAllDialog` | todo |
-| 4.2 | Select files for… | `select-files` | Stage, unstage, discard or stash only the chosen files | `FilePickerDialog` | todo |
-| 4.3 | Stashes | `stashes` | Create, apply, pop and drop a stash | `StashDialog`, `StashContextMenu` | todo |
-| 4.4 | Checkout | `checkout` | Check out a branch or a commit, double-click a badge, stash first, pull after checkout | `BranchCheckoutDialogs`, `CheckoutWithPullDialog` | todo |
-| 4.5 | Branches | `branches` | Create, rename, delete local and remote branches | `CreateBranchDialog`, `DeleteBranchDialog`, `BranchContextMenu` | todo |
-| 4.6 | Tags | `tags` | Create, push and delete tags | `TagCreationDialog`, `PushTagDialog`, `DeleteTagDialog` | todo |
+| 4.1 | Uncommitted changes | `uncommitted-changes` | Stage, unstage and discard | `UncommittedContextMenu`, `DiscardDialog`, `DiscardAllDialog` | doing |
+| 4.2 | Select files for… | `select-files` | Stage, unstage, discard or stash only the chosen files | `FilePickerDialog` | doing |
+| 4.3 | Stashes | `stashes` | Create, apply, pop and drop a stash | `StashDialog`, `StashContextMenu` | doing |
+| 4.4 | Checkout | `checkout` | Check out a branch or a commit, double-click a badge, stash first, pull after checkout | `BranchCheckoutDialogs`, `CheckoutWithPullDialog` | doing |
+| 4.5 | Branches | `branches` | Create, rename, delete local and remote branches | `CreateBranchDialog`, `DeleteBranchDialog`, `BranchContextMenu` | doing |
+| 4.6 | Tags | `tags` | Create, push and delete tags | `TagCreationDialog`, `PushTagDialog`, `DeleteTagDialog` | doing |
 
 #### 5. Worktrees
 

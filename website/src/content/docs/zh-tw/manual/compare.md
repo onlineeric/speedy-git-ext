@@ -22,7 +22,7 @@ description: 查看任意兩個 commit、branch、tag 或你自己的檔案之�
 
 | 項目 | 說明 |
 | --- | --- |
-| **Working Tree**（工作目錄） | 你目前的檔案，包括尚未 commit 的變更。編輯時，結果會自動更新 |
+| **Working Tree**（工作目錄） | 你目前的檔案，包括尚未 commit 的變更，但不包括 Git 尚未追蹤的新檔案。儲存檔案後，結果會自動更新 |
 | **HEAD**（目前位置） | 你目前 checkout（簽出）的 commit |
 | 標有 **recent**（最近）的項目 | 你之前比較過的項目 |
 | 你輸入的其他內容 | Git 看得懂的 hash（雜湊值）或表示式，例如 `HEAD~3` |

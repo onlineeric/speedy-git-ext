@@ -1,9 +1,8 @@
-/** Signatures: the Signature column, and a commit for each kind of result. */
+/** Signatures: the Signature column, and a commit whose signer is unknown. */
 import { execFileSync } from 'node:child_process';
 import { bob, david } from '../../demo/people.mjs';
 import { commit, showColumn } from '../lib/actions.mjs';
 
-const TRUSTED = 'Document newsletter settings';
 const UNKNOWN = 'Add gift card balance check';
 const CHANGED = 'Update shipping rates';
 const BRANCH = 'feature/gift-cards';
@@ -30,15 +29,8 @@ export default async function signatures({ page, graph, camera }) {
   await camera.graph('column', { height: 440 });
 
   await graph.locator('body').press('Escape');
-  for (const [name, subject, label] of [
-    ['verified', TRUSTED, 'Verified'],
-    ['unknown', UNKNOWN, /^Signed, signer not/],
-    ['bad', CHANGED, 'Bad Signature'],
-  ]) {
-    await commit(graph, subject).click();
-    const section = graph.getByText(label).last();
-    await section.waitFor();
-    await page.waitForTimeout(400);
-    await camera.around(name, graph.locator('section', { hasText: 'Hash:' }), { padding: 0 });
-  }
+  await commit(graph, UNKNOWN).click();
+  await graph.getByText(/^Signed, signer not/).last().waitFor();
+  await page.waitForTimeout(400);
+  await camera.around('unknown', graph.locator('section', { hasText: 'Hash:' }), { padding: 0 });
 }

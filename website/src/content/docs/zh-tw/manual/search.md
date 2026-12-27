@@ -11,8 +11,8 @@ description: 依訊息、作者、hash、branch 或 tag 尋找 commit。
 
 1. 按工具列的 **Search**（搜尋），或按 `Ctrl+F`（Mac 為 `Cmd+F`）。
 2. 輸入一個或多個詞。符合的 commit 會醒目顯示，並出現 **1 of 2** 之類的計數。
-3. 按 **Next (F3)**（下一個）或 **Prev (Shift+F3)**（上一個）跳轉，也可以使用這些按鍵。
-4. 完成後，按 **Close (Esc)**（關閉）或 `Esc`。
+3. 按 **Next (F3)**（下一個）或 **Prev (Shift+F3)**（上一個）跳到各個 commit 並開啟它的詳細資料，也可以使用這些按鍵。
+4. 完成後，按 **Close (Esc)**（關閉），或在搜尋框中按 `Esc`。
 
 ## 搜尋範圍
 

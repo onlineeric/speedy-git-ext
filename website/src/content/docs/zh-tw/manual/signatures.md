@@ -12,13 +12,14 @@ description: 確認 commit 真正的作者，以及簽章無法驗證的原因�
 1. 按工具列的 **View**（檢視）。
 2. 勾選 **Signature**（簽章），然後關閉對話框。
 
-欄位會為每個 commit 顯示一個圖示：
+在圖形中，欄位名稱顯示為 **Sig**。欄位會為每個 commit 顯示一個圖示：
 
 | 圖示 | 意思 |
 | --- | --- |
 | 綠色 | 已驗證：簽章有效，而且你信任簽署者 |
-| 紅色 | 簽章無效：與 commit 不符 |
-| 黃色 | 已簽章，但你電腦上的 Git 無法確認 |
+| 紅色 | 簽章錯誤：與 commit 不符 |
+| 黃色 | 已簽署，但你電腦上的 Git 無法確認 |
+| 轉動的圓圈 | 正在檢查 |
 | 空白 | 未簽章 |
 
 :::note
@@ -36,7 +37,7 @@ description: 確認 commit 真正的作者，以及簽章無法驗證的原因�
 | 標示 | 該怎麼做 |
 | --- | --- |
 | **Verified**（已驗證） | 不需處理，可以信任這個 commit |
-| **Bad Signature**（簽章無效） | 請勿信任。commit 可能在簽章後遭到更改 |
+| **Bad Signature**（簽章錯誤） | 請勿信任。commit 可能在簽章後遭到更改 |
 | **Signed, signer not in your allowedSignersFile**（簽署者不在允許清單中） | 將簽署者的 SSH 金鑰加入你的允許簽署者檔案 |
 | **Signed, signer's public key not in your keyring**（沒有簽署者的公開金鑰） | 匯入簽署者的 GPG 金鑰 |
 | **Signed, signer's public key not trusted**（不信任簽署者的公開金鑰） | 告訴 GPG 你信任這個金鑰 |

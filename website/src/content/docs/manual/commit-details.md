@@ -59,6 +59,7 @@ Click the **ⓘ** icon to read how signatures are checked.
 ![The list of changed files, with icons on the file under the mouse](../../../assets/manual/commit-details/files-list.png)
 
 Click a file name to open its diff. For a deleted file, the last version opens instead.
+To edit the file, click **Open File** at the top right of the diff.
 
 The letter before each file tells you what happened to it: **M** modified, **A** added, **D** deleted, **R** renamed,
 **C** copied, **U** untracked. The numbers after the name count added and removed lines. A **SUB** mark means a

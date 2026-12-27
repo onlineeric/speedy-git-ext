@@ -13,13 +13,14 @@ computer and the keys that you trust. It does not ask GitHub or any other server
 1. Click **View** in the toolbar.
 2. Check **Signature**, then close the dialog.
 
-The column shows one icon per commit:
+In the graph, the column's header is **Sig**. It shows one icon per commit:
 
 | Icon | Meaning |
 | --- | --- |
 | Green | Verified: a valid signature from someone you trust |
 | Red | Bad signature: it does not match the commit |
 | Yellow | Signed, but Git on your computer cannot confirm it |
+| Turning circle | Still being checked |
 | Empty | Not signed |
 
 :::note

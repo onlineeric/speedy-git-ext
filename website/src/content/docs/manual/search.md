@@ -12,8 +12,9 @@ Search marks the commits that match your words and jumps between them. Unlike a
 
 1. Click **Search** in the toolbar, or press `Ctrl+F` (`Cmd+F` on a Mac).
 2. Type one or more words. Matching commits are highlighted, and a count such as **1 of 2** appears.
-3. Click **Next (F3)** or **Prev (Shift+F3)** to jump between them. The keys work too.
-4. Click **Close (Esc)** or press `Esc` when you are done.
+3. Click **Next (F3)** or **Prev (Shift+F3)** to jump between them and open their details.
+   The keys work too.
+4. Click **Close (Esc)** or press `Esc` in the search box when you are done.
 
 ## What search looks at
 

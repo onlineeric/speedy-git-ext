@@ -24,7 +24,7 @@ stash（貯藏）只有一個指令：**Copy Commit Hash**。
 
 按一下 commit，開啟[詳細資料](/zh-tw/manual/commit-details/)。
 
-- 按一下 commit、parent（上層）或 child（下層）的 hash，即可複製完整的 hash。
+- 按一下 commit、父 commit 或子 commit 的 hash，即可複製完整的 hash。
 - 將滑鼠停在檔案上，按 **Copy relative path**（複製相對路徑），可複製檔案在儲存庫（repository）中的位置。
 - 要複製訊息的其他部分，請選取文字，再按 `Ctrl+C`（Mac 為 `Cmd+C`）。
 
