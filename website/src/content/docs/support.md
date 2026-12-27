@@ -26,7 +26,8 @@ addresses and code.
 ### Some commits are missing
 
 The graph is probably filtered. Look at the branch list at the left of the toolbar: it says **All Branches** when
-every branch is shown. A highlighted **Filter** button means that a branch, author or date filter is on.
+every branch is shown. A yellow **Filter** button means that a branch, author or date
+filter is on. See [Filter panel](/manual/filter-panel/).
 
 ### The Fetch button is disabled
 

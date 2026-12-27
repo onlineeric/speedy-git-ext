@@ -6,9 +6,9 @@
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { createAcmeDocs } from './acme-docs.mjs';
-import { createAcmeShop } from './acme-shop.mjs';
 import { alice } from './people.mjs';
+import { createTestRepo } from './test-repo.mjs';
+import { createUserDocs } from './user-docs.mjs';
 
 const HOME = '/home/demo';
 const SERVER = '/srv/git';
@@ -19,8 +19,13 @@ for (const dir of [HOME, SERVER]) {
 }
 
 const signing = createSigningKey();
-createAcmeShop({ path: `${HOME}/projects/acme-shop`, remotePath: `${SERVER}/acme-shop.git`, signing });
-createAcmeDocs({ path: `${HOME}/projects/acme-docs`, submodulePath: `${SERVER}/shared-ui`, signing });
+createTestRepo({
+  generatedPath: `${process.env.WORK_DIR}/test-repo`,
+  path: `${HOME}/projects/test-repo`,
+  remotePath: `${SERVER}/test-repo.git`,
+  signing,
+});
+createUserDocs({ path: `${HOME}/projects/user-docs` });
 
 function createSigningKey() {
   const keyPath = `${HOME}/demo-key`;

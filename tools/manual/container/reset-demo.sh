@@ -4,8 +4,9 @@
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 
-pkill -f 'code-server/out/node/entry.js' || true
-while pgrep -f 'code-server/out/node/entry.js' > /dev/null; do sleep 0.2; done
+# All of its processes: an extension host that outlives the server still runs Git in the old repositories.
+pkill -f /opt/code-server || true
+while pgrep -f /opt/code-server > /dev/null; do sleep 0.2; done
 
 rm -rf "$USER_DATA_DIR"
 mkdir -p "$USER_DATA_DIR/User"

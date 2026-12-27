@@ -10,12 +10,14 @@ opens the settings and help.
 
 ## Choose what to show
 
-![The branch list, Filter, Search, Compare and Worktrees](../../../assets/manual/toolbar/views.png)
+![Three dropdowns, then Filter, Search, Compare and Worktrees](../../../assets/manual/toolbar/views.png)
 
 | Control | What it does |
 | --- | --- |
-| **All Branches** | Limits the graph to the branches you choose. See [Show only some branches](#show-only-some-branches) |
-| **Filter** | Opens a panel to filter by author, commit date and message |
+| First dropdown | [Chooses the repository](/manual/filter-repositories/), when the open folder contains several |
+| Second dropdown | [Chooses the parent repository or a submodule](/manual/filter-submodules/), when there are submodules |
+| **All Branches** | [Limits the graph to the branches you choose](/manual/filter-branches/) |
+| **Filter** | Opens [a panel](/manual/filter-panel/) to filter by author, commit date and message |
 | **Search** | Opens a panel to find commits, authors, branches and tags |
 | **Compare** | Opens a panel to compare two commits, branches or tags, or your working tree |
 | **Worktrees** | Lists the worktrees of the repository |
@@ -30,22 +32,6 @@ A button's color tells you about its panel:
 
 The exact colors come from your editor's theme.
 
-### Show only some branches
-
-1. Click **All Branches**.
-2. Type part of a name to shorten the list, if it is long.
-3. Click each branch you want to see. A tick marks the chosen ones, and an asterisk (`*`) the current branch.
-
-![The branch list with local and remote branches](../../../assets/manual/toolbar/branch-list.png)
-
-Choose **Select all Local Branches** to hide branches that exist only on a remote. Choose **All Branches** in the
-list to show everything again.
-
-### Switch repository
-
-When the open folder contains more than one repository, a list of repositories appears to the left of the branch
-list. When the repository has submodules, a second list switches between it and them.
-
 ## Update and navigate
 
 ![Refresh, Fetch, HEAD and New Tab](../../../assets/manual/toolbar/actions.png)
@@ -55,7 +41,7 @@ list. When the repository has submodules, a second list switches between it and 
 | **Refresh** | Reads the repository again. You rarely need it, because the graph follows changes by itself. The `R` key does the same |
 | **Fetch** | Gets new commits from all remotes, and removes remote branches that no longer exist there. Your own branches do not change |
 | **HEAD** | Jumps to the commit you have checked out, even if it is not loaded yet |
-| **New Tab** | Opens another graph in its own editor tab, with its own filters and scroll position |
+| **New Tab** | Opens [another graph](/manual/graph-tabs/) in its own editor tab, with its own filters and scroll position |
 
 Speedy Git also fetches in the background when you open a graph or return to one, at most once a minute. The arrow
 in the **Fetch** button moves while a fetch is running, and the button is disabled until it ends. It is also disabled
@@ -67,12 +53,12 @@ when the repository has no remote.
 
 | Item | What it does |
 | --- | --- |
-| **24 loaded** | How many commits are loaded. More load as you scroll down |
+| **1000 loaded** | How many commits are loaded. More load as you scroll down |
 | **View** | Chooses columns and their order, author pictures, automatic links and the time limit for Git commands |
 | **Remote** | Adds, edits and removes remotes |
 | **Settings** | Opens the Speedy Git section of your editor's settings |
-| **News** | Shows the release notes of each version |
-| **Help** | Explains the badges in the graph, and links to support |
+| **News** | Shows the [release notes](/manual/help-and-news/#read-the-release-notes) of each version |
+| **Help** | [Explains the badges](/manual/help-and-news/) in the graph, and links to support |
 
 ## Hide the labels
 

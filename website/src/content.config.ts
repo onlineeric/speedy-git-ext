@@ -18,6 +18,8 @@ export const collections = {
         'site.privacy': z.string().optional(),
         'site.license': z.string().optional(),
         'site.openSource': z.string().optional(),
+        'site.translationNote': z.string().optional(),
+        'site.translationReport': z.string().optional(),
         'site.footer': z.string().optional(),
         'site.links': z.string().optional(),
         'site.version': z.string().optional(),

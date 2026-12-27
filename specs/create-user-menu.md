@@ -7,10 +7,8 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** wait. Eric is answering the last [open questions](#open-questions), and will then say how many chapters
-to complete before he inspects them. When he says go: first move the screenshots to `test-repo` (see
-[Screenshot repository](#screenshot-repository)), then split the sidebar into the eight groups, then translate
-`getting-started`, `toolbar` and `commit-details`.
+**Next action:** wait. Groups 1 and 2, and `commit-details`, are ready in all three languages for Eric's inspection.
+Apply his comments first. He will then say how many chapters to complete before the next inspection.
 
 **Branch:** `feature/user-manual-env`, rebased on `main` (5.27.2) on 27 December 2026. Do not merge it until Eric asks.
 
@@ -44,6 +42,9 @@ Agreed with Eric:
 - Eric says how many chapters to complete before each inspection. Stop there and show him.
 - The manual describes version 5.27.2.
 - `avatars` describes GitHub sign-in in words, without a picture.
+- Translated pages follow the rules under [Translations](#translations), in every language, including any added later.
+- The agent checks the Japanese text; Eric checks the Traditional Chinese. When Japanese is selected, the footer of every
+  page asks readers to report a wrong translation, with a correction, as a GitHub issue.
 
 Working defaults, until Eric says otherwise:
 
@@ -57,32 +58,34 @@ Working defaults, until Eric says otherwise:
 
 ## Screenshot repository
 
-Eric asked to use `test-repo` for the screenshots where possible. It has two submodules, so one picture can show all
-three dropdowns: repositories, submodules and branches. Not done yet; the demo still uses `acme-shop` and `acme-docs`.
+The pictures show `test-repo` with its submodules, made by the scripts in `scripts/`, so one picture can show all three
+dropdowns: repositories, submodules and branches. `start.sh` generates a shorter history (1,200 commits instead of
+20,000) once, and every chapter gets a new copy. `tools/manual/demo/test-repo.mjs` adds the rest inside the demo
+container. Never touch the `test-repo` on Eric's computer.
 
-- `scripts/main.ts` and `scripts/generate-submodule-repos.ts` create it, with made-up authors. It has 20,000 commits
-  and takes more than two minutes to create, so keep a prepared copy instead of creating it before every chapter.
-- The scripts add no remote, stash or uncommitted changes. Add what a chapter needs to the copy inside the demo
-  container, never to the `test-repo` on Eric's computer.
-- Retake the pictures of `toolbar`, `commit-details` and the home page after the move.
+| The demo has | For chapters |
+| --- | --- |
+| A second repository, `user-docs`, in the open folder | `filter-repositories`, `graph-tabs` |
+| Two submodules | `filter-submodules`, `commit-details` |
+| A local remote, with a branch ahead and only on one side | `fetch`, `push`, `branches`, `checkout` |
+| Tags | `tags`, `compare` |
+| Staged, changed and untracked files, and a stash | `uncommitted-changes`, `select-files`, `stashes` |
+| A linked worktree | All `worktree-*` chapters |
+| Signed commits | `signatures` |
+| Two branches that conflict | `resolve-conflicts` |
+| Messages with ticket numbers and a custom rule for them | `autolinks` |
 
-### What the demo must contain
-
-The generated `test-repo` has commits and branches only. Add these to the copy in the demo container:
+Check that these exist, and add what is missing, when their chapters start:
 
 | Needed | For chapters |
 | --- | --- |
-| Two more repositories in the open folder | `filter-repositories` |
-| The two submodules, from `generate-submodule-repos` | `filter-submodules`, `commit-details` |
-| A local bare remote, with branches ahead, behind and only on one side | `fetch`, `pull`, `push`, `fast-forward`, `branches`, `checkout` |
+| A branch behind its remote | `pull`, `fast-forward` |
 | A second remote | `manage-remotes`, `push` |
-| Tags, some not pushed | `tags`, `compare` |
-| Staged, changed and untracked files, and a stash with an untracked file | `uncommitted-changes`, `select-files`, `stashes` |
-| Linked worktrees, one with its folder deleted, and an `.env` file | All `worktree-*` chapters |
-| Signed commits with different results | `signatures` |
-| Two branches that conflict | `resolve-conflicts` |
+| A tag that is not pushed | `tags` |
+| A stash with an untracked file | `stashes` |
+| A worktree with its folder deleted, and an `.env` file | `worktree-prune`, `worktree-create` |
+| Signatures with different results | `signatures` |
 | `fixup!` and `squash!` commits | `fixup`, `interactive-rebase` |
-| Messages with ticket numbers and a custom rule for them | `autolinks` |
 
 ## Files per chapter
 
@@ -90,7 +93,7 @@ The generated `test-repo` has commits and branches only. Add these to the copy i
 | --- | --- | --- |
 | `website/src/content/docs/manual/<chapter>.md` | The English text | Agent, reviewed by Eric |
 | `website/src/content/docs/zh-tw/manual/<chapter>.md` | The Traditional Chinese text | Agent, reviewed by Eric |
-| `website/src/content/docs/ja/manual/<chapter>.md` | The Japanese text | Agent; see question 3 |
+| `website/src/content/docs/ja/manual/<chapter>.md` | The Japanese text | Agent, who also checks it |
 | `tools/manual/shots/chapters/<chapter>.mjs` | Clicks through the extension and takes the pictures | Agent |
 | `website/src/assets/manual/<chapter>/*.png` | The pictures | `shoot.sh`, never by hand |
 
@@ -138,17 +141,22 @@ Eric approved the style of `toolbar` and `commit-details` on 27 December 2026:
   `:::danger` for losing work.
 - Crop pictures to what the text discusses.
 
-## Open questions
+### Translations
 
-Until Eric answers, nothing here is decided. His earlier answers are under [Decisions](#decisions).
+- **Button and menu names** stay in English and bold, as on screen, with a translation in brackets the first time on
+  a page: **Discard changes**（捨棄變更）, **Discard changes**（変更を破棄）.
+- **Git terms** always show both the English and the translated term the first time on a page. After that, use the first
+  of the two alone.
 
-| No. | Question | Recommendation |
+| Language | Form | Examples |
 | --- | --- | --- |
-| 1 | How do translated pages show button and menu names? | Keep the English name in bold, as on screen, with a translation in brackets the first time: **Discard changes**（捨棄變更） |
-| 2 | Are Git terms translated? | Keep commit, branch, rebase, stash and worktree in English in the Chinese pages. Use the usual katakana words in the Japanese pages |
-| 3 | Who checks the Japanese text? | The agent checks it against the English page. Without a Japanese reader, state on the pages that English is the reference |
+| Traditional Chinese | English（translation） | commit（提交）, branch（分支）, tag（標籤）, stash（貯藏）, worktree（工作目錄樹）, submodule（子模組）, rebase（重定基底）, merge（合併）, cherry-pick（揀選）, revert（還原）, amend（修改）, fetch（擷取）, checkout（簽出）, remote（遠端）, stage（暫存） |
+| Traditional Chinese, exception | 儲存庫（repository） | The Chinese word is the common one |
+| Japanese | Katakana（English） | コミット（commit）, ブランチ（branch）, タグ（tag）, スタッシュ（stash）, ワークツリー（worktree）, リポジトリ（repository）, サブモジュール（submodule）, リベース（rebase）, マージ（merge）, チェリーピック（cherry-pick）, リバート（revert）, フェッチ（fetch） |
 
-The question about the changelog is in [`create-website.md`](create-website.md#open-questions).
+- Links inside a translated page need its prefix, `/zh-tw/` or `/ja/`, and the translated heading in an anchor.
+- To add a language, add its row here, its locale in `astro.config.mjs`, and a `site.translationNote` in its `i18n` file
+  if nobody on the project can check it.
 
 ## Plan and progress
 
@@ -178,41 +186,41 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | Group | Chapters | Done | In review | In progress |
 | --- | --- | --- | --- | --- |
-| 1. Get started | 4 | 0 | 0 | 2 |
-| 2. Choose what to show | 5 | 0 | 0 | 0 |
-| 3. Explore history | 6 | 0 | 0 | 1 |
+| 1. Get started | 4 | 0 | 4 | 0 |
+| 2. Choose what to show | 5 | 0 | 5 | 0 |
+| 3. Explore history | 6 | 0 | 1 | 0 |
 | 4. Work with changes | 6 | 0 | 0 | 0 |
 | 5. Worktrees | 4 | 0 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **0** | **0** | **3** |
+| **Total** | **46** | **0** | **10** | **0** |
 
 #### 1. Get started
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1.1 | Getting started | `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | doing |
-| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | doing: English approved, translations to write |
-| 1.3 | Right-click menus | `right-click-menus` | An index of every item in the commit, branch, tag, stash, uncommitted, author, date and toolbar menus, each linked to its chapter | `CommitContextMenu`, `BranchContextMenu`, `StashContextMenu`, `UncommittedContextMenu`, `useCommitMenuItems` | todo |
-| 1.4 | Help and News | `help-and-news` | Help dialog, badge legend, release notes | `HelpDialog`, `WhatsNewDialog`, `RefBadgeLegend` | todo |
+| 1.1 | Getting started | `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | review |
+| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | review: English approved, check the translations |
+| 1.3 | Right-click menus | `right-click-menus` | An index of every item in the commit, branch, tag, stash, uncommitted, author, date and toolbar menus, linked to their chapters once those exist | `CommitContextMenu`, `BranchContextMenu`, `StashContextMenu`, `UncommittedContextMenu`, `useCommitMenuItems` | review |
+| 1.4 | Help and News | `help-and-news` | Help dialog, badge legend, release notes | `HelpDialog`, `WhatsNewDialog`, `RefBadgeLegend` | review |
 
 #### 2. Choose what to show
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 2.1 | Filter repositories | `filter-repositories` | First dropdown: switch between repositories in the open folder | `RepoSelector` | todo |
-| 2.2 | Filter submodules | `filter-submodules` | Second dropdown: switch between a repository and its submodules | `SubmoduleSelector` | todo |
-| 2.3 | Filter branches | `filter-branches` | Third dropdown: choose branches, all local branches, and adding or removing a branch from its badge | `MultiBranchDropdown`, `BranchContextMenu` | todo |
-| 2.4 | Filter panel | `filter-panel` | Authors, commit date, message, **Always show badged commits**, and filtering from the author and date cells | `FilterWidget`, `AuthorContextMenu`, `DateContextMenu` | todo |
-| 2.5 | Multiple graph tabs | `graph-tabs` | New Tab, splitting the editor, what each tab keeps for itself | `ControlBar`, `src/ExtensionController.ts` | todo |
+| 2.1 | Filter repositories | `filter-repositories` | First dropdown: switch between repositories in the open folder | `RepoSelector` | review |
+| 2.2 | Filter submodules | `filter-submodules` | Second dropdown: switch between a repository and its submodules | `SubmoduleSelector` | review |
+| 2.3 | Filter branches | `filter-branches` | Third dropdown: choose branches, all local branches, and adding or removing a branch from its badge | `MultiBranchDropdown`, `BranchContextMenu` | review |
+| 2.4 | Filter panel | `filter-panel` | Authors, commit date, message, **Always show badged commits**, and filtering from the author and date cells | `FilterWidget`, `AuthorContextMenu`, `DateContextMenu` | review |
+| 2.5 | Multiple graph tabs | `graph-tabs` | New Tab, splitting the editor, what each tab keeps for itself | `ControlBar`, `src/ExtensionController.ts` | review |
 
 #### 3. Explore history
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
 | 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | todo |
-| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | doing: English approved, translations to write |
+| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | review: English approved, check the translations |
 | 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | todo |
 | 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | todo |
 | 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | todo |
@@ -308,6 +316,9 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-27: Eric answered the last questions: how to translate names and Git terms, who checks each language, and no
+  translated changelog. Moved the demo to `test-repo`, retook every picture from 5.27.2, and wrote groups 1 and 2 and
+  `commit-details` in all three languages. Waiting for his inspection.
 - 2026-12-27: Eric approved `toolbar` and `commit-details`, and asked for all three languages from the start. Rebased on
   `main` (5.27.2) and corrected `commit-details` to match.
 - 2026-12-27: Listed the demo data each chapter needs and the open questions for Eric.

@@ -1,6 +1,6 @@
 # Paths shared by the scripts that run inside the container.
 MANUAL_DIR=/repo/tools/manual
-WORK_DIR=/work
+export WORK_DIR=/work
 USER_DATA_DIR=$WORK_DIR/user-data
 EXTENSIONS_DIR=$WORK_DIR/extensions
 READY_FILE=$WORK_DIR/ready

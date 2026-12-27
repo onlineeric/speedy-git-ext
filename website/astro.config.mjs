@@ -1,26 +1,64 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
+import { rename } from 'node:fs/promises';
+
+const SITE = 'https://speedygit.com';
+const TRANSLATIONS = ['zh-tw', 'ja'];
+
+/** Cloudflare answers a missing address with the nearest `404.html`; Astro writes only the English one there. */
+const translatedNotFoundPages = {
+  name: 'translated-not-found-pages',
+  hooks: {
+    'astro:build:done': ({ dir }) => Promise.all(
+      TRANSLATIONS.map((locale) => rename(new URL(`${locale}/404/index.html`, dir), new URL(`${locale}/404.html`, dir))),
+    ),
+  },
+};
 
 export default defineConfig({
-  site: 'https://speedygit.com',
+  site: SITE,
   integrations: [
+    translatedNotFoundPages,
     starlight({
       title: 'Speedy Git',
       logo: { src: './src/assets/logo.png', alt: '' },
       favicon: '/favicon.png',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/onlineeric/speedy-git-ext' }],
+      // The picture that chat apps and social networks show with a link.
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/social.png` } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+      ],
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
         'zh-tw': { label: '繁體中文', lang: 'zh-TW' },
         ja: { label: '日本語', lang: 'ja' },
       },
-      // The manual's table of contents: add each new chapter here.
+      // The manual's table of contents: add each new chapter to its group. The groups still without
+      // a chapter are listed in specs/create-user-menu.md.
       sidebar: [
         {
-          label: 'Manual',
-          translations: { 'zh-TW': '使用手冊', ja: 'マニュアル' },
-          items: ['manual/getting-started', 'manual/toolbar', 'manual/commit-details'],
+          label: 'Get started',
+          translations: { 'zh-TW': '開始使用', ja: 'はじめに' },
+          items: ['manual/getting-started', 'manual/toolbar', 'manual/right-click-menus', 'manual/help-and-news'],
+        },
+        {
+          label: 'Choose what to show',
+          translations: { 'zh-TW': '選擇顯示內容', ja: '表示内容を選ぶ' },
+          items: [
+            'manual/filter-repositories',
+            'manual/filter-submodules',
+            'manual/filter-branches',
+            'manual/filter-panel',
+            'manual/graph-tabs',
+          ],
+        },
+        {
+          label: 'Explore history',
+          translations: { 'zh-TW': '瀏覽歷史', ja: '履歴を調べる' },
+          items: ['manual/commit-details'],
         },
       ],
       customCss: ['./src/styles/theme.css'],

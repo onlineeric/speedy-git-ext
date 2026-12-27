@@ -9,5 +9,7 @@
   "site.privacy": "プライバシー",
   "site.license": "ライセンス",
   "site.openSource": "Speedy Git は無料のオープンソースソフトウェアです。",
-  "site.footer": "フッター"
+  "site.footer": "フッター",
+  "site.translationNote": "日本語訳に誤りを見つけたら、正しい訳を添えてお知らせください。",
+  "site.translationReport": "GitHub Issue で報告する"
 }

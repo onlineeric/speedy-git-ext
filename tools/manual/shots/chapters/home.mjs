@@ -8,10 +8,11 @@ export const editor = { width: 1240, height: 760 };
 export default async function home({ page, graph, camera }) {
   for (const [name, colorTheme] of Object.entries(THEMES)) {
     await setTheme(page, colorTheme);
+    await page.mouse.move(0, 0);
     await camera.graph(`graph-${name}`);
 
     await openToolbar(graph, 'Search');
-    await graph.getByPlaceholder(/^Search commits/).fill('search');
+    await graph.getByPlaceholder(/^Search commits/).fill('login');
     await camera.graph(`search-${name}`, { height: 420 });
     await openToolbar(graph, 'Search');
 

@@ -5,10 +5,11 @@ const { chromium } = createRequire(`${process.env.TOOLS_DIR}/`)('playwright-core
 
 const EDITOR_URL = 'http://127.0.0.1:8080';
 const PROJECTS_DIR = '/home/demo/projects';
+const MAIN_REPO = 'test-repo';
 const LOAD_TIMEOUT_MS = 60_000;
 
-/** Open a demo project in the editor with its graph loaded. */
-export async function openGraph({ project = 'acme-shop', width = 1280, height = 800 } = {}) {
+/** Open the demo projects in the editor, with the graph of `test-repo` loaded. */
+export async function openGraph({ width = 1280, height = 800 } = {}) {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH,
     args: ['--no-sandbox', '--no-proxy-server'],
@@ -16,13 +17,14 @@ export async function openGraph({ project = 'acme-shop', width = 1280, height = 
   try {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1.5, locale: 'en-US' });
     page.setDefaultTimeout(10_000);
-    await page.goto(`${EDITOR_URL}/?folder=${PROJECTS_DIR}/${project}`);
+    await page.goto(`${EDITOR_URL}/?folder=${PROJECTS_DIR}`);
 
     const statusBarButton = page.locator('.statusbar-item', { hasText: 'Speedy Git' });
     await statusBarButton.waitFor({ timeout: LOAD_TIMEOUT_MS });
     await hideSideBar(page);
     await statusBarButton.click();
     const graph = await waitForGraph(page);
+    await showTestRepo(page, graph);
     return { page, graph, close: () => browser.close() };
   } catch (error) {
     await browser.close();
@@ -35,18 +37,41 @@ async function hideSideBar(page) {
   if (await activeView.isVisible()) await activeView.click();
 }
 
-/** The graph is a frame inside VS Code's webview frame. */
+/** VS Code finds the repositories in any order, and the graph opens the first. */
+async function showTestRepo(page, graph) {
+  const repositories = graph.getByRole('button', { name: 'Select repository' });
+  await repositories.waitFor();
+  if ((await repositories.innerText()) !== MAIN_REPO) {
+    await repositories.click();
+    await graph.getByRole('option', { name: MAIN_REPO, exact: true }).click();
+  }
+  await graph.getByRole('button', { name: 'Select submodule' }).waitFor();
+  await graph.getByText('Uncommitted Changes').first().waitFor();
+  // Opening a graph starts a background fetch, which highlights the Fetch button until it ends.
+  await page.waitForTimeout(1500);
+  await graph.getByTitle('Fetch all remotes', { exact: true }).waitFor();
+  await page.mouse.move(0, 0);
+}
+
 async function waitForGraph(page) {
+  const [graph] = await waitForGraphs(page, 1);
+  return graph;
+}
+
+/** Wait until `count` graphs have loaded. A graph is a frame inside VS Code's webview frame. */
+export async function waitForGraphs(page, count) {
   const deadline = Date.now() + LOAD_TIMEOUT_MS;
   while (Date.now() < deadline) {
+    const loaded = [];
     for (const frame of page.frames()) {
-      const loaded = await frame.getByText(/^\d+ loaded$/).first().isVisible().catch(() => false);
-      if (loaded) {
-        await frame.locator('svg circle').first().waitFor();
-        return frame;
-      }
+      const isLoaded = await frame.getByText(/^\d+ loaded$/).first().isVisible().catch(() => false);
+      if (isLoaded) loaded.push(frame);
+    }
+    if (loaded.length >= count) {
+      await Promise.all(loaded.map((frame) => frame.locator('svg circle').first().waitFor()));
+      return loaded;
     }
     await page.waitForTimeout(250);
   }
-  throw new Error('The graph did not load.');
+  throw new Error(`${count} graph(s) did not load.`);
 }

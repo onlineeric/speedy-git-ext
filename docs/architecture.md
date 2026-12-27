@@ -537,16 +537,16 @@ tools/manual/                     # User manual workspace; never packaged (.vsco
 ├── start.sh, shoot.sh, stop.sh   # Start a named demo environment, take a chapter's screenshots, remove it
 ├── image.sh, common.sh           # Prepare/publish the tools image; host-side helpers (image tag = hash of its build files)
 ├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store
-├── container/                    # Runs inside: boot, build the extension from a copy of the source, reset the demo
-├── demo/                         # Demo repositories: DemoRepo (repo.mjs) + one builder per repository
+├── container/                    # Runs inside: boot, build the extension from a copy of the source, generate test-repo, reset the demo
+├── demo/                         # Demo repositories: DemoRepo (repo.mjs), test-repo.mjs (adds to the generated history), user-docs.mjs
 └── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter, plus home for the home page)
 ```
 
 ```
 website/                          # speedygit.com (Astro + Starlight); never packaged. Plan: specs/create-website.md
-├── astro.config.mjs              # Languages, sidebar (the manual's table of contents), component overrides
+├── astro.config.mjs              # Languages, sidebar (the manual's table of contents), component overrides, per-language 404 pages
 ├── wrangler.jsonc                # Cloudflare Workers, static files only
-├── public/                       # Files served as they are (favicon)
+├── public/                       # Files served as they are (favicon, social.png for shared links)
 └── src/
     ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
     ├── components/

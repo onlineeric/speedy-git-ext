@@ -24,9 +24,9 @@ export const heroImage = { light: graphLight, dark: graphDark };
 
 /** In page order. `chapter` is the feature's manual page; leave it out until that page exists. */
 export const features: { id: FeatureId; image: { light: ImageMetadata; dark: ImageMetadata }; chapter?: string }[] = [
-  { id: 'search', image: { light: searchLight, dark: searchDark } },
+  { id: 'search', image: { light: searchLight, dark: searchDark }, chapter: 'filter-panel' },
   { id: 'compare', image: { light: compareLight, dark: compareDark } },
-  { id: 'history', image: { light: historyLight, dark: historyDark } },
+  { id: 'history', image: { light: historyLight, dark: historyDark }, chapter: 'right-click-menus' },
   { id: 'worktrees', image: { light: worktreesLight, dark: worktreesDark } },
 ];
 
@@ -87,7 +87,7 @@ const en: HomeText = {
 
 const zhTw: HomeText = {
   title: '快速看清\n整個 Git 歷史',
-  summary: '適用於 VS Code 與 Cursor 的 Git 圖形、歷史編輯與 worktree 管理工具。',
+  summary: '適用於 VS Code 與 Cursor 的 Git 圖形、歷史編輯與 worktree（工作目錄樹）管理工具。',
   imageAlt: '範例儲存庫的 Speedy Git 圖形',
   installVsCode: '安裝到 VS Code',
   installCursor: '安裝到 Cursor',
@@ -95,29 +95,29 @@ const zhTw: HomeText = {
   readChapter: '在使用手冊中了解更多',
   open: ['安裝後按下 ', ''],
   highlights: [
-    { title: '大型儲存庫也流暢', text: '只繪製畫面上看得到的列，commit 分批載入，歷史再長也能順暢操作。' },
+    { title: '大型儲存庫也流暢', text: '只繪製畫面上看得到的列，commit（提交）分批載入，歷史再長也能順暢操作。' },
     { title: '先看指令再執行', text: '主要的對話框會先顯示即將執行的 Git 指令。' },
-    { title: '一個分支，一個資料夾', text: '建立、開啟和移除 worktree，不必切換主要的工作目錄。' },
+    { title: '一個 branch，一個資料夾', text: '建立、開啟和移除 worktree，不必切換主要的工作目錄。' },
   ],
   features: {
     search: {
       title: '搜尋與篩選',
-      text: '搜尋訊息、hash、作者、分支和標籤，再依分支、作者或 commit 日期縮小範圍。',
+      text: '搜尋訊息、hash（雜湊值）、作者、branch（分支）和 tag（標籤），再依 branch、作者或 commit 日期縮小範圍。',
       imageAlt: '搜尋 commit',
     },
     compare: {
       title: '比較',
-      text: '任選兩個 commit、分支或標籤，或是目前的工作目錄，查看兩者之間的變更。',
-      imageAlt: '比較標籤與分支',
+      text: '任選兩個 commit、branch 或 tag，或是目前的工作目錄，查看兩者之間的變更。',
+      imageAlt: '比較 tag 與 branch',
     },
     history: {
       title: '編輯歷史',
-      text: '在 commit 的右鍵選單中 rebase、amend、fixup、cherry-pick、revert、reset 或 drop。',
+      text: '在 commit 的右鍵選單中 rebase（重定基底）、amend（修改）、fixup（修正）、cherry-pick（揀選）、revert（還原）、reset（重設）或 drop（移除）。',
       imageAlt: 'commit 的右鍵選單',
     },
     worktrees: {
       title: 'Worktree',
-      text: '同時處理多個分支，每個分支都有自己的資料夾和編輯器視窗。',
+      text: '同時處理多個 branch，每個都有自己的資料夾和編輯器視窗。',
       imageAlt: 'worktree 清單',
     },
   },
@@ -125,7 +125,7 @@ const zhTw: HomeText = {
 
 const ja: HomeText = {
   title: 'Git の履歴全体を、すばやく見渡す',
-  summary: 'VS Code と Cursor のための Git グラフ、履歴編集、worktree 管理ツール。',
+  summary: 'VS Code と Cursor のための Git グラフ、履歴編集、ワークツリー（worktree）管理ツール。',
   imageAlt: 'サンプルリポジトリの Speedy Git グラフ',
   installVsCode: 'VS Code にインストール',
   installCursor: 'Cursor にインストール',
@@ -133,14 +133,14 @@ const ja: HomeText = {
   readChapter: 'マニュアルで詳しく見る',
   open: ['インストールしたら ', ' を押すだけ'],
   highlights: [
-    { title: '大きなリポジトリでも高速', text: '表示中の行だけを描画し、コミットを分割して読み込むため、長い履歴でも快適に操作できます。' },
+    { title: '大きなリポジトリでも高速', text: '表示中の行だけを描画し、コミット（commit）を分割して読み込むため、長い履歴でも快適に操作できます。' },
     { title: '実行前にコマンドを確認', text: '主なダイアログでは、実行される Git コマンドを事前に確認できます。' },
-    { title: 'ブランチごとに一つのフォルダー', text: 'メインの作業ツリーを切り替えずに、worktree を作成、表示、削除できます。' },
+    { title: 'ブランチごとに一つのフォルダー', text: 'メインの作業ツリーを切り替えずに、ワークツリーを作成、表示、削除できます。' },
   ],
   features: {
     search: {
       title: '検索とフィルター',
-      text: 'メッセージ、ハッシュ、作者、ブランチ、タグを検索し、ブランチ、作者、コミット日で絞り込めます。',
+      text: 'メッセージ、ハッシュ（hash）、作者、ブランチ（branch）、タグ（tag）を検索し、ブランチ、作者、コミット日で絞り込めます。',
       imageAlt: 'コミットの検索',
     },
     compare: {
@@ -150,13 +150,13 @@ const ja: HomeText = {
     },
     history: {
       title: '履歴の編集',
-      text: 'コミットの右クリックメニューから rebase、amend、fixup、cherry-pick、revert、reset、drop を実行できます。',
+      text: 'コミットの右クリックメニューから、リベース（rebase）、修正（amend、fixup）、チェリーピック（cherry-pick）、リバート（revert）、リセット（reset）、削除（drop）を実行できます。',
       imageAlt: 'コミットの右クリックメニュー',
     },
     worktrees: {
-      title: 'Worktree',
+      title: 'ワークツリー',
       text: '複数のブランチを、それぞれ専用のフォルダーとエディターウィンドウで同時に作業できます。',
-      imageAlt: 'worktree の一覧',
+      imageAlt: 'ワークツリーの一覧',
     },
   },
 };

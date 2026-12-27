@@ -12,6 +12,6 @@
   "workbench.startupEditor": "none",
   "speedyGit.telemetry.enabled": false,
   "speedyGit.autolinks.custom": [
-    { "prefix": "SHOP-", "url": "https://jira.example.com/browse/SHOP-<num>" }
+    { "prefix": "TASK-", "url": "https://jira.example.com/browse/TASK-<num>" }
   ]
 }

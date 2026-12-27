@@ -6,8 +6,8 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 
 ## Resume here
 
-**Next action:** wait. Eric is answering the last [open questions](#open-questions), and will then say how much of the
-manual to complete before he inspects it. The chapters are tracked in
+**Next action:** wait. The website without the manual, and manual groups 1 and 2, are ready for Eric's inspection. Apply
+his comments first; he will then say how much of the manual to complete next. The chapters are tracked in
 [`create-user-menu.md`](create-user-menu.md#chapters). Do not plan or do any deployment work in this phase.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
@@ -38,7 +38,7 @@ These rules apply to every page and picture:
 - **No personal information.** No personal name, photo, email, résumé, LinkedIn link or link to
   `onlineeric.net`. The publisher ID `onlineeric` and the GitHub repository link are fine.
 - **Do not reuse `resources/speedy-git-screenshot.png`.** It shows a real name, avatar and email. Take new
-  pictures from the `acme-shop` demo, and check every other picture in `resources/` before using it.
+  pictures from the demo in `tools/manual/`, and check every other picture in `resources/` before using it.
 - **All content is about Speedy Git:** what it does, how to install it, how to use it and where to get support.
 - **The site lives at the root of `speedygit.com`,** over HTTPS, and answers a HEAD request with status 200.
   A redirect to the Marketplace is only a stopgap until launch.
@@ -57,6 +57,8 @@ Agreed with Eric:
 | Theme | Light and dark, with a selector |
 | Languages | English, Traditional Chinese and Japanese, with a selector. All three are written from the start, page by page |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
+| Changelog | English only. Readers can use their browser's translation |
+| Japanese text | Checked by the agent. When Japanese is selected, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
 | Manual | Published as web pages on this site, still written in Markdown |
 | Deployment | Automatic through GitHub Actions when `main` changes, but only if the website version number changed. Its own phase, after Eric is happy with the website |
 | Statistics | Only what Cloudflare provides by itself. No analytics code in the website |
@@ -87,7 +89,7 @@ selector, version selector. On a phone, the links and selectors move into a menu
 1. **Headline and summary.** Draft: "See your whole Git history, fast", then "A Git graph, history editor
    and worktree manager for VS Code and Cursor." The main button installs the extension, the second opens
    the manual.
-2. **Large product screenshot** from the `acme-shop` demo, in a light and a dark version that follow the theme.
+2. **Large product screenshot** from the demo, in a light and a dark version that follow the theme.
 3. **Three short feature cards:** fast on large repositories, history editing with a preview of the Git
    command, and worktrees.
 4. **Feature sections,** each with a picture and a link to its chapter: search and filter, compare, history
@@ -187,7 +189,10 @@ Starlight provides both selectors, so neither needs custom code.
 - **Language:** configure English as the `root` locale, `zh-tw` with `lang: 'zh-TW'`, and `ja` with
   `lang: 'ja'`. Starlight already translates its own labels into Chinese (Taiwan) and Japanese.
 - **Missing translations:** a page without a translation shows the English text with a notice. This is
-  only for pages still being written; the finished website has every page in all three languages.
+  only for pages still being written, and for the changelog, which stays in English.
+- **Terms:** translated pages follow the rules in
+  [`create-user-menu.md`](create-user-menu.md#translations).
+- **Missing addresses:** `astro.config.mjs` puts each language's `404.html` where Cloudflare looks for it.
 - **File names:** a translated page keeps the English file name, which is how Starlight links the two.
 - **Home page text:** build the home page as `index.mdx` with Starlight's `splash` template and custom
   components, once per language. It then uses the same header, selectors and search as the manual.
@@ -201,6 +206,7 @@ website/
 ├── astro.config.mjs
 ├── package.json                   # Separate from the extension's package.json
 ├── wrangler.jsonc
+├── public/                        # Site icon and the picture for shared links
 └── src/
     ├── assets/manual/<chapter>/   # Screenshots, written by shoot.sh
     ├── components/                # Header, version selector, home page sections
@@ -246,26 +252,16 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 
 | Part | State | Left to do |
 | --- | --- | --- |
-| Style, header, footer, selectors, search | Draft done | Eric's inspection |
-| Home page | Draft done in English, Traditional Chinese and Japanese | Link each feature to its chapter once it exists; take the pictures again from `test-repo` |
-| Changelog | Draft done, generated from `CHANGELOG.md` in English | See the open question |
-| Support | English draft done | Translate. Move the common problems to the `troubleshooting` chapter and link to it |
-| Privacy | English draft done, matches 5.27.2 | Translate |
-| 404 | English draft done | Translate |
-| Manual | English approved for 2 of 46 chapters | See [`create-user-menu.md`](create-user-menu.md#chapters) |
-| Preview picture for shared links | Not started | One picture from the home page, set as `og:image` |
-| Accessibility and speed check | Not started | Keyboard, contrast and Lighthouse, at the end of phase 4 |
+| Style, header, footer, selectors, search | Ready for inspection | |
+| Home page | Ready for inspection, in all three languages | Link **Compare** and **Worktrees** to their chapters once they exist |
+| Changelog | Ready for inspection, generated from `CHANGELOG.md` in English | |
+| Support | Ready for inspection, in all three languages | Move the common problems to the `troubleshooting` chapter and link to it |
+| Privacy | Ready for inspection, in all three languages; matches 5.27.2 | |
+| 404 | Ready for inspection, in all three languages | |
+| Preview picture for shared links | Ready for inspection: `website/public/social.png` | |
+| Manual | 10 of 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
+| Accessibility and speed check | Lighthouse on 27 December 2026, on the home page and two chapters: accessibility 100, performance 97 to 98 | Repeat at the end of phase 4, with a keyboard test |
 | Hosting, domain and automatic deployment | Not in this phase | Phase 5 |
-
-## Open questions
-
-Until Eric answers, nothing here is decided. His earlier answers are under [Decisions](#decisions).
-
-| No. | Question | Recommendation |
-| --- | --- | --- |
-| 4 | Is the changelog translated? | No. Translate the page's title and introduction, and keep the entries in English, because they come from `CHANGELOG.md` and grow with every release |
-
-The questions about the manual are in [`create-user-menu.md`](create-user-menu.md#open-questions).
 
 ## Plan and progress
 
@@ -276,7 +272,7 @@ Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show
 | 1. Skeleton | Create `website/`, the header with all four controls (search, theme, language, version), a plain home page and one sample manual page. Move the manual's text and pictures into the website | The site builds, all three languages and both themes switch, `shoot.sh smoke` writes to the new folder, and the extension package contains no website files | done |
 | 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | done |
 | 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | done |
-| 4. Complete the website | Every page and all 46 chapters in all three languages, the preview picture, and the accessibility and speed check. Eric says how much to complete before each inspection | Eric has inspected it and thinks it is good | todo |
+| 4. Complete the website | Every page and all 46 chapters in all three languages, the preview picture, and the accessibility and speed check. Eric says how much to complete before each inspection | Eric has inspected it and thinks it is good | doing |
 | 5. Deployment | Plan and build the deployment with GitHub Actions, the domain and the first launch. Not planned yet | `speedygit.com` answers 200 over HTTPS without a redirect, and later releases deploy automatically | todo |
 | 6. Verified publisher request | Eric sends it from the Marketplace publisher page, any time from 25 June 2027, once the site is live | The badge is granted | todo |
 
@@ -290,6 +286,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-27: Completed every page except the manual in all three languages, the picture for shared links, and a first
+  accessibility and speed check. Eric decided that the changelog stays in English. Waiting for his inspection.
 - 2026-12-27: Eric's answers: finish the website first and plan deployment later; develop all three languages from the
   start. Joined the old launch, manual and translation phases into phase 4. Updated the Privacy page for 5.27.2.
 - 2026-12-27: Recorded the state of every part and the open questions for Eric.

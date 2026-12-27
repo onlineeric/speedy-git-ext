@@ -4,9 +4,9 @@ export function commit(graph, subject) {
   return graph.getByText(subject, { exact: true }).first();
 }
 
-/** A branch, tag or stash badge, by its visible text. */
+/** A branch, tag or stash badge, by its visible text. A pushed branch also has a hidden "synced to 1 remote". */
 export function badge(graph, text) {
-  return graph.locator('span', { hasText: new RegExp(`^${escapeRegExp(text)}$`) }).first();
+  return graph.locator('span', { hasText: new RegExp(`^${escapeRegExp(text)}(synced to .*)?$`) }).first();
 }
 
 export async function openMenu(graph, target) {

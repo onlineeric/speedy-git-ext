@@ -11,7 +11,6 @@ export default async function commitDetails({ page, graph, camera }) {
   await commit(graph, LATEST).click();
   await graph.getByText('3 files changed').waitFor();
   await graph.getByText('Verified').first().waitFor();
-  await page.waitForTimeout(3000); // The background fetch ends, and its button is no longer highlighted.
   await camera.graph('overview');
 
   // On the right, each part of the panel is only as tall as its contents.

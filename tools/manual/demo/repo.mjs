@@ -16,8 +16,13 @@ export class DemoRepo {
   /** @param {string} path @param {Person} owner */
   static create(path, owner) {
     mkdirSync(path, { recursive: true });
+    execFileSync('git', ['init', '--quiet', '--initial-branch=main', path]);
+    return DemoRepo.open(path, owner);
+  }
+
+  /** @param {string} path @param {Person} owner */
+  static open(path, owner) {
     const repo = new DemoRepo(path);
-    repo.git('init', '--quiet', '--initial-branch=main');
     repo.git('config', 'user.name', owner.name);
     repo.git('config', 'user.email', owner.email);
     return repo;

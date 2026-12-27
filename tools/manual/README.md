@@ -26,7 +26,8 @@ After changing the extension's source, run `start.sh` again.
 | --- | --- | --- |
 | Docker image | code-server (VS Code in a browser), Chrome, Playwright, Node.js, pnpm | A tool is upgraded |
 | Container start | The extension, built from the repository's current source | Every `start.sh` |
-| Demo reset | New demo repositories and fresh editor settings | Before every chapter |
+| History | `test-repo` with 1,200 commits and two submodules, from the generators in `scripts/` | Every `start.sh` |
+| Demo reset | New copies of the demo repositories and fresh editor settings | Before every chapter |
 
 The repository is mounted read-only and built from a copy, so your `node_modules` and
 `dist` are never touched. The image tag is a hash of its build files: changing the
@@ -56,11 +57,11 @@ Add `shots/chapters/<chapter>.mjs`. Start from `smoke.mjs`, which uses every hel
 ```js
 import { commit, openMenu } from '../lib/actions.mjs';
 
-// Optional: another project or window size.
-export const editor = { project: 'acme-docs', width: 1180, height: 700 };
+// Optional: another window size.
+export const editor = { width: 1180, height: 700 };
 
 export default async function chapter({ page, graph, camera }) {
-  await openMenu(graph, commit(graph, 'Add contact page'));
+  await openMenu(graph, commit(graph, 'Add checkout address form'));
   await camera.menu('commit-menu'); // website/src/assets/manual/<chapter>/commit-menu.png
 }
 ```
@@ -73,10 +74,12 @@ export default async function chapter({ page, graph, camera }) {
 
 ## Demo data
 
-- `acme-shop`: merges, tags, a stash, a linked worktree, unpushed commits, signed commits, and
-  staged, changed and untracked files. `feature/cart` is local only and `feature/wishlist` is
-  remote only. Combining `feature/checkout-flow` with `main` causes a conflict in `README.md`.
-- `acme-docs`: a second repository with the submodule `shared-ui`.
+The editor opens the folder `projects`, which holds two repositories:
+
+- `test-repo`: the generated history and its submodules, with recent work added on top: merges, tags, a stash, a linked
+  worktree, unpushed commits, signed commits, and staged, changed and untracked files. `feature/wishlist` exists only on
+  the remote. Combining `feature/checkout-flow` with `main` causes a conflict.
+- `user-docs`: a small second repository.
 
 All names and addresses are made up.
 

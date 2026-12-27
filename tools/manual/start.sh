@@ -36,4 +36,4 @@ done
 
 port=$(docker port "$container" 8080/tcp | head -1 | sed 's/.*://')
 echo "Ready: $name"
-echo "Open it in a browser: http://127.0.0.1:$port/?folder=/home/demo/projects/acme-shop"
+echo "Open it in a browser: http://127.0.0.1:$port/?folder=/home/demo/projects"

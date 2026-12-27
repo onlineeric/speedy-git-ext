@@ -4,10 +4,18 @@ import { links } from '../home';
 import { homePath } from '../homePath';
 
 const { t } = Astro.locals;
+const { lang } = Astro.locals.starlightRoute;
+/** Only languages that the maintainer cannot check have this note. */
+const translationNote = lang !== 'en' && t.exists('site.translationNote') ? t('site.translationNote') : undefined;
 const home = homePath(Astro.locals.starlightRoute);
 ---
 
 <div class="site-footer">
+  {translationNote && (
+    <p class="translation-note">
+      {translationNote} <a href={`${links.repository}/issues/new`}>{t('site.translationReport')}</a>
+    </p>
+  )}
   <p>{t('site.openSource')}</p>
   <nav aria-label={t('site.footer')}>
     <a href={`${home}support/`}>{t('site.support')}</a>
