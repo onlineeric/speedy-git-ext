@@ -1029,6 +1029,7 @@ function FileChangeSection({
             commitHash={commitHash}
             parentHash={parentHash}
             onFileNameClick={onFileClick}
+            onDiscardClick={onDiscardClick}
           />
         )
       )}
