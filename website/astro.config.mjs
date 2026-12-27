@@ -89,6 +89,22 @@ export default defineConfig({
             'manual/worktree-prune',
           ],
         },
+        {
+          label: 'Edit history',
+          translations: { 'zh-TW': '編輯歷史', ja: '履歴を編集する' },
+          items: [
+            'manual/cherry-pick',
+            'manual/revert',
+            'manual/amend',
+            'manual/fixup',
+            'manual/reset',
+            'manual/drop',
+            'manual/merge',
+            'manual/rebase',
+            'manual/interactive-rebase',
+            'manual/resolve-conflicts',
+          ],
+        },
       ],
       customCss: ['./src/styles/theme.css'],
       components: {

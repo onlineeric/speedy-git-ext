@@ -190,10 +190,10 @@ A source without a path is a component in `webview-ui/src/components/`.
 | 3. Explore history | 6 | 6 | 0 | 0 |
 | 4. Work with changes | 6 | 6 | 0 | 0 |
 | 5. Worktrees | 4 | 4 | 0 | 0 |
-| 6. Edit history | 10 | 0 | 0 | 0 |
+| 6. Edit history | 10 | 0 | 10 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **25** | **0** | **0** |
+| **Total** | **46** | **25** | **10** | **0** |
 
 #### 1. Get started
 
@@ -249,16 +249,16 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 6.1 | Cherry-pick | `cherry-pick` | One commit, or several selected commits | `CherryPickDialog` | todo |
-| 6.2 | Revert | `revert` | Undo a commit with a new one | `RevertDialog` | todo |
-| 6.3 | Amend | `amend` | Change the last commit, force push after it, waiting on commit hooks | `AmendCommitDialog`, `CommitHookWait` | todo |
-| 6.4 | Fixup | `fixup` | Fixup, squash, amend and reword commits | `FixupCommitDialog` | todo |
-| 6.5 | Reset | `reset` | Soft, mixed and hard | `useCommitMenuItems` | todo |
-| 6.6 | Drop | `drop` | Remove a commit from the branch | `DropCommitDialog` | todo |
-| 6.7 | Merge | `merge` | Merge a branch or commit into the current branch | `MergeDialog` | todo |
-| 6.8 | Rebase | `rebase` | Rebase the current branch onto a branch or commit | `RebaseConfirmDialog` | todo |
-| 6.9 | Interactive rebase | `interactive-rebase` | Reorder, squash, reword and drop commits, autosquash | `InteractiveRebaseDialog`, `AutosquashWarnings` | todo |
-| 6.10 | Resolve conflicts | `resolve-conflicts` | Continue or abort a merge, rebase, cherry-pick or revert | `RebaseConflictBanner`, `CherryPickConflictBanner`, `useCommitMenuItems` | todo |
+| 6.1 | Cherry-pick | `cherry-pick` | One commit, or several selected commits | `CherryPickDialog` | review |
+| 6.2 | Revert | `revert` | Undo a commit with a new one | `RevertDialog` | review |
+| 6.3 | Amend | `amend` | Change the last commit, force push after it, waiting on commit hooks | `AmendCommitDialog`, `CommitHookWait` | review |
+| 6.4 | Fixup | `fixup` | Fixup, squash, amend and reword commits | `FixupCommitDialog` | review |
+| 6.5 | Reset | `reset` | Soft, mixed and hard | `useCommitMenuItems` | review |
+| 6.6 | Drop | `drop` | Remove a commit from the branch | `DropCommitDialog` | review |
+| 6.7 | Merge | `merge` | Merge a branch or commit into the current branch | `MergeDialog` | review |
+| 6.8 | Rebase | `rebase` | Rebase the current branch onto a branch or commit | `RebaseConfirmDialog` | review |
+| 6.9 | Interactive rebase | `interactive-rebase` | Reorder, squash, reword and drop commits, autosquash | `InteractiveRebaseDialog`, `AutosquashWarnings` | review |
+| 6.10 | Resolve conflicts | `resolve-conflicts` | Continue or abort a merge, rebase, cherry-pick or revert | `RebaseConflictBanner`, `CherryPickConflictBanner`, `useCommitMenuItems` | review |
 
 #### 7. Remotes
 

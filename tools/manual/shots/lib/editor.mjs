@@ -5,6 +5,8 @@ const { chromium } = createRequire(`${process.env.TOOLS_DIR}/`)('playwright-core
 
 const EDITOR_URL = 'http://127.0.0.1:8080';
 const PROJECTS_DIR = '/home/demo/projects';
+/** In every demo, also when a chapter has cleaned the uncommitted changes away. */
+const PUSHED_COMMIT = 'Cache product images for faster loading';
 const MAIN_REPO = 'test-repo';
 const LOAD_TIMEOUT_MS = 60_000;
 
@@ -46,7 +48,7 @@ async function showTestRepo(page, graph) {
     await graph.getByRole('option', { name: MAIN_REPO, exact: true }).click();
   }
   await graph.getByRole('button', { name: 'Select submodule' }).waitFor();
-  await graph.getByText('Uncommitted Changes').first().waitFor();
+  await graph.getByText(PUSHED_COMMIT).first().waitFor();
   // Opening a graph starts a background fetch, which highlights the Fetch button until it ends.
   await page.waitForTimeout(1500);
   await graph.getByTitle('Fetch all remotes', { exact: true }).waitFor();
