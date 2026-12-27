@@ -4,6 +4,12 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.27.2] - 2026-12-28
+
+### Fixed
+- **Turning avatars off now stops every avatar image request.** With `speedyGit.avatars.enabled` off, the commit details panel and the Filter panel's author list still showed avatars and requested them from Gravatar, which sends a hash of the author's email. They now show only the author's name, as the graph already did.
+- **Discard changes was missing in tree view.** For uncommitted changes, the button on each unstaged file appeared only in list view. Tree view now has it too, with the same confirmation.
+
 ## [5.27.1] - 2026-12-25
 
 ### Changed
