@@ -1,4 +1,4 @@
-# User manual workspace
+# Demo environment and screenshots
 
 Everything needed to write the Speedy Git user manual with real screenshots: a demo
 environment in Docker, and scripts that click through the extension and photograph it.
@@ -11,10 +11,10 @@ Nothing here ships with the extension (`tools/**` is in `.vscodeignore`).
 Needs Docker and Bash (Linux, macOS, WSL2 or Git Bash). Run from the repository root:
 
 ```bash
-./tools/manual/start.sh          # build the current source and start the demo
-./tools/manual/shoot.sh smoke    # check that everything works
-./tools/manual/shoot.sh          # retake every chapter's screenshots
-./tools/manual/stop.sh           # remove the demo
+./tools/demo-env-screenshots/start.sh          # build the current source and start the demo
+./tools/demo-env-screenshots/shoot.sh smoke    # check that everything works
+./tools/demo-env-screenshots/shoot.sh          # retake every chapter's screenshots
+./tools/demo-env-screenshots/stop.sh           # remove the demo
 ```
 
 `start.sh` prints a local address, so you can also use the demo in your own browser.
@@ -34,7 +34,7 @@ The repository is mounted read-only and built from a copy, so your `node_modules
 Dockerfile always leads to a new image.
 
 ```text
-tools/manual/
+tools/demo-env-screenshots/
 ├── start.sh, shoot.sh, stop.sh   # What you run
 ├── image.sh                      # Prepare or publish the tools image
 ├── common.sh                     # Shared by the scripts above
@@ -89,9 +89,9 @@ All names and addresses are made up.
 Give each agent its own named environment and its own chapters:
 
 ```bash
-./tools/manual/start.sh agent-1
-./tools/manual/shoot.sh --name agent-1 branches
-./tools/manual/stop.sh agent-1       # or: stop.sh --all
+./tools/demo-env-screenshots/start.sh agent-1
+./tools/demo-env-screenshots/shoot.sh --name agent-1 branches
+./tools/demo-env-screenshots/stop.sh agent-1       # or: stop.sh --all
 ```
 
 Never share one environment: a rebase in one agent's demo would appear in the other's screenshots.
@@ -104,7 +104,7 @@ Do this once:
 
    ```bash
    docker login ghcr.io -u onlineeric    # token with the write:packages scope
-   ./tools/manual/image.sh publish
+   ./tools/demo-env-screenshots/image.sh publish
    ```
 
    Then make the `speedy-git-manual` package public in its GitHub settings.
@@ -115,7 +115,7 @@ Do this once:
    #!/bin/bash
    export CLAUDE_CODE_REMOTE=true
    git clone --depth 1 https://github.com/onlineeric/speedy-git-ext /tmp/manual-setup \
-     && /tmp/manual-setup/tools/manual/image.sh prepare || true
+     && /tmp/manual-setup/tools/demo-env-screenshots/image.sh prepare || true
    ```
 
 New sessions then start with the image on disk. Publish again after changing the Dockerfile.

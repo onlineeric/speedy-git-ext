@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Manage the tools image. start.sh already gets it when it is missing.
 #
-#   ./tools/manual/image.sh prepare    pull the image, or build it
-#   ./tools/manual/image.sh publish    build it if needed and push it (needs `docker login ghcr.io`)
+#   ./tools/demo-env-screenshots/image.sh prepare    pull the image, or build it
+#   ./tools/demo-env-screenshots/image.sh publish    build it if needed and push it (needs `docker login ghcr.io`)
 source "$(dirname "$0")/common.sh"
 
 command=${1:-prepare}

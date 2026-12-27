@@ -2,7 +2,7 @@
 # Take the screenshots of one or more chapters, or of all of them.
 # Each chapter starts from a freshly created demo.
 #
-#   ./tools/manual/shoot.sh [--name <name>] [chapter...]
+#   ./tools/demo-env-screenshots/shoot.sh [--name <name>] [chapter...]
 source "$(dirname "$0")/common.sh"
 
 name=default
@@ -13,6 +13,6 @@ fi
 container=$(container_name "$name")
 ensure_docker
 docker exec "$container" test -f /work/ready 2> /dev/null \
-  || die "\"$name\" is not running. Start it first: ./tools/manual/start.sh $name"
+  || die "\"$name\" is not running. Start it first: ./tools/demo-env-screenshots/start.sh $name"
 
-docker exec "$container" node /repo/tools/manual/shots/run.mjs "$@"
+docker exec "$container" node /repo/tools/demo-env-screenshots/shots/run.mjs "$@"

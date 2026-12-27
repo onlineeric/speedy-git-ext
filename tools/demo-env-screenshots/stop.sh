@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Remove one demo environment, or all of them.
 #
-#   ./tools/manual/stop.sh [name | --all]
+#   ./tools/demo-env-screenshots/stop.sh [name | --all]
 source "$(dirname "$0")/common.sh"
 
 if [[ ${1:-} == --all ]]; then

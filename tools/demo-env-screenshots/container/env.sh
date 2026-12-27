@@ -1,5 +1,5 @@
 # Paths shared by the scripts that run inside the container.
-MANUAL_DIR=/repo/tools/manual
+ENV_DIR=/repo/tools/demo-env-screenshots
 export WORK_DIR=/work
 USER_DATA_DIR=$WORK_DIR/user-data
 EXTENSIONS_DIR=$WORK_DIR/extensions

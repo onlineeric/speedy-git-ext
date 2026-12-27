@@ -10,8 +10,8 @@ while pgrep -f /opt/code-server > /dev/null; do sleep 0.2; done
 
 rm -rf "$USER_DATA_DIR"
 mkdir -p "$USER_DATA_DIR/User"
-cp "$MANUAL_DIR/container/settings.json" "$USER_DATA_DIR/User/settings.json"
-node "$MANUAL_DIR/demo/create-demo-repos.mjs"
+cp "$ENV_DIR/container/settings.json" "$USER_DATA_DIR/User/settings.json"
+node "$ENV_DIR/demo/create-demo-repos.mjs"
 
 code_server --auth none --bind-addr "0.0.0.0:$PORT" --disable-update-check --disable-telemetry \
   > "$WORK_DIR/code-server.log" 2>&1 &

@@ -533,7 +533,7 @@ esbuild.config.mjs                # Production-only telemetry destination inject
 ```
 
 ```
-tools/manual/                     # User manual workspace; never packaged (.vscodeignore). README.md there is the guide
+tools/demo-env-screenshots/       # Demo environment and screenshots for the user manual; never packaged (.vscodeignore). README.md there is the guide
 ├── start.sh, shoot.sh, stop.sh   # Start a named demo environment, take a chapter's screenshots, remove it
 ├── image.sh, common.sh           # Prepare/publish the tools image; host-side helpers (image tag = hash of its build files)
 ├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store

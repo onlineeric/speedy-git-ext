@@ -2,7 +2,7 @@
 # Start a demo environment with the extension built from the current source.
 # Run it again after a source change: it replaces the running environment.
 #
-#   ./tools/manual/start.sh [name]     name defaults to "default"
+#   ./tools/demo-env-screenshots/start.sh [name]     name defaults to "default"
 source "$(dirname "$0")/common.sh"
 
 images_dir=$REPO_DIR/website/src/assets/manual

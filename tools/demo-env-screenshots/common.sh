@@ -1,8 +1,8 @@
 # Shared by start.sh, shoot.sh and stop.sh. Runs on the host.
 set -euo pipefail
 
-MANUAL_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-REPO_DIR=$(cd "$MANUAL_DIR/../.." && pwd)
+ENV_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO_DIR=$(cd "$ENV_DIR/../.." && pwd)
 IMAGE_REPOSITORY=${MANUAL_IMAGE_REPOSITORY:-ghcr.io/onlineeric/speedy-git-manual}
 
 # Git Bash on Windows would otherwise rewrite container paths such as /repo.
@@ -20,8 +20,8 @@ container_name() {
 # the container download the difference.
 image_name() {
   local hash
-  hash=$(cat "$MANUAL_DIR/Dockerfile" "$MANUAL_DIR/container/install-code-server.sh" \
-    "$MANUAL_DIR/container/fonts.conf" | git hash-object --stdin)
+  hash=$(cat "$ENV_DIR/Dockerfile" "$ENV_DIR/container/install-code-server.sh" \
+    "$ENV_DIR/container/fonts.conf" | git hash-object --stdin)
   echo "$IMAGE_REPOSITORY:${hash:0:12}"
 }
 
@@ -47,7 +47,7 @@ ensure_image() {
 }
 
 build_image() {
-  local args=(--tag "$1" --file "$MANUAL_DIR/Dockerfile" --platform linux/amd64 --provenance=false)
+  local args=(--tag "$1" --file "$ENV_DIR/Dockerfile" --platform linux/amd64 --provenance=false)
   [[ -n ${MANUAL_BASE_IMAGE:-} ]] && args+=(--build-arg "BASE_IMAGE=$MANUAL_BASE_IMAGE")
   # A proxy on this machine's loopback is only reachable from the host network.
   if [[ -n ${HTTPS_PROXY:-} ]]; then

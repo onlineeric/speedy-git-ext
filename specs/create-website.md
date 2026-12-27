@@ -19,7 +19,7 @@ To start a new chat at claude.ai/code, choose the `speedy-git-ext` repository an
 
 Steps for the agent:
 
-1. Read this file, then `specs/create-user-menu.md` and `tools/manual/README.md`.
+1. Read this file, then `specs/create-user-menu.md` and `tools/demo-env-screenshots/README.md`.
 2. Do the next action. Stop after each phase and show Eric before going on.
 3. Before stopping, update this file (see [Tracking progress](#tracking-progress)), commit and push.
 
@@ -38,7 +38,7 @@ These rules apply to every page and picture:
 - **No personal information.** No personal name, photo, email, résumé, LinkedIn link or link to
   `onlineeric.net`. The publisher ID `onlineeric` and the GitHub repository link are fine.
 - **Do not reuse `resources/speedy-git-screenshot.png`.** It shows a real name, avatar and email. Take new
-  pictures from the demo in `tools/manual/`, and check every other picture in `resources/` before using it.
+  pictures from the demo in `tools/demo-env-screenshots/`, and check every other picture in `resources/` before using it.
 - **All content is about Speedy Git:** what it does, how to install it, how to use it and where to get support.
 - **The site lives at the root of `speedygit.com`,** over HTTPS, and answers a HEAD request with status 200.
   A redirect to the Marketplace is only a stopgap until launch.
@@ -226,7 +226,7 @@ website/
     │   ├── manual/<chapter>.md    # English manual
     │   └── zh-tw/, ja/            # Same files, translated
     └── styles/                    # Colours and type for both themes
-tools/manual/                      # Demo environment and screenshot scripts
+tools/demo-env-screenshots/        # Demo environment and screenshot scripts
 ```
 
 ## Hosting on Cloudflare Workers

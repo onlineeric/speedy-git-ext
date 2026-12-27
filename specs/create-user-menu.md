@@ -1,7 +1,7 @@
 # Create the Speedy Git user manual
 
 This file is the plan and the progress tracker for the user manual. A new session needs only this
-file to resume. It says **what** to do and **where we are**; `tools/manual/README.md` says **how**
+file to resume. It says **what** to do and **where we are**; `tools/demo-env-screenshots/README.md` says **how**
 the demo environment works. The manual is published on the website, which has its own plan:
 [`create-website.md`](create-website.md).
 
@@ -18,8 +18,8 @@ To start a new chat at claude.ai/code, choose the `speedy-git-ext` repository an
 
 Steps for the agent:
 
-1. Read this file, then `tools/manual/README.md`.
-2. Run `./tools/manual/start.sh`, then `./tools/manual/shoot.sh smoke`. Stop and report if either fails.
+1. Read this file, then `tools/demo-env-screenshots/README.md`.
+2. Run `./tools/demo-env-screenshots/start.sh`, then `./tools/demo-env-screenshots/shoot.sh smoke`. Stop and report if either fails.
 3. Do the next action, following [Workflow per chapter](#workflow-per-chapter).
 4. Before stopping, update this file (see [Tracking progress](#tracking-progress)), commit and push.
 
@@ -32,7 +32,7 @@ with real screenshots. It is published at `speedygit.com`, lives in this reposit
 
 Agreed with Eric:
 
-- The text and pictures live in `website/`; the demo environment and screenshot scripts stay in `tools/manual/`.
+- The text and pictures live in `website/`; the demo environment and screenshot scripts stay in `tools/demo-env-screenshots/`.
   Work can stop and resume from the repository.
 - The manual is Markdown, built feature by feature, and published as web pages with Starlight.
 - Screenshots come from the Docker demo environment, never from a personal machine or a real repository.
@@ -60,7 +60,7 @@ Working defaults, until Eric says otherwise:
 
 The pictures show `test-repo` with its submodules, made by the scripts in `scripts/`, so one picture can show all three
 dropdowns: repositories, submodules and branches. `start.sh` generates a shorter history (1,200 commits instead of
-20,000) once, and every chapter gets a new copy. `tools/manual/demo/test-repo.mjs` adds the rest inside the demo
+20,000) once, and every chapter gets a new copy. `tools/demo-env-screenshots/demo/test-repo.mjs` adds the rest inside the demo
 container. Never touch the `test-repo` on Eric's computer.
 
 | The demo has | For chapters |
@@ -94,7 +94,7 @@ Check that these exist, and add what is missing, when their chapters start:
 | `website/src/content/docs/manual/<chapter>.md` | The English text | Agent, reviewed by Eric |
 | `website/src/content/docs/zh-tw/manual/<chapter>.md` | The Traditional Chinese text | Agent, reviewed by Eric |
 | `website/src/content/docs/ja/manual/<chapter>.md` | The Japanese text | Agent, who also checks it |
-| `tools/manual/shots/chapters/<chapter>.mjs` | Clicks through the extension and takes the pictures | Agent |
+| `tools/demo-env-screenshots/shots/chapters/<chapter>.mjs` | Clicks through the extension and takes the pictures | Agent |
 | `website/src/assets/manual/<chapter>/*.png` | The pictures | `shoot.sh`, never by hand |
 
 All files use the same `<chapter>` name. The website's sidebar is the table of contents: add each new
@@ -114,7 +114,7 @@ description: What every button in the Speedy Git toolbar does.
 
 1. **List.** Read the source components and list every button, menu item, option and state. The
    source decides what exists, not the README and not memory.
-2. **Shoot.** Write the `.mjs`, run `./tools/manual/shoot.sh <chapter>`, and look at every picture.
+2. **Shoot.** Write the `.mjs`, run `./tools/demo-env-screenshots/shoot.sh <chapter>`, and look at every picture.
 3. **Write.** Write the `.md`, using the exact labels shown in the UI.
 4. **Translate.** Once the English text is right, write the Traditional Chinese and Japanese pages from it. Change all
    three whenever one changes.
@@ -166,13 +166,14 @@ Status values: `todo`, `doing`, `review`, `done`. A chapter is `done` when Eric 
 
 | Task | Owner | Status |
 | --- | --- | --- |
-| Demo environment, demo repositories and screenshot scripts in `tools/manual/` | Agent | done |
-| Publish the tools image to `ghcr.io` and make it public | Eric | done |
+| Demo environment, demo repositories and screenshot scripts in `tools/demo-env-screenshots/` | Agent | done |
+| Publish the tools image to `ghcr.io` and make it public | Eric | done, but publish again: see below |
 | Create the cloud environment at claude.ai/code with the README's setup script | Eric | todo |
 | Merge `feature/user-manual-env` when the website is complete | Eric | todo |
 
-Published image: `ghcr.io/onlineeric/speedy-git-manual:3299df6fe8d7`. `start.sh` works out this tag from the
-image's build files, so publish again only after changing one of them.
+`start.sh` works out the image's tag from its build files, so publish again only after changing one of them. Renaming the
+folder changed the Dockerfile: the tag is now `f08375b9a12e`, and only the older `3299df6fe8d7` is published. Until Eric
+publishes it, `start.sh` builds the image itself on each new machine, which takes about four minutes.
 
 Eric built, tested and published it from WSL. Downloading the image in a new cloud session works too. Still untested:
 the cloud environment's setup script.
@@ -315,6 +316,7 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-28: Renamed the environment's folder from `tools/manual/` to `tools/demo-env-screenshots/`, and tested it.
 - 2026-12-28: Completed groups 3 to 8. Every group was checked by a sub-agent, and the valid findings were fixed. Linked the overview
   chapters to the new ones, and moved the common problems from the Support page to `troubleshooting`.
 - 2026-12-28: Eric approved groups 1 and 2, and asked to complete the whole manual: one commit per group, then a check by a

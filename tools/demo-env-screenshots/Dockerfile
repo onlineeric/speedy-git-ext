@@ -43,7 +43,7 @@ RUN apt-get update \
       build-essential python3 pkg-config libkrb5-dev libsecret-1-dev libx11-dev libxkbfile-dev \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/code-server
-COPY tools/manual/container/install-code-server.sh /tmp/
+COPY tools/demo-env-screenshots/container/install-code-server.sh /tmp/
 RUN bash /tmp/install-code-server.sh "${CODE_SERVER_VERSION}"
 
 # --- final image ---
@@ -69,7 +69,7 @@ RUN npm install --global "pnpm@${PNPM_VERSION}" \
  && npm install --prefix /opt/tools "playwright-core@${PLAYWRIGHT_VERSION}" \
  && npm cache clean --force
 COPY --from=code-server /opt/code-server /opt/code-server
-COPY tools/manual/container/fonts.conf /etc/fonts/local.conf
+COPY tools/demo-env-screenshots/container/fonts.conf /etc/fonts/local.conf
 
 # Warm pnpm store: with an unchanged lockfile a container builds the extension offline.
 ENV npm_config_store_dir=/opt/pnpm-store npm_config_manage_package_manager_versions=false
@@ -80,4 +80,4 @@ RUN cd /tmp/deps && pnpm fetch && cd webview-ui && pnpm fetch && rm -rf /tmp/dep
 ENV TOOLS_DIR=/opt/tools
 EXPOSE 8080
 ENTRYPOINT ["tini", "--"]
-CMD ["bash", "/repo/tools/manual/container/boot.sh"]
+CMD ["bash", "/repo/tools/demo-env-screenshots/container/boot.sh"]

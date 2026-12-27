@@ -2,4 +2,4 @@
 !.npmrc
 !pnpm-lock.yaml
 !webview-ui/pnpm-lock.yaml
-!tools/manual/container
+!tools/demo-env-screenshots/container
