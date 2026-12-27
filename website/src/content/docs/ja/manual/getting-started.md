@@ -11,7 +11,7 @@ Speedy Git は、Git リポジトリ（repository）の履歴を VS Code や Gro
 
 | エディター | インストール元 |
 | --- | --- |
-| VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
+| <span class="vscode-icon"></span>VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
 | <span class="cursor-icon"></span>Grok Build (Cursor) | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 エディターの **Extensions**（拡張機能）ビューで `Speedy Git` を検索してもインストールできます。Git 本体もコンピューターにインストールされている必要があります。

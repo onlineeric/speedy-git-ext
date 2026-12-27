@@ -57,7 +57,8 @@ Agreed with Eric:
 | Theme | Light and dark, with a selector |
 | Languages | English, Traditional Chinese and Japanese, with a selector. All three are written from the start, page by page |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
-| Cursor's name | Always "Grok Build (Cursor)", because Cursor was [renamed](https://grok.com/news/cursor-is-now-grok-build) but is still the better-known name. Buttons and tables put the Cursor cube in front with `<span class="cursor-icon">` |
+| Cursor's name | Always "Grok Build (Cursor)", because Cursor was [renamed](https://grok.com/news/cursor-is-now-grok-build) but is still the better-known name. |
+| Editor icons | On buttons and in tables, each editor's own icon comes before its name: `<span class="vscode-icon">` and `<span class="cursor-icon">` |
 | License link | Stays in the footer |
 | Changelog | English only. Readers can use their browser's translation |
 | Japanese text | Checked by the agent. When Japanese is selected, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
@@ -161,28 +162,33 @@ deployment per version.
 **One entry per major version only,** as Biome does. Speedy Git went from version 5.0 to 5.27 between June and
 December 2026, so an entry per minor version would fill the selector with near-identical manuals. Each
 archived version also copies every page and picture. Eric agreed to this policy.
+The website launches together with version 6, so version 5 never gets an entry. For example, once version 7 is out:
 
 | Address | Content |
 | --- | --- |
 | `/manual/toolbar/` | Newest version, English |
 | `/zh-tw/manual/toolbar/` | Newest version, Traditional Chinese |
-| `/5.x/manual/toolbar/` | Archived version 5, English |
-| `/zh-tw/5.x/manual/toolbar/` | Archived version 5, Traditional Chinese |
+| `/6.x/manual/toolbar/` | Archived version 6, English |
+| `/zh-tw/6.x/manual/toolbar/` | Archived version 6, Traditional Chinese |
 
 How to use it:
 
-1. **Until version 6,** there is nothing to archive, and the plugin refuses an empty version list. Show the
-   selector with one entry, `v5.x (latest)`, from a small component of our own.
-2. **When version 6 work starts on the manual,** add the plugin with version `5.x`, then run a build. The
-   build copies the current pages and pictures into a `5.x` folder. Commit that copy before changing any
-   page for version 6.
-3. **Within a major version,** mark newer features in the text, for example "Added in 5.27".
+1. **Until version 7,** there is nothing to archive, and the plugin refuses an empty version list. Show the
+   selector with one entry, `v6.x (latest)`, from a small component of our own.
+2. **When version 7 work starts on the manual,** add the plugin with version `6.x`, then run a build. The
+   build copies the current pages and pictures into a `6.x` folder. Commit that copy before changing any
+   page for version 7.
+3. **Within a major version,** mark newer features in the text, for example "Added in 6.1".
 4. **Keep home, changelog, support and privacy out of versioning** with the plugin's `exclude` option. The
    patterns need the file extension, and each language needs its own pattern: `index.mdx` leaves out only
    the English home page.
 
 The version selector on an unversioned page should lead to that version's manual, not to a missing page.
 Check this when the plugin is added.
+
+**At the version 6 release,** two things still say version 5 and must change together with the extension: `MAJOR_VERSION` in
+`src/releases.ts`, which the changelog page needs once `CHANGELOG.md` has a version 6 entry, and "5.27.2" in
+`getting-started` and `select-files`, in all three languages.
 
 ## Languages and theme
 
@@ -247,7 +253,7 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | --- | --- |
 | `astro` | 7.5.3 (needs Node.js 22.23.4 or newer) |
 | `@astrojs/starlight` | 0.43.4 |
-| `starlight-versions` | 0.10.2 (not installed until version 6) |
+| `starlight-versions` | 0.10.2 (not installed until version 7) |
 | `wrangler` | 4.177.0 |
 
 ## State of each part
@@ -288,6 +294,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: The version selector says v6.x, because the website launches with version 6. Added the VS Code icon.
 - 2026-12-28: Added GitHub to the home page buttons and the footer, and a label to its header icon. Cursor is now called
   "Grok Build (Cursor)" on every page.
 - 2026-12-28: Eric decided that the website deployment raises the version to 6; details follow later. The extension issues found while

@@ -11,7 +11,7 @@ Speedy Git 在 VS Code 或 Grok Build (Cursor) 中，以圖形顯示 Git 儲存�
 
 | 編輯器 | 安裝來源 |
 | --- | --- |
-| VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
+| <span class="vscode-icon"></span>VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
 | <span class="cursor-icon"></span>Grok Build (Cursor) | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 你也可以在編輯器開啟 **Extensions**（延伸模組）檢視，然後搜尋 `Speedy Git`。電腦必須已安裝 Git。

@@ -12,7 +12,7 @@ takes you from installing it to seeing your first graph.
 
 | Editor | Install from |
 | --- | --- |
-| VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
+| <span class="vscode-icon"></span>VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
 | <span class="cursor-icon"></span>Grok Build (Cursor) | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 You can also open the **Extensions** view in your editor and search for `Speedy Git`. Git itself must be installed on
