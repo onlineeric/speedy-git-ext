@@ -1,0 +1,44 @@
+---
+/** The page is a commit graph: a main line runs down it, and every feature is a branch that merges back. */
+import { features, heroImage, links, texts } from '../home';
+import { homePath } from '../homePath';
+import SiteFooter from './SiteFooter.astro';
+import ThemeImage from './ThemeImage.astro';
+
+const home = homePath(Astro.locals.starlightRoute);
+const text = texts[Astro.locals.starlightRoute.lang];
+---
+
+<div class="home not-content">
+  <section class="row head">
+    <h1 id="_top">{text.title}</h1>
+    <p class="summary">{text.summary}</p>
+    <div class="actions">
+      <a class="button" href={links.marketplace}>{text.installVsCode}</a>
+      <a href={links.openVsx}>{text.installCursor}</a>
+      <a href={`${home}manual/getting-started/`}>{text.readManual}</a>
+    </div>
+  </section>
+  <section class="row picture"><ThemeImage image={heroImage} alt={text.imageAlt} eager /></section>
+  <section class="row facts" id="features">
+    {text.highlights.map(({ title, text }) => <div><h2>{title}</h2><p>{text}</p></div>)}
+  </section>
+  {features.map(({ id, image, chapter }) => (
+    <section class="row branch" id={id}>
+      <div class="words">
+        <h2>{text.features[id].title}</h2>
+        <p>{text.features[id].text}</p>
+        {chapter && <a href={`${home}manual/${chapter}/`}>{text.readChapter}</a>}
+      </div>
+      <ThemeImage image={image} alt={text.features[id].imageAlt} />
+    </section>
+  ))}
+  <section class="row end">
+    <h2>{text.open[0]}<kbd>Ctrl+Shift+G</kbd>{text.open[1]}</h2>
+    <div class="actions">
+      <a class="button" href={links.marketplace}>{text.installVsCode}</a>
+      <a href={links.openVsx}>{text.installCursor}</a>
+    </div>
+    <SiteFooter />
+  </section>
+</div>

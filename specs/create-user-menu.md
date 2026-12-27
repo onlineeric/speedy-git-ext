@@ -7,8 +7,8 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** wait for phases 1 and 2 of [`create-website.md`](create-website.md) (website skeleton, then
-look and feel). After them, draft any two chapters of phase 2 below, and let Eric review them before writing more.
+**Next action:** wait for Eric's review of `toolbar` and `commit-details`. Apply his comments, update the style rules,
+then do `tags`. `getting-started` is a short first version, so that the site has an entry page.
 
 **Branch:** `feature/user-manual-env`, created from `dev`. Once it is merged, start from `dev`.
 
@@ -118,8 +118,8 @@ the cloud environment's setup script.
 
 | Chapter | Covers | Main source (`webview-ui/src/components/`) | Status |
 | --- | --- | --- | --- |
-| `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | todo |
-| `commit-details` | The details panel: commit information, files, list and tree view, diffs, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | todo |
+| `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | review |
+| `commit-details` | The details panel: commit information, files, list and tree view, diffs, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | review |
 | `tags` | Create Tag only; the other tag actions follow in phase 3 | `TagCreationDialog` | todo |
 
 The prototype ends when Eric approves the style. Then update the working defaults and style rules above.
@@ -130,7 +130,7 @@ A proposed split. Adjust it after the prototype.
 
 | Chapter | Covers | Main source | Status |
 | --- | --- | --- | --- |
-| `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | todo |
+| `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | doing |
 | `graph` | Rows, lines, badges, columns, tooltip, signatures | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefBadgeLegend`, `SignatureColumnCell` | todo |
 | `search-and-filter` | Search, branch filter, author, message and date filters | `SearchWidget`, `FilterWidget`, `MultiBranchDropdown`, `AuthorContextMenu`, `DateContextMenu` | todo |
 | `compare` | Compare two commits, branches or the working tree | `CompareWidget`, `CompareMenuItems` | todo |
@@ -181,6 +181,7 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-27: Drafted `toolbar` and `commit-details` for Eric's review.
 - 2026-12-25: Decided to publish the manual on the website. Text and pictures moved to `website/`.
 - 2026-12-25: Eric published the tools image and made it public.
 - 2026-12-25: Wrote this plan. Agreed on Markdown and one set of files per feature.

@@ -1,0 +1,66 @@
+@import '@fontsource-variable/onest';
+@import './home.css';
+
+/* Colours: neutral grounds, one red for the main line and accents. Lane colours are in home.css. */
+:root {
+  --sl-content-width: 46rem;
+  --sl-font: 'Onest Variable';
+  --main: #f04438;
+  --focus: #2196f3;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eceeee;
+  --sl-color-gray-2: #c4c9c9;
+  --sl-color-gray-3: #969d9d;
+  --sl-color-gray-4: #555c5c;
+  --sl-color-gray-5: #333939;
+  --sl-color-gray-6: #202525;
+  --sl-color-black: #141818;
+  --sl-color-accent-low: #46181a;
+  --sl-color-accent: #c92a2a;
+  --sl-color-accent-high: #ff9b92;
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+}
+
+:root[data-theme='light'] {
+  --main: #e03131;
+  --sl-color-white: #141818;
+  --sl-color-gray-1: #202525;
+  --sl-color-gray-2: #394040;
+  --sl-color-gray-3: #596161;
+  --sl-color-gray-4: #8a9292;
+  --sl-color-gray-5: #cdd2d2;
+  --sl-color-gray-6: #e9ecec;
+  --sl-color-gray-7: #f5f7f7;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #ffe3e0;
+  --sl-color-accent: #c92a2a;
+  --sl-color-accent-high: #8f1d1d;
+  --sl-color-bg-nav: #ffffff;
+}
+
+.site-title { color: var(--sl-color-white); }
+
+:root :is(a, button, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.site-footer a { color: inherit; }
+
+/* Manual: the chapter list is the same line, and the current chapter is its HEAD. */
+.sidebar-content ul ul { position: relative; margin-inline-start: 0.6rem; border-inline-start: 3px solid var(--main); padding-inline-start: 0; }
+.sidebar-content ul ul li { border: 0; margin: 0; padding: 0; }
+.sidebar-content ul ul a { position: relative; padding: 0.35rem 0.5rem 0.35rem 1.4rem; }
+.sidebar-content ul ul a::before { content: ''; position: absolute; left: -8px; top: 50%; translate: 0 -50%; width: 13px; height: 13px; border-radius: 50%; background: var(--sl-color-bg-sidebar); border: 3px solid var(--main); }
+.sidebar-content ul ul a[aria-current='page'], .sidebar-content ul ul a[aria-current='page']:hover { background: none; color: var(--sl-color-white); font-weight: 600; }
+.sidebar-content ul ul a[aria-current='page']::before { background: var(--main); box-shadow: 0 0 0 4px var(--sl-color-bg-sidebar), 0 0 0 6px var(--main); }
+:root:not(:has(.home)) h1 { letter-spacing: -0.025em; }
+.sl-markdown-content img { border-radius: 10px; border: 1px solid var(--sl-color-gray-5); }
+.starlight-aside { border: 0; border-radius: 10px; }
+.sl-link-button.primary { background: var(--sl-color-white); border-color: var(--sl-color-white); color: var(--sl-color-black); }
+@media (min-width: 50rem) { .sl-markdown-content td:first-child strong { white-space: nowrap; } }
+
+
+/* Notes stay neutral, so that colour is left for warnings. */
+.starlight-aside--note { background: var(--sl-color-gray-6); border-color: var(--sl-color-gray-4); --sl-color-asides-text-accent: var(--sl-color-white); color: var(--sl-color-white); }
+.starlight-aside--note .starlight-aside__title { color: var(--sl-color-white); }

@@ -1,0 +1,18 @@
+---
+/** Links that must be reachable from every page. The home page places it itself; `Footer` adds it elsewhere. */
+import { links } from '../home';
+import { homePath } from '../homePath';
+
+const { t } = Astro.locals;
+const home = homePath(Astro.locals.starlightRoute);
+---
+
+<div class="site-footer">
+  <p>{t('site.openSource')}</p>
+  <nav aria-label={t('site.footer')}>
+    <a href={`${home}support/`}>{t('site.support')}</a>
+    <a href={`${home}changelog/`}>{t('site.changelog')}</a>
+    <a href={`${home}privacy/`}>{t('site.privacy')}</a>
+    <a href={`${links.repository}/blob/main/LICENSE.md`}>{t('site.license')}</a>
+  </nav>
+</div>
