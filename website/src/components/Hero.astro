@@ -1,0 +1,8 @@
+---
+/** `Home` draws its own title and picture, so only pages with hero buttons use Starlight's hero. */
+import Hero from '@astrojs/starlight/components/Hero.astro';
+
+const { hero } = Astro.locals.starlightRoute.entry.data;
+---
+
+{hero?.actions?.length ? <Hero /> : null}

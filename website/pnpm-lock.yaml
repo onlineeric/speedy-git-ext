@@ -11,6 +11,15 @@ importers:
       '@astrojs/starlight':
         specifier: 0.43.4
         version: 0.43.4(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+      '@fontsource-variable/onest':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource-variable/red-hat-text':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/schibsted-grotesk':
+        specifier: 6.0.1
+        version: 6.0.1
       astro:
         specifier: 7.5.3
         version: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
@@ -531,6 +540,15 @@ packages:
 
   '@expressive-code/plugin-text-markers@0.44.4':
     resolution: {integrity: sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg==}
+
+  '@fontsource-variable/onest@6.0.1':
+    resolution: {integrity: sha512-ymKWxa6+mKh7KUeYizYFyLdnNVj0NiM/QdaYMpHNOS/ePFyw5lw8uFesgjWZ7LZiCzRWQQFX0wR0khcVhlzCUw==}
+
+  '@fontsource-variable/red-hat-text@6.0.0':
+    resolution: {integrity: sha512-lApmXzijI55m6rD+oix22ikyaFFFInsc3JF00NZIaHpb1riLNQn/iCIB6U3jCTQZUzxpc+MoNx++5aItfm/HPw==}
+
+  '@fontsource-variable/schibsted-grotesk@6.0.1':
+    resolution: {integrity: sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2687,6 +2705,12 @@ snapshots:
   '@expressive-code/plugin-text-markers@0.44.4':
     dependencies:
       '@expressive-code/core': 0.44.4
+
+  '@fontsource-variable/onest@6.0.1': {}
+
+  '@fontsource-variable/red-hat-text@6.0.0': {}
+
+  '@fontsource-variable/schibsted-grotesk@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 

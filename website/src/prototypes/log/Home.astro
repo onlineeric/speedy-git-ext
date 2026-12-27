@@ -1,0 +1,45 @@
+---
+/** The page works like the extension: a list of rows, and a click on a row opens its details. */
+import { features, hero, highlights, links } from '../content';
+import Footer from '../Footer.astro';
+import ThemeImage from '../ThemeImage.astro';
+---
+
+<div class="home not-content">
+  <section class="wrap head">
+    <div>
+      <h1 id="_top">{hero.title}</h1>
+      <p>{hero.summary}</p>
+    </div>
+    <div class="actions">
+      <a class="button" href={links.marketplace}>Install for VS Code</a>
+      <a class="button quiet" href={links.openVsx}>Install for Cursor</a>
+    </div>
+  </section>
+  <div class="wrap"><ThemeImage image={hero.image} eager /></div>
+  <section class="wrap log" id="features">
+    <h2>What it does</h2>
+    <p class="hint">Click a row to open it, as you would a commit.</p>
+    <div class="rows">
+      {features.map(({ id, title, text, image }, index) => (
+        <details name="feature" id={id} open={index === 0}>
+          <summary><strong>{title}</strong><span>{text}</span></summary>
+          <div class="panel"><ThemeImage image={image} /><a href={links.manual}>Read about it in the manual</a></div>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="band">
+    <dl class="wrap">
+      {highlights.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </section>
+  <section class="wrap end">
+    <h2>Install it, then press Ctrl+Shift+G</h2>
+    <div class="actions">
+      <a class="button" href={links.marketplace}>Install for VS Code</a>
+      <a class="button quiet" href={links.manual}>Read the manual</a>
+    </div>
+  </section>
+  <div class="wrap foot"><Footer /></div>
+</div>
