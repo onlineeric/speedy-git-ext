@@ -60,6 +60,14 @@
 .sl-link-button.primary { background: var(--sl-color-white); border-color: var(--sl-color-white); color: var(--sl-color-black); }
 @media (min-width: 50rem) { .sl-markdown-content td:first-child strong { white-space: nowrap; } }
 
+/* "On this page" keeps a fixed, narrow width; the text gets the rest and is centred on a wide screen. */
+@media (min-width: 72rem) {
+  [data-has-sidebar][data-has-toc] { --toc-width: 14rem; --sl-content-width: 56rem; }
+  [data-has-sidebar][data-has-toc] .main-pane { --sl-content-margin-inline: auto; width: calc(100% - var(--toc-width)); }
+  .right-sidebar-container, .right-sidebar { width: var(--toc-width); }
+  .right-sidebar .right-sidebar-panel { padding-inline: 1rem; }
+  .right-sidebar .right-sidebar-panel .sl-container { width: auto; }
+}
 
 /* Notes stay neutral, so that colour is left for warnings. */
 .starlight-aside--note { background: var(--sl-color-gray-6); border-color: var(--sl-color-gray-4); --sl-color-asides-text-accent: var(--sl-color-white); color: var(--sl-color-white); }

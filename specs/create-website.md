@@ -144,7 +144,7 @@ same line, and the current chapter is its HEAD.
 | Type | Onest for everything, weight 600 for headings. Home title 2.6 to 5 rem, section titles 1.6 to 2.25 rem |
 | Buttons | Black on white or white on black, fully rounded. One per group; other links are underlined |
 | Pictures | 10 px corners and a thin border. The home page has light and dark versions, the manual only dark |
-| Spacing | Home sections 3.5 to 7 rem apart, at most 74 rem wide. Manual text at most 46 rem wide |
+| Spacing | Home sections 3.5 to 7 rem apart, at most 74 rem wide. Manual text at most 56 rem wide, centred on a wide screen. "On this page" is always 14 rem wide |
 
 Everything is in `website/src/styles/`: `theme.css` for every page and `home.css` for the home page. To add a
 feature to the home page, edit `website/src/home.ts`; give a fifth feature its own lane colour in `home.css`.
@@ -286,6 +286,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Eric's inspection: "On this page" was too wide. It is now 14 rem, and the text uses the rest.
 - 2026-12-27: Completed every page except the manual in all three languages, the picture for shared links, and a first
   accessibility and speed check. Eric decided that the changelog stays in English. Waiting for his inspection.
 - 2026-12-27: Eric's answers: finish the website first and plan deployment later; develop all three languages from the
