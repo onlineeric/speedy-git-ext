@@ -15,8 +15,9 @@ const text = texts[Astro.locals.starlightRoute.lang];
     <p class="summary">{text.summary}</p>
     <div class="actions">
       <a class="button" href={links.marketplace}>{text.installVsCode}</a>
-      <a href={links.openVsx}>{text.installCursor}</a>
+      <a href={links.openVsx}><span class="cursor-icon" />{text.installCursor}</a>
       <a href={`${home}manual/getting-started/`}>{text.readManual}</a>
+      <a href={links.repository}>{text.viewOnGitHub}</a>
     </div>
   </section>
   <section class="row picture"><ThemeImage image={heroImage} alt={text.imageAlt} eager /></section>
@@ -38,7 +39,7 @@ const text = texts[Astro.locals.starlightRoute.lang];
     <p>{text.openMac[0]}<kbd>Cmd+Shift+G</kbd>{text.openMac[1]}</p>
     <div class="actions">
       <a class="button" href={links.marketplace}>{text.installVsCode}</a>
-      <a href={links.openVsx}>{text.installCursor}</a>
+      <a href={links.openVsx}><span class="cursor-icon" />{text.installCursor}</a>
     </div>
     <SiteFooter />
   </section>

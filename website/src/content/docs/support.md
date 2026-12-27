@@ -12,7 +12,7 @@ already have asked. To open a new issue you need a free GitHub account.
 Include these details, so that the problem can be found faster:
 
 - The Speedy Git version. It is at the bottom of the **Help** dialog, which opens from the toolbar.
-- Your editor and its version, such as VS Code or Cursor.
+- Your editor and its version, such as VS Code or Grok Build (Cursor).
 - Your operating system.
 - The steps that lead to the problem.
 

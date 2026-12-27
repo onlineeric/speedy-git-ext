@@ -40,6 +40,7 @@ interface HomeText {
   installVsCode: string;
   installCursor: string;
   readManual: string;
+  viewOnGitHub: string;
   readChapter: string;
   /** Text before and after the keyboard shortcut. */
   open: [string, string];
@@ -51,11 +52,12 @@ interface HomeText {
 
 const en: HomeText = {
   title: 'See your whole Git history, fast',
-  summary: 'A Git graph, history editor and worktree manager for VS Code and Cursor.',
+  summary: 'A Git graph, history editor and worktree manager for VS Code and Grok Build (Cursor).',
   imageAlt: 'The Speedy Git graph of a sample repository',
   installVsCode: 'Install for VS Code',
-  installCursor: 'Install for Cursor',
+  installCursor: 'Install for Grok Build (Cursor)',
   readManual: 'Read the manual',
+  viewOnGitHub: 'View on GitHub',
   readChapter: 'Read about it in the manual',
   open: ['Install it and press ', ''],
   openMac: ['', ' on a Mac'],
@@ -90,11 +92,12 @@ const en: HomeText = {
 
 const zhTw: HomeText = {
   title: '快速看清\n整個 Git 歷史',
-  summary: '適用於 VS Code 與 Cursor 的 Git 圖形、歷史編輯與 worktree（工作目錄樹）管理工具。',
+  summary: '適用於 VS Code 與 Grok Build (Cursor) 的 Git 圖形、歷史編輯與 worktree（工作目錄樹）管理工具。',
   imageAlt: '範例儲存庫的 Speedy Git 圖形',
   installVsCode: '安裝到 VS Code',
-  installCursor: '安裝到 Cursor',
+  installCursor: '安裝到 Grok Build (Cursor)',
   readManual: '閱讀使用手冊',
+  viewOnGitHub: '在 GitHub 上查看',
   readChapter: '在使用手冊中了解更多',
   open: ['安裝後按下 ', ''],
   openMac: ['Mac 請按 ', ''],
@@ -129,11 +132,12 @@ const zhTw: HomeText = {
 
 const ja: HomeText = {
   title: 'Git の履歴全体を、すばやく見渡す',
-  summary: 'VS Code と Cursor のための Git グラフ、履歴編集、ワークツリー（worktree）管理ツール。',
+  summary: 'VS Code と Grok Build (Cursor) のための Git グラフ、履歴編集、ワークツリー（worktree）管理ツール。',
   imageAlt: 'サンプルリポジトリの Speedy Git グラフ',
   installVsCode: 'VS Code にインストール',
-  installCursor: 'Cursor にインストール',
+  installCursor: 'Grok Build (Cursor) にインストール',
   readManual: 'マニュアルを読む',
+  viewOnGitHub: 'GitHub で見る',
   readChapter: 'マニュアルで詳しく見る',
   open: ['インストールしたら ', ' を押すだけ'],
   openMac: ['Mac では ', ''],

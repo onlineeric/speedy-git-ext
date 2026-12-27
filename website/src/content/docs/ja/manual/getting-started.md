@@ -3,7 +3,7 @@ title: はじめに
 description: Speedy Git をインストールして、最初のグラフを開きます。
 ---
 
-Speedy Git は、Git リポジトリ（repository）の履歴を VS Code や Cursor の中でグラフとして表示します。このページでは、インストールから最初のグラフを表示するまでを説明します。
+Speedy Git は、Git リポジトリ（repository）の履歴を VS Code や Grok Build (Cursor) の中でグラフとして表示します。このページでは、インストールから最初のグラフを表示するまでを説明します。
 
 ![エディターに表示したグラフ。下のステータスバーに Speedy Git がある](../../../../assets/manual/getting-started/graph.png)
 
@@ -12,7 +12,7 @@ Speedy Git は、Git リポジトリ（repository）の履歴を VS Code や Cur
 | エディター | インストール元 |
 | --- | --- |
 | VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
-| Cursor | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
+| <span class="cursor-icon"></span>Grok Build (Cursor) | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 エディターの **Extensions**（拡張機能）ビューで `Speedy Git` を検索してもインストールできます。Git 本体もコンピューターにインストールされている必要があります。
 

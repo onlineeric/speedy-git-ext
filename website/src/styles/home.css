@@ -36,7 +36,7 @@
 .home .head { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .home .head::before { top: calc(clamp(3rem, 7vw, 6rem) + clamp(1.4rem, 3.4vw, 2.6rem)); }
 .home .head::after { content: ''; position: absolute; left: calc(var(--x) - 13px); top: calc(clamp(3rem, 7vw, 6rem) + clamp(1.4rem, 3.4vw, 2.6rem) - 13px); width: 26px; height: 26px; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 5px var(--sl-color-bg), 0 0 0 8px var(--main); }
-.home .summary { margin-block: 1.25rem 2rem; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.home .summary { text-wrap: pretty; margin-block: 1.25rem 2rem; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.4rem); }
 .home .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 3rem; }
 .home .facts h2 { margin-bottom: 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
 

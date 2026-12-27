@@ -18,6 +18,7 @@ const home = homePath(Astro.locals.starlightRoute);
   )}
   <p>{t('site.openSource')}</p>
   <nav aria-label={t('site.footer')}>
+    <a href={links.repository}>GitHub</a>
     <a href={`${home}support/`}>{t('site.support')}</a>
     <a href={`${home}changelog/`}>{t('site.changelog')}</a>
     <a href={`${home}privacy/`}>{t('site.privacy')}</a>

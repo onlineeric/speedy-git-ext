@@ -57,6 +57,8 @@ Agreed with Eric:
 | Theme | Light and dark, with a selector |
 | Languages | English, Traditional Chinese and Japanese, with a selector. All three are written from the start, page by page |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
+| Cursor's name | Always "Grok Build (Cursor)", because Cursor was [renamed](https://grok.com/news/cursor-is-now-grok-build) but is still the better-known name. Buttons and tables put the Cursor cube in front with `<span class="cursor-icon">` |
+| License link | Stays in the footer |
 | Changelog | English only. Readers can use their browser's translation |
 | Japanese text | Checked by the agent. When Japanese is selected, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
 | Manual | Published as web pages on this site, still written in Markdown |
@@ -81,21 +83,21 @@ Speedy Git leads with a picture of the product.
 
 ### Header, on every page
 
-From left to right: logo, links (Features, Manual, Changelog), search, GitHub icon, theme selector, language
+From left to right: logo, links (Features, Manual, Changelog), search, GitHub (icon and label), theme selector, language
 selector, version selector. On a phone, the links and selectors move into a menu.
 
 ### Home page, top to bottom
 
 1. **Headline and summary.** Draft: "See your whole Git history, fast", then "A Git graph, history editor
-   and worktree manager for VS Code and Cursor." The main button installs the extension, the second opens
-   the manual.
+   and worktree manager for VS Code and Grok Build (Cursor)." The main button installs the extension for VS
+   Code. Links beside it install it for Grok Build (Cursor), open the manual and open GitHub.
 2. **Large product screenshot** from the demo, in a light and a dark version that follow the theme.
 3. **Three short feature cards:** fast on large repositories, history editing with a preview of the Git
    command, and worktrees.
 4. **Feature sections,** each with a picture and a link to its chapter: search and filter, compare, history
    editing, worktrees.
-5. **Install:** links to the VS Code Marketplace and Open VSX (for Cursor), and the shortcut `Ctrl+Shift+G`.
-6. **Footer:** GitHub Issues for support, changelog, privacy and license.
+5. **Install:** links to the VS Code Marketplace and Open VSX (for Grok Build (Cursor)), and the shortcut `Ctrl+Shift+G`.
+6. **Footer:** GitHub, support, changelog, privacy and license.
 
 Take the feature texts from `README.md`. Do not invent user numbers, ratings, customer logos or quotes.
 
@@ -286,6 +288,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Added GitHub to the home page buttons and the footer, and a label to its header icon. Cursor is now called
+  "Grok Build (Cursor)" on every page.
 - 2026-12-28: Eric decided that the website deployment raises the version to 6; details follow later. The extension issues found while
   writing the manual are in [`v6.0.1-ext-issues.md`](v6.0.1-ext-issues.md), to be fixed after the deployment.
 - 2026-12-28: Completed the manual: 46 chapters in three languages.

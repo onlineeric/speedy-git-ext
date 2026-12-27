@@ -3,7 +3,7 @@ title: 開始使用
 description: 安裝 Speedy Git，並開啟第一個圖形。
 ---
 
-Speedy Git 在 VS Code 或 Cursor 中，以圖形顯示 Git 儲存庫（repository）的歷史。本頁說明從安裝到看見第一個圖形的步驟。
+Speedy Git 在 VS Code 或 Grok Build (Cursor) 中，以圖形顯示 Git 儲存庫（repository）的歷史。本頁說明從安裝到看見第一個圖形的步驟。
 
 ![編輯器中的圖形，下方狀態列有 Speedy Git](../../../../assets/manual/getting-started/graph.png)
 
@@ -12,7 +12,7 @@ Speedy Git 在 VS Code 或 Cursor 中，以圖形顯示 Git 儲存庫（reposito
 | 編輯器 | 安裝來源 |
 | --- | --- |
 | VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
-| Cursor | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
+| <span class="cursor-icon"></span>Grok Build (Cursor) | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 你也可以在編輯器開啟 **Extensions**（延伸模組）檢視，然後搜尋 `Speedy Git`。電腦必須已安裝 Git。
 

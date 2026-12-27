@@ -78,3 +78,6 @@
   .sl-markdown-content td code { overflow-wrap: anywhere; }
   .sl-markdown-content td:first-child { min-width: 7rem; }
 }
+
+/* The Cursor cube, from cursor.com/brand, in the colour of the name that follows it. */
+.cursor-icon { display: inline-block; flex: none; width: 0.9em; height: 1em; margin-inline-end: 0.4em; vertical-align: -0.125em; background: currentColor; mask: url('../assets/cursor.svg') center / contain no-repeat; }

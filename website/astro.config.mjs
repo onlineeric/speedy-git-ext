@@ -23,7 +23,6 @@ export default defineConfig({
       title: 'Speedy Git',
       logo: { src: './src/assets/logo.png', alt: '' },
       favicon: '/favicon.png',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/onlineeric/speedy-git-ext' }],
       // The picture that chat apps and social networks show with a link.
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/social.png` } },

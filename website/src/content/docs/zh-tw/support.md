@@ -10,7 +10,7 @@ description: 在哪裡尋求 Speedy Git 的協助，以及常見問題的解答�
 請提供以下資料，讓問題更快找到原因：
 
 - Speedy Git 的版本。它顯示在工具列 **Help**（說明）對話框的底部。
-- 你的編輯器及其版本，例如 VS Code 或 Cursor。
+- 你的編輯器及其版本，例如 VS Code 或 Grok Build (Cursor)。
 - 你的作業系統。
 - 重現問題的步驟。
 
