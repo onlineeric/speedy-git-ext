@@ -1,18 +1,8 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
-import { fileURLToPath } from 'node:url';
-
-// The style prototypes: `STYLE=lane|bolt|log pnpm dev`. Remove this once Eric has chosen one.
-const style = process.env.STYLE ?? 'lane';
-
-// Chapter names from specs/create-user-menu.md, to judge a full sidebar. Not written yet.
-const planned = (...labels) => labels.map((label) => ({ label, link: '/manual/getting-started/#install' }));
 
 export default defineConfig({
   site: 'https://speedygit.com',
-  vite: {
-    resolve: { alias: { '@style': fileURLToPath(new URL(`./src/prototypes/${style}`, import.meta.url)) } },
-  },
   integrations: [
     starlight({
       title: 'Speedy Git',
@@ -30,14 +20,12 @@ export default defineConfig({
         {
           label: 'Manual',
           translations: { 'zh-TW': '使用手冊', ja: 'マニュアル' },
-          items: [
-            'manual/getting-started',
-            ...planned('Toolbar', 'Commit details', 'Search and filter', 'Compare', 'Branches', 'Tags', 'Edit history', 'Worktrees'),
-          ],
+          items: ['manual/getting-started', 'manual/toolbar', 'manual/commit-details'],
         },
       ],
-      customCss: [`./src/prototypes/${style}/theme.css`],
+      customCss: ['./src/styles/theme.css'],
       components: {
+        Footer: './src/components/Footer.astro',
         Header: './src/components/Header.astro',
         Hero: './src/components/Hero.astro',
         MobileMenuFooter: './src/components/SiteMenu.astro',

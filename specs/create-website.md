@@ -6,8 +6,9 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 
 ## Resume here
 
-**Next action:** wait for Eric to choose one of the three styles under [Prototypes](#prototypes). Then write its
-colours, type and spacing into this file, clean up as listed there, and do phase 3: the first draft.
+**Next action:** wait for Eric's review of the first draft (phase 3): the home page in three languages, the
+changelog, support, privacy and 404 pages, and the manual chapters Toolbar and Commit details. Apply his comments, then
+do phase 4.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
 another branch, and do not merge it into `dev` until Eric asks.
@@ -52,7 +53,7 @@ Agreed with Eric:
 | Framework | Astro + Starlight |
 | Hosting | Cloudflare Workers, in the account that already holds the domain |
 | Page layout | Follow [Biome](https://biomejs.dev/) for both the home page and the manual |
-| Look and feel | Our own, not a copy of Biome. Modern and in line with popular developer tools. Chosen later from prototypes |
+| Look and feel | Our own: modern and clean, easy to maintain and extend, and not reminiscent of a popular product. See [Chosen style](#chosen-style-lane) |
 | Theme | Light and dark, with a selector |
 | Languages | English, Traditional Chinese and Japanese, with a selector |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
@@ -107,15 +108,14 @@ notes, and previous and next links.
 
 | Page | Content |
 | --- | --- |
-| Changelog | Generated from `CHANGELOG.md`, so there is one source |
+| Changelog | The current major version, generated from `CHANGELOG.md` by `src/releases.ts`. It leaves out the Credits sections, which name people, and Internal |
 | Support | GitHub Issues, common problems |
 | Privacy | The telemetry section of `README.md`, and a short statement about Cloudflare's visitor statistics |
 | 404 | A link back to the home page and the manual |
 
 ### Look and feel
 
-The style is open. In phase 2, make two or three prototypes of the home page and one manual page, each in
-light and dark, and let Eric choose.
+These references guided the prototypes:
 
 | Reference | Take from it |
 | --- | --- |
@@ -129,23 +129,23 @@ Our own material to build on: the icon's red branch, green branch and yellow lig
 lanes of the commit graph. Yellow text on white is hard to read, so use yellow for fills and accents. Write
 our own text and draw our own graphics; never copy another site's code, words or pictures.
 
-### Prototypes
+### Chosen style: Lane
 
-Eric asked for a modern and clean look that is easy to maintain and extend, and that does not remind visitors
-of a popular product. Each prototype has a home page and styles the sample manual page.
+Eric chose this from three prototypes on 27 December 2026. The page is a commit graph: a red main line runs down the
+home page, and each feature is a coloured branch that merges back. In the manual, the chapters are commits on the
+same line, and the current chapter is its HEAD.
 
-| `STYLE` | Idea | Colour and type |
-| --- | --- | --- |
-| `lane` | The page is a commit graph: a main line runs down it, and each feature is a branch that merges back. The manual's chapters are commits on the same line | Graph lane colours on neutral grounds, Onest |
-| `bolt` | The icon's bolt: large flat fields, slanted cuts and very bold titles | Yellow, Schibsted Grotesk |
-| `log` | Features are rows that open like commits in the extension | Pine green, Red Hat Text |
+| Part | Rule |
+| --- | --- |
+| Colours | Neutral grounds, `#ffffff` and `#141818`. Red (`--main`) is only for the main line, links and the current chapter |
+| Lane colours | One per feature on the home page: green `#2f9e44`, yellow `#f2b705`, blue `#2196f3`, purple `#9c36b5` |
+| Type | Onest for everything, weight 600 for headings. Home title 2.6 to 5 rem, section titles 1.6 to 2.25 rem |
+| Buttons | Black on white or white on black, fully rounded. One per group; other links are underlined |
+| Pictures | 10 px corners and a thin border. The home page has light and dark versions, the manual only dark |
+| Spacing | Home sections 3.5 to 7 rem apart, at most 74 rem wide. Manual text at most 46 rem wide |
 
-To see one, run `STYLE=bolt pnpm dev` in `website/` (`lane` is the default). All three share their words,
-pictures and links through `website/src/prototypes/content.ts`, so a new feature is one entry there. The
-pictures come from `./tools/manual/shoot.sh home`.
-
-After the choice: move the chosen folder out of `src/prototypes/`, delete the other two, their font packages,
-the `STYLE` switch and the `planned` sidebar entries in `astro.config.mjs`.
+Everything is in `website/src/styles/`: `theme.css` for every page and `home.css` for the home page. To add a
+feature to the home page, edit `website/src/home.ts`; give a fifth feature its own lane colour in `home.css`.
 
 ## Version selector
 
@@ -248,9 +248,9 @@ Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show
 
 | Phase | Work | Done when | Status |
 | --- | --- | --- | --- |
-| 1. Skeleton | Create `website/`, the header with all four controls (search, theme, language, version), a plain home page and one sample manual page. Move the manual's text and pictures into the website | The site builds, all three languages and both themes switch, `shoot.sh smoke` writes to the new folder, and the extension package contains no website files | review |
-| 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | review |
-| 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | todo |
+| 1. Skeleton | Create `website/`, the header with all four controls (search, theme, language, version), a plain home page and one sample manual page. Move the manual's text and pictures into the website | The site builds, all three languages and both themes switch, `shoot.sh smoke` writes to the new folder, and the extension package contains no website files | done |
+| 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | done |
+| 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | review |
 | 4. First launch | Finish the home page, changelog, support and privacy pages, then deploy by hand. Show only languages that have a translated home page in the selector | `speedygit.com` answers 200 over HTTPS without a redirect, and no page or picture shows personal information | todo |
 | 5. Full manual | Write the remaining chapters in the order set in `specs/create-user-menu.md` | Every chapter there is `done` | todo |
 | 6. Translations | Translate the home page, then the manual chapter by chapter: first Traditional Chinese, then Japanese | Both languages are complete | todo |
@@ -270,6 +270,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-27: Eric chose Lane. Built the first draft of the whole site, with the Toolbar and Commit details chapters.
 - 2026-12-27: Built three style prototypes for phase 2 and took the home page's pictures from the demo. The
   Chinese and Japanese home pages stay plain until a style is chosen.
 - 2026-12-25: Built the phase 1 skeleton. The home page is plain, `getting-started` is a sample page, and the

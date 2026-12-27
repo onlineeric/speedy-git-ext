@@ -1,0 +1,165 @@
+/**
+ * The home page's words, pictures and links. To add a feature, add its pictures and place to `features`
+ * and its words to every language in `texts`.
+ */
+import type { ImageMetadata } from 'astro';
+import compareDark from './assets/manual/home/compare-dark.png';
+import compareLight from './assets/manual/home/compare-light.png';
+import graphDark from './assets/manual/home/graph-dark.png';
+import graphLight from './assets/manual/home/graph-light.png';
+import historyDark from './assets/manual/home/history-menu-dark.png';
+import historyLight from './assets/manual/home/history-menu-light.png';
+import searchDark from './assets/manual/home/search-dark.png';
+import searchLight from './assets/manual/home/search-light.png';
+import worktreesDark from './assets/manual/home/worktrees-dark.png';
+import worktreesLight from './assets/manual/home/worktrees-light.png';
+
+export const links = {
+  marketplace: 'https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext',
+  openVsx: 'https://open-vsx.org/extension/onlineeric/speedy-git-ext',
+  repository: 'https://github.com/onlineeric/speedy-git-ext',
+};
+
+export const heroImage = { light: graphLight, dark: graphDark };
+
+/** In page order. `chapter` is the feature's manual page; leave it out until that page exists. */
+export const features: { id: FeatureId; image: { light: ImageMetadata; dark: ImageMetadata }; chapter?: string }[] = [
+  { id: 'search', image: { light: searchLight, dark: searchDark } },
+  { id: 'compare', image: { light: compareLight, dark: compareDark } },
+  { id: 'history', image: { light: historyLight, dark: historyDark } },
+  { id: 'worktrees', image: { light: worktreesLight, dark: worktreesDark } },
+];
+
+type FeatureId = 'search' | 'compare' | 'history' | 'worktrees';
+
+interface HomeText {
+  /** `\n` sets the line break where the browser would split a word. */
+  title: string;
+  summary: string;
+  imageAlt: string;
+  installVsCode: string;
+  installCursor: string;
+  readManual: string;
+  readChapter: string;
+  /** Text before and after the keyboard shortcut. */
+  open: [string, string];
+  highlights: { title: string; text: string }[];
+  features: Record<FeatureId, { title: string; text: string; imageAlt: string }>;
+}
+
+const en: HomeText = {
+  title: 'See your whole Git history, fast',
+  summary: 'A Git graph, history editor and worktree manager for VS Code and Cursor.',
+  imageAlt: 'The Speedy Git graph of a sample repository',
+  installVsCode: 'Install for VS Code',
+  installCursor: 'Install for Cursor',
+  readManual: 'Read the manual',
+  readChapter: 'Read about it in the manual',
+  open: ['Install it and press ', ''],
+  highlights: [
+    { title: 'Fast on large repositories', text: 'Only the rows you see are drawn, and commits load in batches, so long histories stay responsive.' },
+    { title: 'See the command first', text: 'The main dialogs show the exact Git command before you run it.' },
+    { title: 'One branch, one folder', text: 'Create, open and remove worktrees without switching your main checkout.' },
+  ],
+  features: {
+    search: {
+      title: 'Search and filter',
+      text: 'Search messages, hashes, authors, branches and tags. Then narrow the graph by branch, author or commit date.',
+      imageAlt: 'Searching commits',
+    },
+    compare: {
+      title: 'Compare',
+      text: 'Pick any two commits, branches or tags, or your working tree, and see what changed between them.',
+      imageAlt: 'Comparing a tag with a branch',
+    },
+    history: {
+      title: 'Edit history',
+      text: 'Rebase, amend, fixup, cherry-pick, revert, reset or drop a commit from its right-click menu.',
+      imageAlt: 'The right-click menu of a commit',
+    },
+    worktrees: {
+      title: 'Worktrees',
+      text: 'Work on several branches at the same time, each in its own folder and editor window.',
+      imageAlt: 'The list of worktrees',
+    },
+  },
+};
+
+const zhTw: HomeText = {
+  title: '快速看清\n整個 Git 歷史',
+  summary: '適用於 VS Code 與 Cursor 的 Git 圖形、歷史編輯與 worktree 管理工具。',
+  imageAlt: '範例儲存庫的 Speedy Git 圖形',
+  installVsCode: '安裝到 VS Code',
+  installCursor: '安裝到 Cursor',
+  readManual: '閱讀使用手冊',
+  readChapter: '在使用手冊中了解更多',
+  open: ['安裝後按下 ', ''],
+  highlights: [
+    { title: '大型儲存庫也流暢', text: '只繪製畫面上看得到的列，commit 分批載入，歷史再長也能順暢操作。' },
+    { title: '先看指令再執行', text: '主要的對話框會先顯示即將執行的 Git 指令。' },
+    { title: '一個分支，一個資料夾', text: '建立、開啟和移除 worktree，不必切換主要的工作目錄。' },
+  ],
+  features: {
+    search: {
+      title: '搜尋與篩選',
+      text: '搜尋訊息、hash、作者、分支和標籤，再依分支、作者或 commit 日期縮小範圍。',
+      imageAlt: '搜尋 commit',
+    },
+    compare: {
+      title: '比較',
+      text: '任選兩個 commit、分支或標籤，或是目前的工作目錄，查看兩者之間的變更。',
+      imageAlt: '比較標籤與分支',
+    },
+    history: {
+      title: '編輯歷史',
+      text: '在 commit 的右鍵選單中 rebase、amend、fixup、cherry-pick、revert、reset 或 drop。',
+      imageAlt: 'commit 的右鍵選單',
+    },
+    worktrees: {
+      title: 'Worktree',
+      text: '同時處理多個分支，每個分支都有自己的資料夾和編輯器視窗。',
+      imageAlt: 'worktree 清單',
+    },
+  },
+};
+
+const ja: HomeText = {
+  title: 'Git の履歴全体を、すばやく見渡す',
+  summary: 'VS Code と Cursor のための Git グラフ、履歴編集、worktree 管理ツール。',
+  imageAlt: 'サンプルリポジトリの Speedy Git グラフ',
+  installVsCode: 'VS Code にインストール',
+  installCursor: 'Cursor にインストール',
+  readManual: 'マニュアルを読む',
+  readChapter: 'マニュアルで詳しく見る',
+  open: ['インストールしたら ', ' を押すだけ'],
+  highlights: [
+    { title: '大きなリポジトリでも高速', text: '表示中の行だけを描画し、コミットを分割して読み込むため、長い履歴でも快適に操作できます。' },
+    { title: '実行前にコマンドを確認', text: '主なダイアログでは、実行される Git コマンドを事前に確認できます。' },
+    { title: 'ブランチごとに一つのフォルダー', text: 'メインの作業ツリーを切り替えずに、worktree を作成、表示、削除できます。' },
+  ],
+  features: {
+    search: {
+      title: '検索とフィルター',
+      text: 'メッセージ、ハッシュ、作者、ブランチ、タグを検索し、ブランチ、作者、コミット日で絞り込めます。',
+      imageAlt: 'コミットの検索',
+    },
+    compare: {
+      title: '比較',
+      text: '二つのコミット、ブランチ、タグ、または作業ツリーを選んで、その間の変更を確認できます。',
+      imageAlt: 'タグとブランチの比較',
+    },
+    history: {
+      title: '履歴の編集',
+      text: 'コミットの右クリックメニューから rebase、amend、fixup、cherry-pick、revert、reset、drop を実行できます。',
+      imageAlt: 'コミットの右クリックメニュー',
+    },
+    worktrees: {
+      title: 'Worktree',
+      text: '複数のブランチを、それぞれ専用のフォルダーとエディターウィンドウで同時に作業できます。',
+      imageAlt: 'worktree の一覧',
+    },
+  },
+};
+
+/** By page language, as in `astro.config.mjs`. */
+export const texts: Record<string, HomeText> = { en, 'zh-TW': zhTw, ja };

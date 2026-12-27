@@ -1,43 +1,28 @@
-@import '@fontsource-variable/onest';
-@import '../base.css';
-
+/* The home page. It fills the window; every other page uses Starlight's layout. */
 :root {
-  --sl-font: 'Onest Variable';
-  --main: #f04438;
-  --focus: #2196f3;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eceeee;
-  --sl-color-gray-2: #c4c9c9;
-  --sl-color-gray-3: #969d9d;
-  --sl-color-gray-4: #555c5c;
-  --sl-color-gray-5: #333939;
-  --sl-color-gray-6: #202525;
-  --sl-color-black: #141818;
-  --sl-color-accent-low: #46181a;
-  --sl-color-accent: #c92a2a;
-  --sl-color-accent-high: #ff9b92;
-  --sl-color-bg-nav: var(--sl-color-black);
-  --sl-color-bg-sidebar: var(--sl-color-black);
+  --wrap: 74rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
 }
 
-:root[data-theme='light'] {
-  --main: #e03131;
-  --sl-color-white: #141818;
-  --sl-color-gray-1: #202525;
-  --sl-color-gray-2: #394040;
-  --sl-color-gray-3: #596161;
-  --sl-color-gray-4: #8a9292;
-  --sl-color-gray-5: #cdd2d2;
-  --sl-color-gray-6: #e9ecec;
-  --sl-color-gray-7: #f5f7f7;
-  --sl-color-black: #ffffff;
-  --sl-color-accent-low: #ffe3e0;
-  --sl-color-accent: #c92a2a;
-  --sl-color-accent-high: #8f1d1d;
-  --sl-color-bg-nav: #ffffff;
+:root:has(.home) {
+  --sl-content-width: 100%;
+  --sl-content-pad-x: 0rem;
 }
 
-.site-title { color: var(--sl-color-white); }
+:root:has(.home) .content-panel { padding: 0; border: 0; }
+:root:has(.home) .main-pane > main > footer, :root:has(.home) footer.sl-flex { display: none; }
+:root:has(.home) main { padding: 0; }
+:root:has(.home) .sl-markdown-content > * + * { margin-top: 0; }
+
+.home { overflow-x: clip; line-height: 1.6; }
+.home :is(h1, h2, h3, p, ul, ol, figure) { margin: 0; }
+.home h1 { text-wrap: balance; white-space: pre-line; }
+.home a { text-underline-offset: 0.2em; }
+.home .shot { width: 100%; height: auto; margin: 0; }
+.home .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.home .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.home .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.home .button { padding-inline: 1.4rem; text-decoration: none; font-weight: 600; }
 
 /* Home: --x is the main line's centre, --indent where the content starts. */
 .home { --x: max(var(--gutter), (100vw - var(--wrap)) / 2 + 1rem); --indent: calc(var(--x) + clamp(2rem, 6vw, 6rem)); }
@@ -69,16 +54,11 @@
 .home kbd { font: inherit; border: 2px solid currentColor; border-radius: 8px; padding: 0 0.3em; white-space: nowrap; }
 @media (max-width: 50rem) { .home .branch { grid-template-columns: minmax(0, 1fr); } }
 
-/* Manual: the chapter list is the same line, and the current chapter is its HEAD. */
-.sidebar-content ul ul { position: relative; margin-inline-start: 0.6rem; border-inline-start: 3px solid var(--main); padding-inline-start: 0; }
-.sidebar-content ul ul li { border: 0; margin: 0; padding: 0; }
-.sidebar-content ul ul a { position: relative; padding: 0.35rem 0.5rem 0.35rem 1.4rem; }
-.sidebar-content ul ul a::before { content: ''; position: absolute; left: -8px; top: 50%; translate: 0 -50%; width: 13px; height: 13px; border-radius: 50%; background: var(--sl-color-bg-sidebar); border: 3px solid var(--main); }
-.sidebar-content ul ul a[aria-current='page'], .sidebar-content ul ul a[aria-current='page']:hover { background: none; color: var(--sl-color-white); font-weight: 600; }
-.sidebar-content ul ul a[aria-current='page']::before { background: var(--main); box-shadow: 0 0 0 4px var(--sl-color-bg-sidebar), 0 0 0 6px var(--main); }
-:root:not(:has(.home)) h1 { letter-spacing: -0.025em; }
-.sl-markdown-content img { border-radius: 10px; border: 1px solid var(--sl-color-gray-5); }
-.starlight-aside { border: 0; border-radius: 10px; }
+/* Wide pictures lose their right side, not their size, where there is little room. */
+.home :is(.branch, .feature) .shot { aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; }
+@media (max-width: 50rem) {
+  .home .shot { aspect-ratio: 1; object-fit: cover; object-position: left top; }
+}
 
 @media (max-width: 50rem) {
   .home { --x: 1.6rem; --indent: 4rem; --gutter: 1rem; }

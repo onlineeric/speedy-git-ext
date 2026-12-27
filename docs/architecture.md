@@ -551,15 +551,19 @@ website/                          # speedygit.com (Astro + Starlight); never pac
     ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
     ├── components/
     │   ├── Header.astro          # Replaces Starlight's header; one row when wide, a menu when narrow
+    │   ├── Home.astro            # The home page, drawn as a commit graph
+    │   ├── ThemeImage.astro      # A picture with a light and a dark version
+    │   ├── Releases.astro        # The changelog page's list of releases
+    │   ├── Footer.astro, SiteFooter.astro # Starlight's footer plus our support, changelog, privacy and license links
     │   ├── Hero.astro            # Leaves out Starlight's hero on a home page that draws its own title
     │   ├── HeaderLinks.astro     # Features, Manual, Changelog, in the current language
     │   ├── Selectors.astro       # GitHub link, then the theme, language and version selectors
     │   ├── SiteMenu.astro        # Links and selectors for the narrow menus (also Starlight's MobileMenuFooter)
     │   └── VersionSelect.astro   # One entry per major version; replaced by starlight-versions at version 6
-    ├── prototypes/               # Temporary: three styles to choose from, picked by the STYLE variable at build time
-    │   ├── content.ts            # Home page words, pictures and links, shared by every style
-    │   ├── ThemeImage.astro, Footer.astro, base.css  # Shared parts
-    │   └── lane/, bolt/, log/    # One Home.astro and theme.css per style
+    ├── home.ts                  # The home page's words (per language), pictures and links; add a feature here
+    ├── homePath.ts              # Home address of the current language
+    ├── releases.ts              # Content loader: the current major version's releases from CHANGELOG.md
+    ├── styles/                  # theme.css (colours, type, every page) and home.css (home page only)
     ├── content/i18n/             # `site.*` strings per language
     ├── content/docs/             # Pages: English at the root, translations in zh-tw/ and ja/
     │   └── manual/               # Manual chapters

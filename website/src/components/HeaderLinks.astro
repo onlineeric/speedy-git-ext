@@ -1,6 +1,7 @@
 ---
-// The home page of the current language: `/`, `/zh-tw/` or `/ja/`.
-const home = Astro.locals.starlightRoute.siteTitleHref;
+import { homePath } from '../homePath';
+
+const home = homePath(Astro.locals.starlightRoute);
 
 const links = [
   { label: Astro.locals.t('site.features'), href: `${home}#features` },

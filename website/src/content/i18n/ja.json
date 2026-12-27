@@ -4,5 +4,10 @@
   "site.changelog": "変更履歴",
   "site.links": "サイト",
   "site.version": "バージョンの選択",
-  "site.latest": "最新"
+  "site.latest": "最新",
+  "site.support": "サポート",
+  "site.privacy": "プライバシー",
+  "site.license": "ライセンス",
+  "site.openSource": "Speedy Git は無料のオープンソースソフトウェアです。",
+  "site.footer": "フッター"
 }
