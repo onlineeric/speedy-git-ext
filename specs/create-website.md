@@ -286,6 +286,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Eric decided that the website deployment raises the version to 6; details follow later. The extension issues found while
+  writing the manual are in [`v6.0.1-ext-issues.md`](v6.0.1-ext-issues.md), to be fixed after the deployment.
 - 2026-12-28: Completed the manual: 46 chapters in three languages.
 - 2026-12-28: Eric's inspection: "On this page" was too wide. It is now 14 rem, and the text uses the rest.
 - 2026-12-27: Completed every page except the manual in all three languages, the picture for shared links, and a first
