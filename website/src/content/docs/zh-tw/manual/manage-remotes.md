@@ -38,4 +38,4 @@ Speedy Git 會立即從新的 remote fetch（擷取），它的 branch（分支�
 
 ## 會使用哪一個 remote？
 
-大多數對話框可讓你選擇，並預設為 `origin`。如果沒有 `origin`，則預設為按字母順序的第一個。
+[Push Branch](/zh-tw/manual/push/)（推送分支）可讓你選擇，並預設為 `origin`。[tag](/zh-tw/manual/tags/)（標籤）的指令，以及從 local 標記進行的 [fast-forward](/zh-tw/manual/fast-forward/)（快轉），一律使用 `origin`。如果沒有 `origin`，則使用按字母順序的第一個。[Pull Branch](/zh-tw/manual/pull/)（拉取分支）使用該 branch 的 upstream（上游）。

@@ -16,7 +16,9 @@ Pushing sends the commits of a branch to a remote, so that other people can get 
 ![Push Branch in the menu of a branch](../../../assets/manual/push/menu.png)
 
 Leave **--set-upstream / -u** checked. It connects your branch to the one on the remote, and [Pull](/manual/pull/) needs that
-connection.
+connection. Clear it when you push to a second remote, but want to keep pulling from the first.
+
+Speedy Git runs the command shown at the bottom of the dialog, such as `git push -u origin main`.
 
 After the push, your branch and the remote branch share one badge.
 
@@ -24,8 +26,8 @@ After the push, your branch and the remote branch share one badge.
 
 ## If the push is rejected
 
-Git refuses a push when the remote has commits that your branch does not have. [Fetch](/manual/fetch/) to see them, bring them into your
-branch with [Pull](/manual/pull/), and push again.
+Git refuses a push when the remote has commits that your branch does not have. [Fetch](/manual/fetch/) to see them, check out your branch,
+[pull](/manual/pull/) and push again.
 
 If you see this right after you amended, rebased or dropped commits that were already pushed, you need a force push.
 
@@ -47,6 +49,7 @@ commits from other people, bring them into your branch first. Speedy Git fetches
 from replacing commits that the graph already shows.
 :::
 
-If the remote branch moved while the dialog was open, Speedy Git does not force push and tells you.
+If a fetch moves the remote branch in the graph while the dialog is open, Speedy Git does not force push and tells you. With
+**--force**, commits that have not been fetched yet are overwritten without a warning.
 
 To push a tag, see [Tags](/manual/tags/). To delete a branch on a remote, see [Branches](/manual/branches/).

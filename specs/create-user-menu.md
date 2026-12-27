@@ -191,9 +191,9 @@ A source without a path is a component in `webview-ui/src/components/`.
 | 4. Work with changes | 6 | 6 | 0 | 0 |
 | 5. Worktrees | 4 | 4 | 0 | 0 |
 | 6. Edit history | 10 | 10 | 0 | 0 |
-| 7. Remotes | 5 | 0 | 5 | 0 |
+| 7. Remotes | 5 | 5 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **35** | **5** | **0** |
+| **Total** | **46** | **40** | **0** | **0** |
 
 #### 1. Get started
 
@@ -264,11 +264,11 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 7.1 | Fetch | `fetch` | The Fetch button and background fetch | `ControlBar`, `src/services/BackgroundFetchService.ts` | review |
-| 7.2 | Pull | `pull` | Pull the current branch | `BranchContextMenu` | review |
-| 7.3 | Push | `push` | Push a branch, force push | `PushDialog` | review |
-| 7.4 | Fast-forward local branch from remote | `fast-forward` | Update a local branch without checking it out | `BranchContextMenu` | review |
-| 7.5 | Manage remotes | `manage-remotes` | Add, edit and remove remotes | `RemoteManagementDialog` | review |
+| 7.1 | Fetch | `fetch` | The Fetch button and background fetch | `ControlBar`, `src/services/BackgroundFetchService.ts` | done |
+| 7.2 | Pull | `pull` | Pull the current branch | `BranchContextMenu` | done |
+| 7.3 | Push | `push` | Push a branch, force push | `PushDialog` | done |
+| 7.4 | Fast-forward local branch from remote | `fast-forward` | Update a local branch without checking it out | `BranchContextMenu` | done |
+| 7.5 | Manage remotes | `manage-remotes` | Add, edit and remove remotes | `RemoteManagementDialog` | done |
 
 #### 8. Customize and reference
 

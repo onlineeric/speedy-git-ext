@@ -3,8 +3,11 @@ import { carol, david } from '../../demo/people.mjs';
 
 export const editor = { width: 1240, height: 860 };
 
+/** `main` has nothing of its own, so it is only behind. */
 export function prepare(repo) {
-  repo.git('stash', 'push', '--include-untracked', '--message', 'Unfinished work');
+  repo.git('reset', '--quiet', '--hard', 'origin/main');
+  repo.git('clean', '--quiet', '-fd');
+  repo.git('stash', 'clear');
   repo.commitToRemote('main', [
     { by: carol, hoursAgo: 2, message: 'Show sale prices in the cart' },
     { by: david, hoursAgo: 1, message: 'Fix cart badge on small screens' },

@@ -38,4 +38,4 @@ Speedy Git は新しいリモートからすぐにフェッチ（fetch）し、�
 
 ## どのリモートが使われるか
 
-ほとんどのダイアログではリモートを選べ、最初は `origin` が選ばれています。`origin` がない場合は、アルファベット順で最初のものが選ばれています。
+[Push Branch](/ja/manual/push/)（ブランチをプッシュ）ではリモートを選べ、最初は `origin` が選ばれています。[タグ（tag）](/ja/manual/tags/)のコマンドと、ローカルブランチのバッジからの[早送り（fast-forward）](/ja/manual/fast-forward/)は、常に `origin` を使います。`origin` がない場合は、アルファベット順で最初のものが使われます。[Pull Branch](/ja/manual/pull/)（ブランチをプル）は、ブランチの上流（upstream）を使います。

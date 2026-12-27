@@ -42,4 +42,6 @@ that remote. The server itself is not touched.
 
 ## Which remote is used?
 
-Most dialogs let you choose, and start with `origin`. If there is no `origin`, they start with the first name in the alphabet.
+[Push Branch](/manual/push/) lets you choose, and starts with `origin`. The [tag](/manual/tags/) commands, and
+[fast-forwarding](/manual/fast-forward/) from a local badge, always use `origin`. If there is no `origin`, the first name in the alphabet
+takes its place. [Pull Branch](/manual/pull/) uses the branch's upstream.

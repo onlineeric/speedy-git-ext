@@ -13,7 +13,8 @@ your current branch and your files stay as they are.
 
 ![The command in the menu of release/1.1](../../../assets/manual/fast-forward/menu.png)
 
-Speedy Git gets the newest commits from the remote first, so you do not need to fetch.
+Speedy Git runs `git fetch origin release/1.1:release/1.1`. This gets the newest commits from the remote, also those that the graph does
+not show yet.
 
 ![release/1.1 is now on the same commit as origin/release/1.1](../../../assets/manual/fast-forward/after.png)
 
@@ -22,8 +23,8 @@ Speedy Git gets the newest commits from the remote first, so you do not need to 
 | Where you right-click | What the command does |
 | --- | --- |
 | A remote branch that you do not have locally | Creates the local branch and connects it to the remote one, without checking it out |
-| The remote branch of the branch you have checked out | Offers a [pull](/manual/pull/) instead, because your files must change too |
-| A branch that is on the same commit as its remote branch | The command is not in the menu. There is nothing to do |
+| The remote branch of the branch you have checked out | Does a [pull](/manual/pull/) instead, because your files must change too. The button in the dialog is **Pull** |
+| A branch that is on the same commit as its remote branch | The command is not in the menu. If you expect new commits, [fetch](/manual/fetch/) first |
 
 A local badge uses the `origin` remote if there is one. For another remote, right-click the badge of the remote branch.
 

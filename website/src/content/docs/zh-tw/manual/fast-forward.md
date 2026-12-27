@@ -12,7 +12,7 @@ description: 不需 checkout，即可讓 local branch 與它的 remote branch �
 
 ![release/1.1 選單中的指令](../../../../assets/manual/fast-forward/menu.png)
 
-Speedy Git 會先從 remote 取得最新的 commit，因此不需要先 fetch（擷取）。
+Speedy Git 會執行 `git fetch origin release/1.1:release/1.1`。這會從 remote 取得最新的 commit，包括圖形中尚未顯示的。
 
 ![release/1.1 現在與 origin/release/1.1 位於同一個 commit](../../../../assets/manual/fast-forward/after.png)
 
@@ -21,8 +21,8 @@ Speedy Git 會先從 remote 取得最新的 commit，因此不需要先 fetch（
 | 按右鍵的位置 | 指令的作用 |
 | --- | --- |
 | 你沒有對應 local branch 的 remote branch | 建立 local branch 並與 remote branch 相連，但不會 checkout（簽出） |
-| 目前已 checkout 的 branch 的 remote branch | 改為提供 [pull](/zh-tw/manual/pull/)（拉取），因為你的檔案也必須改變 |
-| 與 remote branch 位於同一個 commit 的 branch | 選單中沒有這個指令，因為不需要任何動作 |
+| 目前已 checkout 的 branch 的 remote branch | 改為執行 [pull](/zh-tw/manual/pull/)（拉取），因為你的檔案也必須改變。對話框的按鈕會是 **Pull** |
+| 與 remote branch 位於同一個 commit 的 branch | 選單中沒有這個指令。如果你預期有新的 commit，請先 [fetch](/zh-tw/manual/fetch/)（擷取） |
 
 使用 local 標記時，如果有 `origin` 就會使用它。如要使用其他 remote，請在 remote branch 的標記上按右鍵。
 

@@ -23,7 +23,8 @@ Speedy Git also fetches quietly when you:
 - switch to another repository,
 - come back to your editor from another program.
 
-This happens at most once a minute for each repository. It never asks for a password and shows no message if it fails. If new
+This happens at most once a minute for each repository. While it runs, the arrow of the **Fetch** button moves
+and you cannot click it. It never asks for a password and shows no message if it fails. If new
 commits are missing, click **Fetch** to see the reason.
 
 ## Read the result
