@@ -38,8 +38,7 @@ editor. Either one stops all collection at once.
 | GitHub | To find author pictures, if `origin` is on github.com | The repository's name and the hash of a commit by that author |
 | Gravatar | To find author pictures that GitHub does not provide | An MD5 hash of the author's email address |
 
-Set `speedyGit.avatars.enabled` to off to show no pictures in the graph. The commit details panel and the author
-filter can still ask Gravatar for a picture.
+Set `speedyGit.avatars.enabled` to off to show no pictures. Speedy Git then does not ask GitHub or Gravatar for them.
 
 Signing in to GitHub is optional. Speedy Git uses it only to find author pictures.
 

@@ -7,11 +7,12 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** wait. The [table of contents](#chapters) is agreed, but Eric has not asked to start the remaining
-chapters, and has not yet commented on `toolbar` and `commit-details`. When he says go: first move the screenshots to
-`test-repo` (see [Screenshot repository](#screenshot-repository)), then split the sidebar into the eight groups.
+**Next action:** wait. Eric is answering the last [open questions](#open-questions), and will then say how many chapters
+to complete before he inspects them. When he says go: first move the screenshots to `test-repo` (see
+[Screenshot repository](#screenshot-repository)), then split the sidebar into the eight groups, then translate
+`getting-started`, `toolbar` and `commit-details`.
 
-**Branch:** `feature/user-manual-env`, created from `dev`. Once it is merged, start from `dev`.
+**Branch:** `feature/user-manual-env`, rebased on `main` (5.27.2) on 27 December 2026. Do not merge it until Eric asks.
 
 To start a new chat at claude.ai/code, choose the `speedy-git-ext` repository and the branch above, then send:
 
@@ -38,12 +39,17 @@ Agreed with Eric:
 - The manual is Markdown, built feature by feature, and published as web pages with Starlight.
 - Screenshots come from the Docker demo environment, never from a personal machine or a real repository.
 - Start with a few prototype chapters and settle the style. Only then write the rest.
+- `toolbar` and `commit-details` are good. They are the standard for every other chapter.
+- Every chapter is written in English, Traditional Chinese and Japanese from the start, not translated at the end.
+- Eric says how many chapters to complete before each inspection. Stop there and show him.
+- The manual describes version 5.27.2.
+- `avatars` describes GitHub sign-in in words, without a picture.
 
-Working defaults, until Eric decides at the prototype review:
+Working defaults, until Eric says otherwise:
 
 | Question | Default |
 | --- | --- |
-| Manual language | English, matching the extension's UI and the main README |
+| Pictures in translated pages | The same English pictures, because the extension's UI is English only |
 | Theme | VS Code Dark Modern |
 | Picture area | The first overview shows the whole VS Code window; all others show only Speedy Git |
 | Demo content | `test-repo` and its submodules; see [Screenshot repository](#screenshot-repository) |
@@ -82,11 +88,13 @@ The generated `test-repo` has commits and branches only. Add these to the copy i
 
 | File | Purpose | Written by |
 | --- | --- | --- |
-| `website/src/content/docs/manual/<chapter>.md` | The manual text that users read | Agent, reviewed by Eric |
+| `website/src/content/docs/manual/<chapter>.md` | The English text | Agent, reviewed by Eric |
+| `website/src/content/docs/zh-tw/manual/<chapter>.md` | The Traditional Chinese text | Agent, reviewed by Eric |
+| `website/src/content/docs/ja/manual/<chapter>.md` | The Japanese text | Agent; see question 3 |
 | `tools/manual/shots/chapters/<chapter>.mjs` | Clicks through the extension and takes the pictures | Agent |
 | `website/src/assets/manual/<chapter>/*.png` | The pictures | `shoot.sh`, never by hand |
 
-All three files use the same `<chapter>` name. The website's sidebar is the table of contents: add each new
+All files use the same `<chapter>` name. The website's sidebar is the table of contents: add each new
 chapter to `sidebar` in `website/astro.config.mjs`. Start a chapter with front matter instead of a `#` heading,
 and link to pictures by fixed file name:
 
@@ -105,19 +113,21 @@ description: What every button in the Speedy Git toolbar does.
    source decides what exists, not the README and not memory.
 2. **Shoot.** Write the `.mjs`, run `./tools/manual/shoot.sh <chapter>`, and look at every picture.
 3. **Write.** Write the `.md`, using the exact labels shown in the UI.
-4. **Check.** Compare the text with the list, the source and the pictures. Every item is covered,
+4. **Translate.** Once the English text is right, write the Traditional Chinese and Japanese pages from it. Change all
+   three whenever one changes.
+5. **Check.** Compare the text with the list, the source and the pictures. Every item is covered,
    every label matches, and every picture link works.
-5. **Review.** Commit, push, set the chapter to `review`, and ask Eric to look.
-6. **Fix.** Apply his comments. Put a comment that affects other chapters under
+6. **Review.** Commit, push and set the chapter to `review`. Ask Eric to look when the agreed number is complete.
+7. **Fix.** Apply his comments. Put a comment that affects other chapters under
    [Style rules](#style-rules). Set the chapter to `done` when he approves it.
 
 If the manual work uncovers a bug in the extension, report it. Do not fix it in the same change.
 
 ## Style rules
 
-A first draft, to be corrected when Eric reviews `toolbar` and `commit-details`:
+Eric approved the style of `toolbar` and `commit-details` on 27 December 2026:
 
-- Use American spelling, as the extension does ("color"). `toolbar` still has "colour"; correct it.
+- Use American spelling, as the extension does ("color").
 - Use this order: purpose, picture, how to open it, steps, table of options, warnings, related chapters.
 - For an action that runs Git, show the command that the dialog previews.
 - Write for someone who knows basic Git but is new to Speedy Git.
@@ -130,20 +140,19 @@ A first draft, to be corrected when Eric reviews `toolbar` and `commit-details`:
 
 ## Open questions
 
-Asked on 27 December 2026. Until Eric answers, nothing here is decided.
+Until Eric answers, nothing here is decided. His earlier answers are under [Decisions](#decisions).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
-| 1 | Are the style, detail and pictures of `toolbar` and `commit-details` right? | Use them as the standard for all chapters |
-| 2 | Review after every chapter, or after every group? | After every group, and go on with the next group while Eric reviews |
-| 3 | Which extension version does the manual describe? | 5.27.2, after pull request 234 is merged and in this branch. It changes `commit-details`, `avatars` and the Privacy page |
-| 4 | How to show GitHub sign-in in `avatars`? | Describe it in words. A picture would need a real account |
+| 1 | How do translated pages show button and menu names? | Keep the English name in bold, as on screen, with a translation in brackets the first time: **Discard changes**（捨棄變更） |
+| 2 | Are Git terms translated? | Keep commit, branch, rebase, stash and worktree in English in the Chinese pages. Use the usual katakana words in the Japanese pages |
+| 3 | Who checks the Japanese text? | The agent checks it against the English page. Without a Japanese reader, state on the pages that English is the reference |
 
-Questions about the website are in [`create-website.md`](create-website.md#open-questions).
+The question about the changelog is in [`create-website.md`](create-website.md#open-questions).
 
 ## Plan and progress
 
-Status values: `todo`, `doing`, `review`, `done`.
+Status values: `todo`, `doing`, `review`, `done`. A chapter is `done` when Eric approves it in all three languages.
 
 ### Environment
 
@@ -152,7 +161,7 @@ Status values: `todo`, `doing`, `review`, `done`.
 | Demo environment, demo repositories and screenshot scripts in `tools/manual/` | Agent | done |
 | Publish the tools image to `ghcr.io` and make it public | Eric | done |
 | Create the cloud environment at claude.ai/code with the README's setup script | Eric | todo |
-| Merge `feature/user-manual-env` into `dev` | Eric | todo |
+| Merge `feature/user-manual-env` when the website is complete | Eric | todo |
 
 Published image: `ghcr.io/onlineeric/speedy-git-manual:3299df6fe8d7`. `start.sh` works out this tag from the
 image's build files, so publish again only after changing one of them.
@@ -169,22 +178,22 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | Group | Chapters | Done | In review | In progress |
 | --- | --- | --- | --- | --- |
-| 1. Get started | 4 | 0 | 1 | 1 |
+| 1. Get started | 4 | 0 | 0 | 2 |
 | 2. Choose what to show | 5 | 0 | 0 | 0 |
-| 3. Explore history | 6 | 0 | 1 | 0 |
+| 3. Explore history | 6 | 0 | 0 | 1 |
 | 4. Work with changes | 6 | 0 | 0 | 0 |
 | 5. Worktrees | 4 | 0 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **0** | **2** | **1** |
+| **Total** | **46** | **0** | **0** | **3** |
 
 #### 1. Get started
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1.1 | Getting started | `getting-started` | Install, the ways to open a graph, status bar button, shortcut | `package.json` (commands, menus, keybindings) | doing |
-| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | review |
+| 1.2 | Toolbar | `toolbar` | Every toolbar button, the narrow-window layout, showing and hiding labels | `ControlBar`, `ResponsiveToolbar`, `ToolbarIconButton` | doing: English approved, translations to write |
 | 1.3 | Right-click menus | `right-click-menus` | An index of every item in the commit, branch, tag, stash, uncommitted, author, date and toolbar menus, each linked to its chapter | `CommitContextMenu`, `BranchContextMenu`, `StashContextMenu`, `UncommittedContextMenu`, `useCommitMenuItems` | todo |
 | 1.4 | Help and News | `help-and-news` | Help dialog, badge legend, release notes | `HelpDialog`, `WhatsNewDialog`, `RefBadgeLegend` | todo |
 
@@ -203,7 +212,7 @@ A source without a path is a component in `webview-ui/src/components/`.
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
 | 3.1 | The graph | `graph` | Rows, lines, badges, columns, tooltip, Go to HEAD | `GraphContainer`, `CommitTableHeader`, `CommitTableRow`, `CommitTooltip`, `RefLabel` | todo |
-| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | review |
+| 3.2 | Commit details | `commit-details` | Commit information, files, list and tree view, diffs, the **Open File** button on a diff, parent and child links | `CommitDetailsPanel`, `FileChangeShared`, `FileChangesTreeView` | doing: English approved, translations to write |
 | 3.3 | Search | `search` | Search terms, quoted text, previous and next match | `SearchWidget` | todo |
 | 3.4 | Compare | `compare` | Base and Target, 2-dot and 3-dot, the working tree, comparing from menus | `CompareWidget`, `CompareMenuItems` | todo |
 | 3.5 | Signatures | `signatures` | The Signature column, GPG and SSH results and what they mean | `SignatureColumnCell`, `CommitDetailsPanel` | todo |
@@ -299,6 +308,8 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-27: Eric approved `toolbar` and `commit-details`, and asked for all three languages from the start. Rebased on
+  `main` (5.27.2) and corrected `commit-details` to match.
 - 2026-12-27: Listed the demo data each chapter needs and the open questions for Eric.
 - 2026-12-27: Agreed on the table of contents with Eric: 8 groups, 46 chapters. Screenshots will move to `test-repo`.
 - 2026-12-27: Drafted `toolbar` and `commit-details` for Eric's review.

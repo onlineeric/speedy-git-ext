@@ -22,13 +22,13 @@ opens the settings and help.
 
 Only one of the four panels is open at a time. Click its button again, or press `Esc`, to close it.
 
-A button's colour tells you about its panel:
+A button's color tells you about its panel:
 
 - **Blue:** the panel is open.
 - **Yellow:** the panel is closed, but still matters. **Filter** is yellow when a branch, author or date filter is on,
   **Compare** when you have picked something to compare, and **Worktrees** when this graph shows a linked worktree.
 
-The exact colours come from your editor's theme.
+The exact colors come from your editor's theme.
 
 ### Show only some branches
 

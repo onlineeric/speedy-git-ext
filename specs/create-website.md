@@ -6,11 +6,12 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 
 ## Resume here
 
-**Next action:** wait for Eric's review of the first draft (phase 3). The manual's table of contents is agreed and tracked
-in [`create-user-menu.md`](create-user-menu.md#chapters); do not start its remaining chapters until Eric asks.
+**Next action:** wait. Eric is answering the last [open questions](#open-questions), and will then say how much of the
+manual to complete before he inspects it. The chapters are tracked in
+[`create-user-menu.md`](create-user-menu.md#chapters). Do not plan or do any deployment work in this phase.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
-another branch, and do not merge it into `dev` until Eric asks.
+another branch, and do not merge it until Eric asks. It was rebased on `main` (5.27.2) on 27 December 2026.
 
 To start a new chat at claude.ai/code, choose the `speedy-git-ext` repository and the branch above, then send:
 
@@ -54,10 +55,10 @@ Agreed with Eric:
 | Page layout | Follow [Biome](https://biomejs.dev/) for both the home page and the manual |
 | Look and feel | Our own: modern and clean, easy to maintain and extend, and not reminiscent of a popular product. See [Chosen style](#chosen-style-lane) |
 | Theme | Light and dark, with a selector |
-| Languages | English, Traditional Chinese and Japanese, with a selector |
+| Languages | English, Traditional Chinese and Japanese, with a selector. All three are written from the start, page by page |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
 | Manual | Published as web pages on this site, still written in Markdown |
-| Deployment | Automatic through GitHub Actions when `main` changes, but only if the website version number changed. Built in the last stage, not now |
+| Deployment | Automatic through GitHub Actions when `main` changes, but only if the website version number changed. Its own phase, after Eric is happy with the website |
 | Statistics | Only what Cloudflare provides by itself. No analytics code in the website |
 
 Working defaults, until Eric says otherwise:
@@ -65,7 +66,7 @@ Working defaults, until Eric says otherwise:
 | Topic | Default |
 | --- | --- |
 | Main language | English, at the root address without a prefix |
-| Translations | Traditional Chinese under `/zh-tw/`, then Japanese under `/ja/`, after the English manual is stable |
+| Translations | Traditional Chinese under `/zh-tw/` and Japanese under `/ja/`, written by the agent as separate pages. No automatic translation |
 | Theme at first visit | Follow the visitor's system setting |
 | Screenshots | One English set shared by all languages, because the extension's interface is English |
 | Website version number | `version` in `website/package.json`, separate from the extension's version |
@@ -185,8 +186,8 @@ Starlight provides both selectors, so neither needs custom code.
 
 - **Language:** configure English as the `root` locale, `zh-tw` with `lang: 'zh-TW'`, and `ja` with
   `lang: 'ja'`. Starlight already translates its own labels into Chinese (Taiwan) and Japanese.
-- **Missing translations:** a page without a translation shows the English text with a notice. The site can
-  therefore launch in English and be translated page by page.
+- **Missing translations:** a page without a translation shows the English text with a notice. This is
+  only for pages still being written; the finished website has every page in all three languages.
 - **File names:** a translated page keeps the English file name, which is how Starlight links the two.
 - **Home page text:** build the home page as `index.mdx` with Starlight's `splash` template and custom
   components, once per language. It then uses the same header, selectors and search as the manual.
@@ -220,7 +221,7 @@ The configuration is `website/wrangler.jsonc`.
 
 - **Domain:** at launch, add `speedygit.com` as a custom domain and remove any temporary redirect to the
   Marketplace. Send `www.speedygit.com` to the root address.
-- **Deployment:** until automatic deployment is built in phase 7, Eric deploys by hand with Wrangler. Do not
+- **Deployment:** not planned yet; it is phase 5. Do not
   deploy or change DNS without his approval in that chat.
 - **Extension link:** the commit `dcf6b03` on `claude/project-thread-obramd` already sets `homepage` in
   `package.json`. It takes effect with the next extension release that contains it.
@@ -245,29 +246,26 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 
 | Part | State | Left to do |
 | --- | --- | --- |
-| Style, header, footer, selectors, search | Draft done | Eric's review |
+| Style, header, footer, selectors, search | Draft done | Eric's inspection |
 | Home page | Draft done in English, Traditional Chinese and Japanese | Link each feature to its chapter once it exists; take the pictures again from `test-repo` |
-| Changelog | Draft done, generated from `CHANGELOG.md` | Nothing |
-| Support | Draft done | Move the common problems to the `troubleshooting` chapter and link to it |
-| Privacy | Draft done | After pull request 234 is merged: remove the sentence about Gravatar in the details panel and author filter. At launch: match Cloudflare's settings |
-| 404 | Draft done | Nothing |
-| Manual | 2 of 46 chapters in review | See [`create-user-menu.md`](create-user-menu.md#chapters) |
+| Changelog | Draft done, generated from `CHANGELOG.md` in English | See the open question |
+| Support | English draft done | Translate. Move the common problems to the `troubleshooting` chapter and link to it |
+| Privacy | English draft done, matches 5.27.2 | Translate |
+| 404 | English draft done | Translate |
+| Manual | English approved for 2 of 46 chapters | See [`create-user-menu.md`](create-user-menu.md#chapters) |
 | Preview picture for shared links | Not started | One picture from the home page, set as `og:image` |
-| Accessibility and speed check | Not started | Keyboard, contrast and Lighthouse, before launch |
-| Hosting, domain, `www` redirect | Configuration written, never deployed | Needs Eric's Cloudflare account |
-| Automatic deployment | Not started | Phase 7; needs a Cloudflare API token from Eric |
+| Accessibility and speed check | Not started | Keyboard, contrast and Lighthouse, at the end of phase 4 |
+| Hosting, domain and automatic deployment | Not in this phase | Phase 5 |
 
 ## Open questions
 
-Asked on 27 December 2026. Until Eric answers, nothing here is decided.
+Until Eric answers, nothing here is decided. His earlier answers are under [Decisions](#decisions).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
-| 5 | Launch before the manual is complete? | Yes, after groups 1 to 3 of the manual. Show only finished chapters, and add the rest group by group |
-| 6 | Which languages show at launch? | English and Traditional Chinese. Hide Japanese until someone who reads it has checked it |
-| 7 | How does the first deployment happen? | Eric runs `wrangler login` and the deploy command on his computer; the steps will be written here before launch |
+| 4 | Is the changelog translated? | No. Translate the page's title and introduction, and keep the entries in English, because they come from `CHANGELOG.md` and grow with every release |
 
-Questions about the manual are in [`create-user-menu.md`](create-user-menu.md#open-questions).
+The questions about the manual are in [`create-user-menu.md`](create-user-menu.md#open-questions).
 
 ## Plan and progress
 
@@ -277,15 +275,10 @@ Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show
 | --- | --- | --- | --- |
 | 1. Skeleton | Create `website/`, the header with all four controls (search, theme, language, version), a plain home page and one sample manual page. Move the manual's text and pictures into the website | The site builds, all three languages and both themes switch, `shoot.sh smoke` writes to the new folder, and the extension package contains no website files | done |
 | 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | done |
-| 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | review |
-| 4. First launch | Finish the home page, changelog, support and privacy pages, then deploy by hand. Show only languages that have a translated home page in the selector | `speedygit.com` answers 200 over HTTPS without a redirect, and no page or picture shows personal information | todo |
-| 5. Full manual | Write the remaining chapters listed in `specs/create-user-menu.md` | Every chapter there is `done` | todo |
-| 6. Translations | Translate the home page, then the manual chapter by chapter: first Traditional Chinese, then Japanese | Both languages are complete | todo |
-| 7. Automatic deployment | Add a GitHub Actions workflow that runs when `main` changes and deploys only if the version in `website/package.json` changed. Eric adds the Cloudflare API token as a repository secret | A push without a version change deploys nothing, and one with a version change updates the site | todo |
-| 8. Verified publisher request | Eric sends it from the Marketplace publisher page. This depends on the date, not on phases 5 to 7: any time from 25 June 2027, once the site is live | The badge is granted | todo |
-
-Launch in phase 4 without waiting for the full manual. An early launch gives the site a longer public record
-before the review.
+| 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | done |
+| 4. Complete the website | Every page and all 46 chapters in all three languages, the preview picture, and the accessibility and speed check. Eric says how much to complete before each inspection | Eric has inspected it and thinks it is good | todo |
+| 5. Deployment | Plan and build the deployment with GitHub Actions, the domain and the first launch. Not planned yet | `speedygit.com` answers 200 over HTTPS without a redirect, and later releases deploy automatically | todo |
+| 6. Verified publisher request | Eric sends it from the Marketplace publisher page, any time from 25 June 2027, once the site is live | The badge is granted | todo |
 
 ## Tracking progress
 
@@ -297,6 +290,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-27: Eric's answers: finish the website first and plan deployment later; develop all three languages from the
+  start. Joined the old launch, manual and translation phases into phase 4. Updated the Privacy page for 5.27.2.
 - 2026-12-27: Recorded the state of every part and the open questions for Eric.
 - 2026-12-27: Eric approved the manual's table of contents: 8 groups, 46 chapters.
 - 2026-12-27: Eric chose Lane. Built the first draft of the whole site, with the Toolbar and Commit details chapters.

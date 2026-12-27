@@ -96,11 +96,12 @@ Click **Uncommitted Changes** at the top of the graph. The panel then groups you
 | --- | --- |
 | **Stage file** (up arrow) | Adds the file to the next commit |
 | **Unstage file** (down arrow) | Takes the file out of the next commit. Your changes stay |
-| **Discard changes** (bin) | Throws away the unstaged changes to the file. Shown in list view only |
+| **Discard changes** (bin) | Throws away the unstaged changes to the file. |
 | **Stage All** and **Unstage All** | Do the same for every file in the group |
 
 :::danger
-**Discard changes** cannot be undone. For an untracked file, it deletes the file. Speedy Git asks you to confirm and
+**Discard changes** cannot be undone. For an untracked file or folder, it deletes the file or the
+untracked files in the folder. Speedy Git asks you to confirm and
 shows the Git command first.
 :::
 
