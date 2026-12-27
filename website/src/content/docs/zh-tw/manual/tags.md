@@ -22,13 +22,15 @@ tag（標籤）為 commit（提交）加上固定的名稱，例如用 `v1.2.0` 
 
 將滑鼠停在 tag 的標記上，即可閱讀訊息。
 
+**Force**（強制）會取代 remote 上同名的 tag，請先閱讀 [Push 一個 tag](#push-一個-tag) 中的警告。如果 push（推送）失敗，新的 tag 仍會留在你的電腦上。
+
 ## Push 一個 tag
 
-之前建立的 tag 會留在你的電腦上，直到你 push（推送）為止。在標記上按右鍵，選擇 **Push Tag**（推送標籤），再按 **Push**（推送）。
+之前建立的 tag 會留在你的電腦上，直到你 push 為止。在標記上按右鍵，選擇 **Push Tag**（推送標籤），再按 **Push**（推送）。
 
 ![Push Tag 對話框](../../../../assets/manual/tags/push.png)
 
-如果 remote 在另一個 commit 上已有同名的 tag，push 會失敗。勾選 **Force**（強制）可取代 remote 上的 tag。
+如果 remote 在另一個 commit 上已有同名的 tag，push 會失敗。勾選 **Force** 可取代 remote 上的 tag。
 
 :::caution
 其他人可能已經在使用舊的 tag，而 Git 不會為他們更新。

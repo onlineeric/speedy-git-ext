@@ -28,6 +28,8 @@ Speedy Git には、通常のコミットを作成する機能はありません
 | **Copy relative path**（相対パスをコピー） | ファイルのパスをコピーします |
 | **Open current version**（現在の版を開く） | ファイルをエディターで開きます |
 
+最後の二つは、ファイルにマウスを合わせると表示されます。
+
 一覧の上の **Stage All**（すべてステージ）と **Unstage All**（すべて取り消す）は、すべてのファイルを移します。その横のアイコンをクリックすると、一覧のすべての差分が一つのエディターで開きます。
 
 ## 変更を破棄する
@@ -53,7 +55,7 @@ Speedy Git には、通常のコミットを作成する機能はありません
 | **Select files for...**（ファイルを選択） | 先に[ファイルを選びます](/ja/manual/select-files/) | |
 | **Stash Everything…**（すべてスタッシュ） | [すべての変更を退避](/ja/manual/stashes/)します | `git stash push --include-untracked` |
 | **Discard All Unstaged Changes**（ステージしていない変更をすべて破棄） | ステージしていないものをすべて破棄します | `git checkout -- . && git clean -fd` |
-| **Set as Compare Base**（比較の基準に設定） | ファイルをほかの項目と[比較](/ja/manual/compare/)します | |
+| **Set as Compare Base**（比較の基準に設定）、**Compare with Base**（基準と比較） | ファイルをほかの項目と[比較](/ja/manual/compare/)します | |
 | **Refresh**（更新） | リポジトリ（repository）を読み直します | |
 
 コマンドは、対象がある場合だけ表示されます。

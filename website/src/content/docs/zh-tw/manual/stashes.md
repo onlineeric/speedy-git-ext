@@ -34,7 +34,12 @@ stash（貯藏）會為你保存未完成的變更，讓你在乾淨的檔案上
 | **Drop Stash**（刪除貯藏） | 不使用，直接刪除 stash | `git stash drop` |
 | **Copy Commit Hash**（複製提交雜湊值） | 複製 stash 的 hash（雜湊值） | |
 
-**Apply Stash** 和 **Pop Stash** 會立即在你目前的 branch（分支）上執行。原本已 stage（暫存）的變更，取回後會變成未 stage。如果變更與你的檔案不合，Git 會在檔案中標示衝突並保留 stash，即使使用 **Pop Stash** 也一樣。
+**Apply Stash** 和 **Pop Stash** 會立即在你目前的 branch（分支）上執行。現有檔案中已 stage（暫存）的變更，取回後會變成未 stage。
+
+- 如果相同的檔案有尚未 commit 的變更，Git 會拒絕，不做任何更動。請先 commit 或 stash 那些變更。
+- 如果較新的 commit 改過這些檔案，Git 可能會在檔案中標示衝突。
+
+這兩種情況都會保留 stash，即使使用 **Pop Stash** 也一樣。
 
 ## 刪除 stash
 

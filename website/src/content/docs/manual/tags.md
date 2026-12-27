@@ -22,6 +22,9 @@ A tag gives a commit a name that stays there, such as `v1.2.0` for a release.
 
 Hold the mouse over a tag's badge to read its message.
 
+**Force** replaces a tag with the same name on the remote. See the warning under [Push a tag](#push-a-tag). If the push
+fails, the new tag still exists on your computer.
+
 ## Push a tag
 
 A tag you made earlier stays on your computer until you push it. Right-click its badge, choose **Push Tag** and click

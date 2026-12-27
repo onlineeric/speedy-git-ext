@@ -31,6 +31,8 @@ Click a file name to open its diff. The icons after the name do more:
 | **Copy relative path** | Copies the file's path |
 | **Open current version** | Opens the file in the editor |
 
+The last two appear while the mouse is over the file.
+
 **Stage All** and **Unstage All** above the lists move every file. The icon next to them opens all diffs of the list in one
 editor.
 
@@ -58,7 +60,7 @@ Right-click the **Uncommitted Changes** row.
 | **Select files for...** | Lets you [choose files](/manual/select-files/) first | |
 | **Stash Everything…** | [Puts all changes away](/manual/stashes/) for later | `git stash push --include-untracked` |
 | **Discard All Unstaged Changes** | Throws away everything that is not staged | `git checkout -- . && git clean -fd` |
-| **Set as Compare Base** | [Compares](/manual/compare/) your files with something else | |
+| **Set as Compare Base** and **Compare with Base** | [Compares](/manual/compare/) your files with something else | |
 | **Refresh** | Reads the repository again | |
 
 A command appears only when it has something to work on.

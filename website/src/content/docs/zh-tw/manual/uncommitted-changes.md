@@ -28,6 +28,8 @@ Speedy Git 不會建立一般的 commit。stage（暫存）檔案後，請在 VS
 | **Copy relative path**（複製相對路徑） | 複製檔案的路徑 |
 | **Open current version**（開啟目前版本） | 在編輯器中開啟檔案 |
 
+最後兩個圖示在滑鼠停在檔案上時才會出現。
+
 清單上方的 **Stage All**（全部暫存）和 **Unstage All**（全部取消暫存）會移動所有檔案。旁邊的圖示會在一個編輯器中開啟該清單的所有 diff。
 
 ## 捨棄變更
@@ -53,7 +55,7 @@ Git 不會保留捨棄的變更。如果之後可能需要，請改用 [stash](/
 | **Select files for...**（選擇檔案） | 先[選擇檔案](/zh-tw/manual/select-files/) | |
 | **Stash Everything…**（貯藏所有變更） | [收起所有變更](/zh-tw/manual/stashes/)，留待之後使用 | `git stash push --include-untracked` |
 | **Discard All Unstaged Changes**（捨棄所有未暫存的變更） | 捨棄所有尚未 stage 的內容 | `git checkout -- . && git clean -fd` |
-| **Set as Compare Base**（設為比較基準） | 將你的檔案與其他項目[比較](/zh-tw/manual/compare/) | |
+| **Set as Compare Base**（設為比較基準）和 **Compare with Base**（與基準比較） | 將你的檔案與其他項目[比較](/zh-tw/manual/compare/) | |
 | **Refresh**（重新整理） | 重新讀取儲存庫（repository） | |
 
 只有在有可處理的內容時，指令才會出現。

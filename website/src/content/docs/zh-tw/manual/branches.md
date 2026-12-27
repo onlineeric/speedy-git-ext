@@ -20,7 +20,7 @@ branch（分支）是一條有名稱的工作線。本頁說明 branch 本身的
 
 ## 重新命名 branch
 
-在 local（本機）branch 的標記上按右鍵，選擇 **Rename Branch...**（重新命名分支）並輸入新名稱。
+在 local（本機）branch 的標記上按右鍵，選擇 **Rename Branch...**（重新命名分支），輸入新名稱後按 **OK**（確定）。
 
 ![Rename Branch 對話框](../../../../assets/manual/branches/rename.png)
 
@@ -42,9 +42,9 @@ branch（分支）是一條有名稱的工作線。本頁說明 branch 本身的
 **Force Delete**（強制刪除）可能會遺失只存在於這個 branch 的 commit。
 :::
 
-如果只要刪除 remote 上的 branch，在 `origin/feature/wishlist` 這類 remote 標記上按右鍵，選擇 **Delete Remote Branch**（刪除遠端分支）。所有使用這個 remote 的人都會受到影響。
+如果只要刪除 remote 上的 branch，在 `origin/feature/wishlist` 這類 remote 標記上按右鍵，選擇 **Delete Remote Branch**（刪除遠端分支）。所有使用這個 remote 的人都會受到影響。請先按工具列的 **Fetch**（擷取），查看其他人是否 push 了新的 commit。
 
-刪除前，Speedy Git 會確認 branch 在你開啟對話框之後沒有移動。如果移動了，就不會刪除，讓你重新查看。
+如果對話框開啟期間，branch 在你的儲存庫（repository）中移動了，Speedy Git 就不會刪除，讓你重新查看。
 
 ## Branch 的其他操作
 

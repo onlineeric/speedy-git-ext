@@ -30,6 +30,8 @@ checkout（簽出）一個 branch（分支）後，你的檔案會變成該 bran
 | **Pull**（拉取） | 切換後，從 branch 的 upstream（上游）取得最新的 commit |
 | **No pull**（不拉取） | 只切換 |
 
+如果 pull 失敗，例如 branch 沒有 upstream，你仍然會切換到新的 branch。
+
 如果你選的是 remote 標記，而 local branch 位於不同的 commit，對話框會提醒你。checkout 一定會切換到 local branch，選擇 **Pull** 即可更新它。
 
 ## 變更阻擋切換時

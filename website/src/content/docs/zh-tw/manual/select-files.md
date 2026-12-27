@@ -29,7 +29,13 @@ description: 只對你選擇的檔案進行 stage、unstage、捨棄或 stash。
 
 ![附有訊息的 stash 動作](../../../../assets/manual/select-files/stash.png)
 
-選擇 **Stash with message** 並輸入訊息，留空則會自動產生。其他檔案保持不變。重新命名的檔案一定會連同舊名稱一起 stash。
+選擇 **Stash with message** 並輸入訊息，留空則會自動產生。其他檔案保持不變。
+
+如果你重新命名了檔案，請改用 [Stash Everything…](/zh-tw/manual/stashes/#建立-stash)（貯藏所有變更）。Git 無法只 stash 部分檔案，同時包含已 stage 的重新命名。
+
+:::caution
+請分兩次捨棄已修改的檔案和新檔案（標示為 **U**）。在 5.27.2 版中，一起捨棄會刪除新檔案，但其他檔案的變更仍會保留。
+:::
 
 :::danger
 Git 不會保留捨棄的變更。

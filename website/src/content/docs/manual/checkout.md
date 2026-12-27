@@ -31,6 +31,8 @@ A remote badge, such as `origin/main`, always asks when you have a local branch 
 | **Pull** | Switches, then gets the newest commits from the branch's upstream |
 | **No pull** | Only switches |
 
+If the pull fails, for example because the branch has no upstream, you are still on the new branch.
+
 If you clicked a remote badge and your local branch is at a different commit, the dialog says so. Checkout always switches
 to your local branch. Choose **Pull** to update it.
 

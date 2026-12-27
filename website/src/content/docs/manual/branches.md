@@ -22,7 +22,8 @@ setting, the name starts with that prefix.
 
 ## Rename a branch
 
-Right-click the badge of a local branch, choose **Rename Branch...** and type the new name.
+Right-click the badge of a local branch, choose **Rename Branch...** type the new name
+and click **OK**.
 
 ![The Rename Branch dialog](../../../assets/manual/branches/rename.png)
 
@@ -47,8 +48,9 @@ If the branch has commits that are not merged, Git refuses. Speedy Git then asks
 To delete only the branch on the remote, right-click a remote badge, such as `origin/feature/wishlist`, and choose **Delete
 Remote Branch**. Everybody who uses the remote is affected.
 
-Before it deletes anything, Speedy Git checks that the branch has not moved since you opened the dialog. If it has, nothing
-is deleted, and you can look at it again.
+Click **Fetch** in the toolbar first, to see commits that others have pushed to it.
+
+If the branch moved in your repository while the dialog was open, Speedy Git deletes nothing, so you can look at it again.
 
 ## Other things you can do with a branch
 

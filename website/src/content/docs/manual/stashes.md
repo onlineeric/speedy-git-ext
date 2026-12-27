@@ -37,8 +37,13 @@ Right-click the stash's row or badge.
 | **Drop Stash** | Deletes the stash without using it | `git stash drop` |
 | **Copy Commit Hash** | Copies the stash's hash | |
 
-**Apply Stash** and **Pop Stash** start at once, on the branch you are on now. Changes that were staged come back unstaged.
-If a change does not fit your files, Git marks a conflict in them and keeps the stash, also after **Pop Stash**.
+**Apply Stash** and **Pop Stash** start at once, on the branch you are on now. Staged changes to
+existing files come back unstaged.
+
+- If the same files have uncommitted changes, Git refuses and changes nothing. Commit or stash those changes first.
+- If the files were changed by newer commits, Git may mark a conflict in them.
+
+In both cases the stash is kept, also after **Pop Stash**.
 
 ## Delete a stash
 

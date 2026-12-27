@@ -31,7 +31,14 @@ The two icons next to each list switch between a list and a folder tree. In the 
 ![The stash action with a message](../../../assets/manual/select-files/stash.png)
 
 Choose **Stash with message** and type a message, or leave it empty for an automatic one. The other files stay as they are.
-A renamed file is always stashed together with its old name.
+
+If you have renamed a file, use [Stash Everything…](/manual/stashes/#create-a-stash) instead. Git cannot stash a staged
+rename together with only some files.
+
+:::caution
+Discard changed files and new files (marked **U**) in two separate steps. In version 5.27.2, discarding both together deletes
+the new files but leaves the changes in the others.
+:::
 
 :::danger
 Git keeps no copy of discarded changes.
