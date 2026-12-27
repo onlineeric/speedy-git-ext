@@ -1,4 +1,5 @@
 import type { FileChange } from '@shared/types';
+import { isUntrackedFolderPath } from '../utils/fileTreeBuilder';
 import { buildDiscardFilesCommand } from '../utils/gitCommandBuilder';
 import { ConfirmDialog } from './ConfirmDialog';
 
@@ -17,8 +18,13 @@ export function DiscardDialog({ open, onOpenChange, file, onConfirm }: DiscardDi
     ? `git clean -f -- ${file.path}`
     : buildDiscardFilesCommand([file.path]);
 
+  // `git clean` on an untracked folder deletes every untracked file inside it.
+  const untrackedTarget = isUntrackedFolderPath(file.path)
+    ? 'this untracked folder and all untracked files in it'
+    : 'this untracked file';
+
   const description = isUntracked
-    ? `${file.path}\n\nThis will permanently delete this untracked file.`
+    ? `${file.path}\n\nThis will permanently delete ${untrackedTarget}.`
     : `${file.path}\n\nThis will permanently discard all unstaged changes to this file. This cannot be undone.`;
 
   return (
