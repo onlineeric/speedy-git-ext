@@ -3,7 +3,7 @@ title: 檢視設定
 description: 選擇圖形的欄位，以及 Git 指令可執行多久。
 ---
 
-工具列的 **View**（檢視）按鈕會開啟查看圖形時可能想更改的設定。也可以按 **Author**（作者）欄標題中的齒輪。
+工具列的 **View**（檢視）按鈕會開啟查看圖形時可能想更改的設定。也可以按 **Author**（作者）欄標題中的齒輪。[登入 GitHub](/zh-tw/manual/avatars/#登入-github) 後，齒輪就不再顯示。
 
 ![Settings 對話框的 View 分頁](../../../../assets/manual/view-settings/view.png)
 
@@ -13,7 +13,7 @@ description: 選擇圖形的欄位，以及 Git 指令可執行多久。
 | --- | --- |
 | 顯示或隱藏欄位 | 使用旁邊的核取方塊 |
 | 移動欄位 | 拖曳左側的把手 |
-| 更改寬度 | 在圖形中拖曳欄位標題的邊緣 |
+| 更改寬度 | 在圖形中拖曳欄位標題的邊緣。在邊緣按兩下可配合內容調整 |
 | 還原所有寬度 | 按 **Reset column widths to defaults**（將欄寬重設為預設值） |
 
 **Graph**（圖形）一律顯示，而且永遠在最前面。**Author Date**（作者日期）是變更最初寫下的時間。**Commit Date**（提交日期）是 commit（提交）建立的時間，例如由之後的 rebase（重定基底）建立。

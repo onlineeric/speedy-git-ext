@@ -24,7 +24,7 @@ description: Speedy Git のすべての設定と初期値です。
 | 設定 | 機能 | 初期値 |
 | --- | --- | --- |
 | `speedyGit.dateFormat` | グラフでの日付の表示方法です。次の表をご覧ください | `relative` |
-| `speedyGit.dateFormatCustom` | 独自の形式です。`dateFormat` が `custom` のときに使われます | 空 |
+| `speedyGit.dateFormatCustom` | 独自の形式です。`dateFormat` が `custom` のときに使われます。形式が正しくない場合は `relative` で表示されます | 空 |
 
 | 値 | 例 |
 | --- | --- |

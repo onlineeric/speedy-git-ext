@@ -8,7 +8,7 @@ Speedy Git 會在每位作者旁顯示一張小圖片。如果找不到，則以
 ## 圖片的來源
 
 1. **GitHub**：儲存庫（repository）必須有名為 `origin` 的 remote（遠端），而且位於 github.com。Speedy Git 會詢問 GitHub 該作者的某個 commit（提交）屬於哪個帳號，因此該 commit 必須已經 push（推送）。
-2. **Gravatar**：用於 GitHub 不認識的作者。Speedy Git 傳送的是電子郵件地址的雜湊值，而不是地址本身。
+2. **Gravatar**：用於沒有 GitHub 圖片的作者，也包括仍在等待 GitHub 回覆時。Speedy Git 傳送的是電子郵件地址的雜湊值，而不是地址本身。
 
 圖片會逐漸出現，大約每秒一張，因此載入圖形時不需要等待圖片。Speedy Git 會保留結果，並在你的所有儲存庫中使用。
 

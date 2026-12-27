@@ -36,7 +36,7 @@ editor. Either one stops all collection at once.
 | --- | --- | --- |
 | Your Git remotes | When you fetch, pull or push, and in the background when you open or return to a graph | What Git itself sends |
 | GitHub | To find author pictures, if `origin` is on github.com | The repository's name and the hash of a commit by that author |
-| Gravatar | To find author pictures that GitHub does not provide | An MD5 hash of the author's email address |
+| Gravatar | To find author pictures that GitHub has not provided | An MD5 hash of the author's email address |
 
 Set `speedyGit.avatars.enabled` to off to show no pictures. Speedy Git then does not ask GitHub or Gravatar for them.
 

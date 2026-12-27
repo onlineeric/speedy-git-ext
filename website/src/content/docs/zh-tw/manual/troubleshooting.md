@@ -34,10 +34,10 @@ Speedy Git 找不到圖片，或尚未查詢。請參閱[作者圖片](/zh-tw/ma
 | 情況 | 原因 |
 | --- | --- |
 | 大多數指令呈灰色 | 有 merge（合併）、rebase（重定基底）、cherry-pick（揀選）或 revert（還原）正在等待你處理。請[繼續或中止](/zh-tw/manual/resolve-conflicts/) |
-| **Fetch** 無法使用 | 儲存庫（repository）沒有 [remote](/zh-tw/manual/manage-remotes/)（遠端），或 fetch 正在執行。把滑鼠停在按鈕上即可知道原因 |
-| 沒有 **Drop Commit**（移除提交） | 該 commit 不在你的 branch 上，或之後有 merge。請參閱 [Drop](/zh-tw/manual/drop/) |
+| **Fetch** 無法使用 | 儲存庫（repository）沒有 [remote](/zh-tw/manual/manage-remotes/)（遠端），或仍在載入中。把滑鼠停在按鈕上可了解更多 |
+| 沒有 **Drop Commit**（移除提交） | 該 commit 不在你的 branch 上，或之後有 merge。merge 本身和第一個 commit 也無法移除。請參閱 [Drop](/zh-tw/manual/drop/) |
 | 沒有 **Pull Branch**（拉取分支） | 只能 pull（拉取）已 checkout（簽出）的 branch。其他 branch 請使用 [fast-forward](/zh-tw/manual/fast-forward/)（快轉） |
-| 在 [fixup](/zh-tw/manual/fixup/)（修正）中無法選擇 **Amend** 和 **Reword** | 你的 Git 版本低於 2.32。請執行 `git --version` 確認 |
+| 在 [fixup](/zh-tw/manual/fixup/)（修正）中無法選擇 **Amend**（修改）和 **Reword**（改寫訊息） | 你的 Git 版本低於 2.32。請執行 `git --version` 確認 |
 
 ### Git 指令在一分鐘後停止
 
@@ -47,9 +47,9 @@ Speedy Git 找不到圖片，或尚未查詢。請參閱[作者圖片](/zh-tw/ma
 
 其他人已經 push（推送），或你改寫了歷史。請參閱[如果 push 被拒絕](/zh-tw/manual/push/#如果-push-被拒絕)。
 
-### rebase 停下了，但沒有 Continue 按鈕
+### rebase 或 cherry-pick 停下了，但沒有 Continue 按鈕
 
-這可能發生在連結的 worktree（工作目錄樹）中。請修正檔案，然後在該資料夾的終端機執行 `git rebase --continue`。如要恢復原狀，請執行 `git rebase --abort`。
+這可能發生在連結的 worktree（工作目錄樹）或 submodule（子模組）中。請修正並 stage（暫存）檔案，然後在該資料夾的終端機執行 `git rebase --continue` 或 `git cherry-pick --continue`。如要恢復原狀，請將 `--continue` 改為 `--abort`。
 
 ### 我遺失了一個 commit
 

@@ -34,10 +34,10 @@ description: Speedy Git のよくある問題と解決方法です。
 | 状況 | 理由 |
 | --- | --- |
 | ほとんどのコマンドが灰色 | マージ（merge）、リベース（rebase）、チェリーピック（cherry-pick）、リバート（revert）のいずれかが途中で待っています。[続行または中止](/ja/manual/resolve-conflicts/)してください |
-| **Fetch** が使えない | リポジトリ（repository）に[リモート（remote）](/ja/manual/manage-remotes/)がないか、フェッチが実行中です。ボタンにマウスを合わせると、どちらかがわかります |
-| **Drop Commit**（コミットを削除）がない | コミットが現在のブランチにないか、それより後にマージがあります。[削除（drop）](/ja/manual/drop/)をご覧ください |
+| **Fetch** が使えない | リポジトリ（repository）に[リモート（remote）](/ja/manual/manage-remotes/)がないか、まだ読み込み中です。ボタンにマウスを合わせると、詳しい状態がわかります |
+| **Drop Commit**（コミットを削除）がない | コミットが現在のブランチにないか、それより後にマージがあります。マージそのものと最初のコミットも削除できません。[削除（drop）](/ja/manual/drop/)をご覧ください |
 | **Pull Branch**（ブランチをプル）がない | プル（pull）できるのは、チェックアウト（checkout）中のブランチだけです。ほかのブランチは[早送り（fast-forward）](/ja/manual/fast-forward/)します |
-| [fixup](/ja/manual/fixup/) で **Amend** と **Reword** を選べない | Git が 2.32 より古いためです。`git --version` で確認できます |
+| [fixup](/ja/manual/fixup/) で **Amend**（変更とメッセージを修正）と **Reword**（メッセージのみ変更）を選べない | Git が 2.32 より古いためです。`git --version` で確認できます |
 
 ### Git コマンドが 1 分後に止まる
 
@@ -47,9 +47,9 @@ Speedy Git は、60 秒を超えるコマンドを停止します。非常に大
 
 ほかの人がプッシュ（push）したか、自分で履歴を書き換えています。[プッシュが拒否された場合](/ja/manual/push/#プッシュが拒否された場合)をご覧ください。
 
-### リベースが止まったのに Continue ボタンがない
+### リベースやチェリーピックが止まったのに Continue ボタンがない
 
-リンクされたワークツリー（worktree）で起こることがあります。ファイルを直し、そのフォルダーのターミナルで `git rebase --continue` を実行します。元に戻すには `git rebase --abort` を実行します。
+リンクされたワークツリー（worktree）やサブモジュール（submodule）で起こることがあります。ファイルを直してステージ（stage）し、そのフォルダーのターミナルで `git rebase --continue` または `git cherry-pick --continue` を実行します。元に戻すには、`--continue` の代わりに `--abort` を使います。
 
 ### コミットがなくなった
 

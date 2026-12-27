@@ -9,7 +9,7 @@ Speedy Git shows a small picture beside each author. When it finds none, it show
 
 1. **GitHub**, if the repository has a remote called `origin` on github.com. Speedy Git asks GitHub which account made one of the author's
    commits, so the commit must be pushed.
-2. **Gravatar**, for authors that GitHub does not know. Speedy Git sends a hash of the email address, not the address itself.
+2. **Gravatar**, for authors without a GitHub picture, also while Speedy Git is still waiting for GitHub. Speedy Git sends a hash of the email address, not the address itself.
 
 Pictures appear gradually, about one each second, so that loading the graph never waits for them. Speedy Git keeps the answers and uses
 them in all your repositories.

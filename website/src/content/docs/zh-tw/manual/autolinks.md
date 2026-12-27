@@ -18,7 +18,7 @@ description: 將 commit 訊息中的 issue 編號和工單代碼變成連結。
 | `#123` | issue 或 pull request（拉取請求） | issue |
 | `GH-123` | issue 或 pull request | 不會連結 |
 | `!123` | 不會連結 | merge request（合併請求） |
-| `owner/repo#123` | 另一個儲存庫中的同類項目 | 另一個專案中的同類項目 |
+| `owner/repo#123` | 另一個儲存庫中的同類項目 | 另一個專案中的 issue。`group/project!123` 則是該專案的 merge request |
 
 如果有多個 remote，Speedy Git 會使用 `upstream`，否則使用 `origin`。它不會為其他伺服器加上連結，因為無法確定連結應指向哪裡。這種情況請自行新增規則。
 
@@ -32,13 +32,13 @@ description: 將 commit 訊息中的 issue 編號和工單代碼變成連結。
 2. 按 **Add autolink**（新增自動連結）。
 3. 輸入編號前的文字，例如 `BUG-`。
 4. 輸入工單的網址，並以 `<num>` 代替編號，例如 `https://bugs.example.com/view?id=<num>`。
-5. 按 **Save**（儲存）。
+5. 按 **Save**（儲存）。如要移除規則，請按旁邊的 **×**，再儲存一次。
 
 | 細節 | 運作方式 |
 | --- | --- |
 | **Ignore case**（忽略大小寫） | `BUG-` 也會連結 `bug-7` 和 `Bug-7`。取消勾選則大小寫必須相同 |
 | 編號前有空格 | 將文字放在雙引號中：`"Bug "` 會連結 `Bug 7` |
-| 兩個規則符合相同的文字 | 使用第一個。你自己的規則優先於 GitHub 和 GitLab |
+| 兩個規則符合相同的文字 | 相同的前置文字無法儲存兩次。你自己的規則優先於 GitHub 和 GitLab |
 | 反引號中的文字 | 不會連結，因為那是程式碼 |
 
 規則儲存在 `speedyGit.autolinks.custom` 設定中。它的格式與 GitLens 的 `gitlens.autolinks` 相同，因此可以從那裡複製清單。如果工單代碼同時使用字母和數字，也可以在該設定中為規則加上 `"alphanumeric": true`。

@@ -24,7 +24,7 @@ description: Speedy Git 的每個設定及其預設值。
 | 設定 | 功能 | 預設值 |
 | --- | --- | --- |
 | `speedyGit.dateFormat` | 圖形中日期的顯示方式，請見下表 | `relative` |
-| `speedyGit.dateFormatCustom` | 自訂格式，在 `dateFormat` 為 `custom` 時使用 | 空白 |
+| `speedyGit.dateFormatCustom` | 自訂格式，在 `dateFormat` 為 `custom` 時使用。如果格式無效，會以 `relative` 顯示 | 空白 |
 
 | 值 | 範例 |
 | --- | --- |

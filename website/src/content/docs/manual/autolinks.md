@@ -19,7 +19,7 @@ These links work by themselves when the repository's remote is on github.com or 
 | `#123` | Issue or pull request | Issue |
 | `GH-123` | Issue or pull request | Not linked |
 | `!123` | Not linked | Merge request |
-| `owner/repo#123` | The same in another repository | The same in another project |
+| `owner/repo#123` | The same in another repository | An issue in another project. `group/project!123` is a merge request there |
 
 If there are several remotes, Speedy Git uses `upstream`, and otherwise `origin`. It adds no links for other servers, because it cannot
 know where they should go. For those, add your own.
@@ -34,13 +34,13 @@ To turn these links off, click **View** in the toolbar, open the **AutoLinks** t
 2. Click **Add autolink**.
 3. Type the text before the number, such as `BUG-`.
 4. Type the address of a ticket, with `<num>` in place of the number, such as `https://bugs.example.com/view?id=<num>`.
-5. Click **Save**.
+5. Click **Save**. To remove a rule, click **×** beside it and save again.
 
 | Detail | How it works |
 | --- | --- |
 | **Ignore case** | `BUG-` also links `bug-7` and `Bug-7`. Clear it to match only the same capitals |
 | A space before the number | Put the text in double quotes: `"Bug "` links `Bug 7` |
-| Two rules for the same text | The first one is used. Your own rules come before GitHub and GitLab |
+| Two rules for the same text | You cannot save the same prefix twice. Your own rules come before GitHub and GitLab |
 | Text in backticks | Never linked, because it is code |
 
 The rules are stored in the setting `speedyGit.autolinks.custom`. It has the same format as GitLens's `gitlens.autolinks`, so you can copy a

@@ -24,7 +24,7 @@ As with other settings, you can choose **User** for all your projects, or **Work
 | Setting | What it does | Default |
 | --- | --- | --- |
 | `speedyGit.dateFormat` | How dates look in the graph. See the next table | `relative` |
-| `speedyGit.dateFormatCustom` | Your own format, used when `dateFormat` is `custom` | Empty |
+| `speedyGit.dateFormatCustom` | Your own format, used when `dateFormat` is `custom`. If it is not valid, dates are shown as `relative` | Empty |
 
 | Value | Example |
 | --- | --- |

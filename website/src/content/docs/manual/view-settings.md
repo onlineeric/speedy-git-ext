@@ -4,7 +4,7 @@ description: Choose the columns of the graph, and how long Git commands may run.
 ---
 
 The **View** button in the toolbar opens the settings that you may want to change while you look at the graph. You can also click the
-gear in the header of the **Author** column.
+gear in the header of the **Author** column. The gear disappears once you [sign in to GitHub](/manual/avatars/#sign-in-to-github).
 
 ![The View tab of the Settings dialog](../../../assets/manual/view-settings/view.png)
 
@@ -14,7 +14,7 @@ gear in the header of the **Author** column.
 | --- | --- |
 | Show or hide a column | Use the checkbox beside it |
 | Move a column | Drag the handle at its left |
-| Change the width | In the graph, drag the edge of the column's header |
+| Change the width | In the graph, drag the edge of the column's header. Double-click the edge to fit the contents |
 | Undo all width changes | Click **Reset column widths to defaults** |
 
 **Graph** is always shown, and always first. **Author Date** is when a change was first written. **Commit Date** is when the commit was

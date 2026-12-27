@@ -34,7 +34,7 @@ Speedy Git 會收集匿名的使用統計，用來找出錯誤和決定改善方
 | --- | --- | --- |
 | 你的 Git remote（遠端） | 你執行 fetch（擷取）、pull（拉取）或 push（推送）時；以及開啟或回到圖形時，在背景執行 | Git 本身傳送的資料 |
 | GitHub | 尋找作者圖片時，而且 `origin` 位於 github.com | 儲存庫的名稱，以及該作者其中一個 commit 的 hash |
-| Gravatar | 尋找 GitHub 沒有提供的作者圖片時 | 作者電子郵件地址的 MD5 雜湊值 |
+| Gravatar | 尋找 GitHub 沒有提供或尚未提供的作者圖片時 | 作者電子郵件地址的 MD5 雜湊值 |
 
 把 `speedyGit.avatars.enabled` 設為關閉，就不會顯示圖片，Speedy Git 也不會向 GitHub 或 Gravatar 索取圖片。
 

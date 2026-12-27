@@ -34,7 +34,7 @@ Speedy Git は、エラーを見つけ、改善点を決めるために、匿名
 | --- | --- | --- |
 | お使いの Git リモート（remote） | フェッチ（fetch）、プル（pull）、プッシュ（push）をしたとき。グラフを開いたときや戻ったときは、バックグラウンドで | Git 自体が送る情報 |
 | GitHub | 作者の画像を探すとき（`origin` が github.com にある場合） | リポジトリの名前と、その作者のコミットのハッシュ |
-| Gravatar | GitHub にない作者の画像を探すとき | 作者のメールアドレスの MD5 ハッシュ |
+| Gravatar | GitHub からまだ得られていない作者の画像を探すとき | 作者のメールアドレスの MD5 ハッシュ |
 
 `speedyGit.avatars.enabled` をオフにすると、画像は表示されません。GitHub や Gravatar への問い合わせも行われません。
 
