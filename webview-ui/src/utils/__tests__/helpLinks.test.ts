@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { HELP_LINKS, ISSUES_URL, VERSION_LABEL } from '../helpLinks';
+import { HELP_LINKS, ISSUES_URL, MANUAL_URL, VERSION_LABEL, WEBSITE_LINK } from '../helpLinks';
 
 describe('HELP_LINKS', () => {
   it('leads with the GitHub issues page — the dialog exists to route people there', () => {
@@ -17,6 +17,13 @@ describe('HELP_LINKS', () => {
 
   it('has one row per destination', () => {
     expect(new Set(HELP_LINKS.map((l) => l.url)).size).toBe(HELP_LINKS.length);
+  });
+});
+
+describe('website links', () => {
+  it('point to the website and the first page of its manual', () => {
+    expect(WEBSITE_LINK.url).toBe('https://speedygit.com');
+    expect(MANUAL_URL).toBe('https://speedygit.com/manual/getting-started/');
   });
 });
 

@@ -4,6 +4,11 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- **The user manual is one click away.** The new **Manuals** button in the toolbar, between **News** and **Help**, opens the manual on [speedygit.com](https://speedygit.com). The **Help** dialog now starts with a link to the website.
+
 ## [5.27.2] - 2026-12-28
 
 ### Fixed

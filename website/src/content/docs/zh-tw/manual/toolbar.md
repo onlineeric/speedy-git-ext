@@ -45,7 +45,7 @@ description: Speedy Git 工具列上每個按鈕的功能。
 
 ## 設定與說明
 
-![已載入的 commit 數量，接著是 View、Remote、Settings、News 和 Help](../../../../assets/manual/toolbar/options.png)
+![已載入的 commit 數量，接著是 View、Remote、Settings、News、Manuals 和 Help](../../../../assets/manual/toolbar/options.png)
 
 | 項目 | 功能 |
 | --- | --- |
@@ -54,7 +54,8 @@ description: Speedy Git 工具列上每個按鈕的功能。
 | **Remote**（遠端） | [新增、編輯和移除 remote](/zh-tw/manual/manage-remotes/) |
 | **Settings**（設定） | 開啟編輯器設定中的 [Speedy Git 部分](/zh-tw/manual/all-settings/) |
 | **News**（最新消息） | 顯示每個版本的[版本說明](/zh-tw/manual/help-and-news/#閱讀版本說明) |
-| **Help**（說明） | [解釋圖形中的標記](/zh-tw/manual/help-and-news/)，並提供支援連結 |
+| **Manuals**（使用手冊） | 在瀏覽器中開啟這份手冊的英文版 |
+| **Help**（說明） | [解釋圖形中的標記](/zh-tw/manual/help-and-news/)，並提供本網站與支援的連結 |
 
 ## 隱藏按鈕文字
 

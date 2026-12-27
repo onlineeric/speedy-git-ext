@@ -148,12 +148,12 @@ export type UiSurface = (typeof UI_SURFACES)[number];
 
 export const UI_ACTIONS = [
   // Toolbar buttons (ControlBar)
-  'filter', 'search', 'compare', 'worktrees', 'refresh', 'fetch', 'goToHead', 'openNewGraphTab', 'view', 'remote', 'settings', 'whatsNew', 'help',
+  'filter', 'search', 'compare', 'worktrees', 'refresh', 'fetch', 'goToHead', 'openNewGraphTab', 'view', 'remote', 'settings', 'whatsNew', 'manuals', 'help',
   'moreActions', 'moreOptions',
   // Toolbar right-click menu
   'toggleLabels', 'toggleRemoteButton',
   // Help dialog links (which support surface the user chose)
-  'helpReportIssue', 'helpOpenRepository', 'helpOpenChangelog', 'helpOpenMarketplace',
+  'helpOpenWebsite', 'helpReportIssue', 'helpOpenRepository', 'helpOpenChangelog', 'helpOpenMarketplace',
   'helpCopyIssuesUrl',
   // "What's new" dialog: which release-note link the user followed, and the
   // footer arrows that browse to an older / newer release's notes

@@ -50,7 +50,7 @@ when the repository has no remote.
 
 ## Settings and help
 
-![The number of loaded commits, then View, Remote, Settings, News and Help](../../../assets/manual/toolbar/options.png)
+![The number of loaded commits, then View, Remote, Settings, News, Manuals and Help](../../../assets/manual/toolbar/options.png)
 
 | Item | What it does |
 | --- | --- |
@@ -59,7 +59,8 @@ when the repository has no remote.
 | **Remote** | [Adds, edits and removes remotes](/manual/manage-remotes/) |
 | **Settings** | Opens the [Speedy Git section](/manual/all-settings/) of your editor's settings |
 | **News** | Shows the [release notes](/manual/help-and-news/#read-the-release-notes) of each version |
-| **Help** | [Explains the badges](/manual/help-and-news/) in the graph, and links to support |
+| **Manuals** | Opens this manual in your browser |
+| **Help** | [Explains the badges](/manual/help-and-news/) in the graph, and links to this website and support |
 
 ## Hide the labels
 

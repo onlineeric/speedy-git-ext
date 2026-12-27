@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-27**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-28**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -214,7 +214,7 @@ webview-ui/src/assets.d.ts        # `*.png` imports are `data:` URLs — vite.co
 
 ```
 ├── ControlBar.tsx                # Top toolbar with actions, incl. "Open New Graph Tab" beside Go to HEAD, News
-│                                 #   (What's New; between Settings and Help) and the peer-activity notice (informational; it disables nothing)
+│                                 #   (What's New) and Manuals (opens the website's manual) between Settings and Help, and the peer-activity notice (informational; it disables nothing)
 ├── ResponsiveToolbar.tsx         # Measures visible action widths; collapses right, then the left group in two
 │                                 #   phases (unpinned items first, then pinned Refresh/Fetch/HEAD) into More
 │                                 #   dropdowns, which reuse `menuPanelClass` and hide separators by
@@ -335,7 +335,7 @@ All use `dialogStyles.ts` for sizing and `useDialogTelemetry` for outcome report
 ├── GitTimeoutIllustration.tsx    # 5.23.0 hero: animated miniature of a slow push running past the old 60s limit
 ├── QuietMenusIllustration.tsx    # 5.25.0 hero: animated miniature of Copy Branch Name leaving the details panel closed
 ├── CommitDateIllustration.tsx    # 5.26.0 hero: animated miniature of the Commit Date column and a diff's Open File button
-└── HelpDialog.tsx                # "Help & Feedback": Badge Legend + GitHub Issues + docs/changelog/marketplace + version
+└── HelpDialog.tsx                # "Help & Feedback": website link + Badge Legend + GitHub Issues + docs/changelog/marketplace + version
 ```
 
 ### Shared inputs & file views
@@ -445,7 +445,7 @@ utils/
 ├── refNameField.ts               # Live ref-name validation state (error suppressed while empty or still the prefill) + late-prefill merge
 ├── gitCommandBuilder.ts          # Constructs git command strings for preview display (rebase and fixup previews wrap
 │                                 #   the backend's shared arg builders)
-├── helpLinks.ts                  # Help dialog links + build-time version (__EXTENSION_VERSION__)
+├── helpLinks.ts                  # Help dialog links, the manual's URL + build-time version (__EXTENSION_VERSION__)
 ├── commitTableLayout.ts          # Column layout persistence & manipulation
 ├── fileTreeBuilder.ts            # Flat file list → tree structure
 ├── radioAvailability.ts          # Enable/disable logic for mutually-exclusive options

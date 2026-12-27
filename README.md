@@ -72,7 +72,7 @@ Create, open, reveal, and remove Git worktrees so different AI agents or editor 
 1. Install **Speedy Git** from [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) or [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext).
 2. Open any Git repository in VS Code or Cursor.
 3. Launch Speedy Git from the Source Control panel icon, the status bar button, or press `Ctrl+Shift+G` (`Cmd+Shift+G` on Mac). This returns to the graph you were last in; the Source Control icon opens a graph for that specific repository.
-4. Use **New Tab** in the toolbar for another graph, and the **Help** button for links, feedback, and the badge legend.
+4. Use **New Tab** in the toolbar for another graph, **Manuals** to open the user manual, and **Help** for links, feedback, and the badge legend.
 
 Open Speedy Git from the Source Control panel:
 ![Speedy Git Icon](resources/source-control-screenshot.png)

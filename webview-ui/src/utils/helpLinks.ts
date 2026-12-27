@@ -9,6 +9,11 @@ import type { UiAction } from '@shared/telemetry';
  */
 declare const __EXTENSION_VERSION__: string | undefined;
 
+const WEBSITE_URL = 'https://speedygit.com';
+
+/** The manual's first page, opened by the toolbar's Manuals button. */
+export const MANUAL_URL = `${WEBSITE_URL}/manual/getting-started/`;
+
 const REPOSITORY_URL = 'https://github.com/onlineeric/speedy-git-ext';
 
 /** The issues URL, shown verbatim in the dialog so it can be read and copied. */
@@ -22,7 +27,7 @@ export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
  */
 export type HelpLinkAction = Extract<
   UiAction,
-  'helpReportIssue' | 'helpOpenRepository' | 'helpOpenChangelog' | 'helpOpenMarketplace'
+  'helpOpenWebsite' | 'helpReportIssue' | 'helpOpenRepository' | 'helpOpenChangelog' | 'helpOpenMarketplace'
 >;
 
 /** One row in the Help dialog's link list. */
@@ -33,6 +38,14 @@ export interface HelpLink {
   /** Closed-catalog telemetry action reported when the link is opened; also the row key. */
   telemetryAction: HelpLinkAction;
 }
+
+/** The first thing in the dialog, above the badge legend. */
+export const WEBSITE_LINK: HelpLink = {
+  label: 'speedygit.com',
+  description: 'Our website, with the user manual for every feature.',
+  url: WEBSITE_URL,
+  telemetryAction: 'helpOpenWebsite',
+};
 
 /**
  * Where users go for help, ordered by how often they need it: reporting an

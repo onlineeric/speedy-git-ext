@@ -45,7 +45,7 @@ description: Speedy Git のツールバーにあるすべてのボタンの機�
 
 ## 設定とヘルプ
 
-![読み込んだコミット数と、View、Remote、Settings、News、Help](../../../../assets/manual/toolbar/options.png)
+![読み込んだコミット数と、View、Remote、Settings、News、Manuals、Help](../../../../assets/manual/toolbar/options.png)
 
 | 項目 | 機能 |
 | --- | --- |
@@ -54,7 +54,8 @@ description: Speedy Git のツールバーにあるすべてのボタンの機�
 | **Remote**（リモート） | [リモートを追加、編集、削除](/ja/manual/manage-remotes/)します |
 | **Settings**（設定） | エディターの設定で [Speedy Git の項目](/ja/manual/all-settings/)を開きます |
 | **News**（ニュース） | 各バージョンの[リリースノート](/ja/manual/help-and-news/#リリースノートを読む)を表示します |
-| **Help**（ヘルプ） | グラフの[バッジを説明](/ja/manual/help-and-news/)し、サポートへのリンクを表示します |
+| **Manuals**（マニュアル） | このマニュアルの英語版をブラウザーで開きます |
+| **Help**（ヘルプ） | グラフの[バッジを説明](/ja/manual/help-and-news/)し、このサイトとサポートへのリンクを表示します |
 
 ## ボタンの文字を隠す
 

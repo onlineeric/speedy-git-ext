@@ -550,6 +550,18 @@ export function GiftIcon({ className, style }: IconProps) {
   );
 }
 
+/** Open book — 12×12, the toolbar's Manuals button. Inherits text color via currentColor */
+export function BookIcon({ className, style }: IconProps) {
+  return (
+    <svg width={12} height={12} viewBox="0 0 12 12" fill="none" className={className} style={style} aria-hidden>
+      <g stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M 6 3.2 C 4.9 2.3 3.2 2 1.2 2.1 V 9.3 C 3.2 9.2 4.9 9.5 6 10.4 C 7.1 9.5 8.8 9.2 10.8 9.3 V 2.1 C 8.8 2 7.1 2.3 6 3.2 Z" />
+        <line x1={6} y1={3.2} x2={6} y2={10.4} />
+      </g>
+    </svg>
+  );
+}
+
 /** Heart — 12×12, for thanking a contributor. Inherits text color via currentColor */
 export function HeartIcon({ className, style }: IconProps) {
   return (

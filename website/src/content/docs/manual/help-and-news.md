@@ -3,12 +3,12 @@ title: Help and News
 description: Look up what a badge means, get support, and read the release notes.
 ---
 
-Two buttons at the right end of the toolbar answer questions without leaving the editor: **Help** explains the badges in
-the graph and links to support, and **News** shows what changed in each version.
+Three buttons at the right end of the toolbar answer questions. **News** shows what changed in each version, **Manuals** opens
+this manual in your browser, and **Help** explains the badges in the graph and links to support.
 
 ## Read the badge legend
 
-Click **Help**. The dialog starts with every kind of badge.
+Click **Help**. Below a link to this website, the dialog shows every kind of badge.
 
 ![The Help dialog with the badge legend](../../../assets/manual/help-and-news/help.png)
 

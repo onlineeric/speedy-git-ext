@@ -316,6 +316,8 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-28: The extension got a **Manuals** button and a website link in **Help**. Updated `toolbar` and `help-and-news`, and
+  retook the pictures that show the right end of the toolbar.
 - 2026-12-28: Renamed the environment's folder from `tools/manual/` to `tools/demo-env-screenshots/`, and tested it.
 - 2026-12-28: Completed groups 3 to 8. Every group was checked by a sub-agent, and the valid findings were fixed. Linked the overview
   chapters to the new ones, and moved the common problems from the Support page to `troubleshooting`.
