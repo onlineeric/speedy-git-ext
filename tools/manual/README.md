@@ -52,7 +52,8 @@ text is in `website/src/content/docs/manual/`.
 
 ## Write a chapter's screenshots
 
-Add `shots/chapters/<chapter>.mjs`. Start from `smoke.mjs`, which uses every helper.
+Add `shots/chapters/<chapter>.mjs`. Start from `smoke.mjs`, which uses every helper. A chapter that needs
+more than the demo has exports `prepare(repo)`, which changes `test-repo` before the editor opens, for that chapter only.
 
 ```js
 import { commit, openMenu } from '../lib/actions.mjs';

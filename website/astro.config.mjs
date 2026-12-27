@@ -67,6 +67,18 @@ export default defineConfig({
             'manual/copy',
           ],
         },
+        {
+          label: 'Work with changes',
+          translations: { 'zh-TW': '處理變更', ja: '変更を扱う' },
+          items: [
+            'manual/uncommitted-changes',
+            'manual/select-files',
+            'manual/stashes',
+            'manual/checkout',
+            'manual/branches',
+            'manual/tags',
+          ],
+        },
       ],
       customCss: ['./src/styles/theme.css'],
       components: {

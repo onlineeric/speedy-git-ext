@@ -188,12 +188,12 @@ A source without a path is a component in `webview-ui/src/components/`.
 | 1. Get started | 4 | 4 | 0 | 0 |
 | 2. Choose what to show | 5 | 5 | 0 | 0 |
 | 3. Explore history | 6 | 6 | 0 | 0 |
-| 4. Work with changes | 6 | 0 | 0 | 6 |
+| 4. Work with changes | 6 | 0 | 6 | 0 |
 | 5. Worktrees | 4 | 0 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **15** | **0** | **6** |
+| **Total** | **46** | **15** | **6** | **0** |
 
 #### 1. Get started
 
@@ -229,12 +229,12 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 4.1 | Uncommitted changes | `uncommitted-changes` | Stage, unstage and discard | `UncommittedContextMenu`, `DiscardDialog`, `DiscardAllDialog` | doing |
-| 4.2 | Select files for… | `select-files` | Stage, unstage, discard or stash only the chosen files | `FilePickerDialog` | doing |
-| 4.3 | Stashes | `stashes` | Create, apply, pop and drop a stash | `StashDialog`, `StashContextMenu` | doing |
-| 4.4 | Checkout | `checkout` | Check out a branch or a commit, double-click a badge, stash first, pull after checkout | `BranchCheckoutDialogs`, `CheckoutWithPullDialog` | doing |
-| 4.5 | Branches | `branches` | Create, rename, delete local and remote branches | `CreateBranchDialog`, `DeleteBranchDialog`, `BranchContextMenu` | doing |
-| 4.6 | Tags | `tags` | Create, push and delete tags | `TagCreationDialog`, `PushTagDialog`, `DeleteTagDialog` | doing |
+| 4.1 | Uncommitted changes | `uncommitted-changes` | Stage, unstage and discard | `UncommittedContextMenu`, `DiscardDialog`, `DiscardAllDialog` | review |
+| 4.2 | Select files for… | `select-files` | Stage, unstage, discard or stash only the chosen files | `FilePickerDialog` | review |
+| 4.3 | Stashes | `stashes` | Create, apply, pop and drop a stash | `StashDialog`, `StashContextMenu` | review |
+| 4.4 | Checkout | `checkout` | Check out a branch or a commit, double-click a badge, stash first, pull after checkout | `BranchCheckoutDialogs`, `CheckoutWithPullDialog` | review |
+| 4.5 | Branches | `branches` | Create, rename, delete local and remote branches | `CreateBranchDialog`, `DeleteBranchDialog`, `BranchContextMenu` | review |
+| 4.6 | Tags | `tags` | Create, push and delete tags | `TagCreationDialog`, `PushTagDialog`, `DeleteTagDialog` | review |
 
 #### 5. Worktrees
 
