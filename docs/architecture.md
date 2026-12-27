@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-25**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-27**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -539,7 +539,7 @@ tools/manual/                     # User manual workspace; never packaged (.vsco
 ├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store
 ├── container/                    # Runs inside: boot, build the extension from a copy of the source, reset the demo
 ├── demo/                         # Demo repositories: DemoRepo (repo.mjs) + one builder per repository
-└── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter)
+└── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter, plus home for the home page)
 ```
 
 ```
@@ -551,10 +551,15 @@ website/                          # speedygit.com (Astro + Starlight); never pac
     ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
     ├── components/
     │   ├── Header.astro          # Replaces Starlight's header; one row when wide, a menu when narrow
+    │   ├── Hero.astro            # Leaves out Starlight's hero on a home page that draws its own title
     │   ├── HeaderLinks.astro     # Features, Manual, Changelog, in the current language
     │   ├── Selectors.astro       # GitHub link, then the theme, language and version selectors
     │   ├── SiteMenu.astro        # Links and selectors for the narrow menus (also Starlight's MobileMenuFooter)
     │   └── VersionSelect.astro   # One entry per major version; replaced by starlight-versions at version 6
+    ├── prototypes/               # Temporary: three styles to choose from, picked by the STYLE variable at build time
+    │   ├── content.ts            # Home page words, pictures and links, shared by every style
+    │   ├── ThemeImage.astro, Footer.astro, base.css  # Shared parts
+    │   └── lane/, bolt/, log/    # One Home.astro and theme.css per style
     ├── content/i18n/             # `site.*` strings per language
     ├── content/docs/             # Pages: English at the root, translations in zh-tw/ and ja/
     │   └── manual/               # Manual chapters

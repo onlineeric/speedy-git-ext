@@ -21,3 +21,10 @@ This is a sample page for the website skeleton. The full chapter comes later.
 
 1. Open a folder that contains a Git repository.
 2. Press `Ctrl+Shift+G` (`Cmd+Shift+G` on a Mac), or click the Speedy Git icon in the Source Control panel.
+
+![The Speedy Git graph of a sample repository](../../../assets/manual/home/graph-dark.png)
+
+:::caution
+Commands shown in red, such as **Drop Commit** and **Reset Current Branch to Here**, can remove commits
+from your branch.
+:::

@@ -8,7 +8,7 @@ the demo environment works. The manual is published on the website, which has it
 ## Resume here
 
 **Next action:** wait for phases 1 and 2 of [`create-website.md`](create-website.md) (website skeleton, then
-look and feel). After them, draft the three prototype chapters: Toolbar, Commit details, Tags (Create Tag only).
+look and feel). After them, draft any two chapters of phase 2 below, and let Eric review them before writing more.
 
 **Branch:** `feature/user-manual-env`, created from `dev`. Once it is merged, start from `dev`.
 

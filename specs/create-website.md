@@ -6,7 +6,8 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 
 ## Resume here
 
-**Next action:** wait for Eric's review of phase 1. Then do phase 2: style prototypes.
+**Next action:** wait for Eric to choose one of the three styles under [Prototypes](#prototypes). Then write its
+colours, type and spacing into this file, clean up as listed there, and do phase 3: the first draft.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
 another branch, and do not merge it into `dev` until Eric asks.
@@ -128,6 +129,24 @@ Our own material to build on: the icon's red branch, green branch and yellow lig
 lanes of the commit graph. Yellow text on white is hard to read, so use yellow for fills and accents. Write
 our own text and draw our own graphics; never copy another site's code, words or pictures.
 
+### Prototypes
+
+Eric asked for a modern and clean look that is easy to maintain and extend, and that does not remind visitors
+of a popular product. Each prototype has a home page and styles the sample manual page.
+
+| `STYLE` | Idea | Colour and type |
+| --- | --- | --- |
+| `lane` | The page is a commit graph: a main line runs down it, and each feature is a branch that merges back. The manual's chapters are commits on the same line | Graph lane colours on neutral grounds, Onest |
+| `bolt` | The icon's bolt: large flat fields, slanted cuts and very bold titles | Yellow, Schibsted Grotesk |
+| `log` | Features are rows that open like commits in the extension | Pine green, Red Hat Text |
+
+To see one, run `STYLE=bolt pnpm dev` in `website/` (`lane` is the default). All three share their words,
+pictures and links through `website/src/prototypes/content.ts`, so a new feature is one entry there. The
+pictures come from `./tools/manual/shoot.sh home`.
+
+After the choice: move the chosen folder out of `src/prototypes/`, delete the other two, their font packages,
+the `STYLE` switch and the `planned` sidebar entries in `astro.config.mjs`.
+
 ## Version selector
 
 Use the Starlight plugin [`starlight-versions`](https://starlight-versions.vercel.app/). It adds the selector
@@ -230,8 +249,8 @@ Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show
 | Phase | Work | Done when | Status |
 | --- | --- | --- | --- |
 | 1. Skeleton | Create `website/`, the header with all four controls (search, theme, language, version), a plain home page and one sample manual page. Move the manual's text and pictures into the website | The site builds, all three languages and both themes switch, `shoot.sh smoke` writes to the new folder, and the extension package contains no website files | review |
-| 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | todo |
-| 3. Prototype chapters | Write Toolbar, Commit details and Tags (Create Tag only) in the chosen style | Eric approves the chapter style | todo |
+| 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | review |
+| 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | todo |
 | 4. First launch | Finish the home page, changelog, support and privacy pages, then deploy by hand. Show only languages that have a translated home page in the selector | `speedygit.com` answers 200 over HTTPS without a redirect, and no page or picture shows personal information | todo |
 | 5. Full manual | Write the remaining chapters in the order set in `specs/create-user-menu.md` | Every chapter there is `done` | todo |
 | 6. Translations | Translate the home page, then the manual chapter by chapter: first Traditional Chinese, then Japanese | Both languages are complete | todo |
@@ -251,6 +270,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-27: Built three style prototypes for phase 2 and took the home page's pictures from the demo. The
+  Chinese and Japanese home pages stay plain until a style is chosen.
 - 2026-12-25: Built the phase 1 skeleton. The home page is plain, `getting-started` is a sample page, and the
   changelog page only links to GitHub until phase 4.
 - 2026-12-25: Saved the handover page as this plan and started phase 1.
