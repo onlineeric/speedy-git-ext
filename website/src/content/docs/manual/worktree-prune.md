@@ -14,7 +14,8 @@ leftover records.
 
 ![The Prune Worktrees dialog](../../../assets/manual/worktree-prune/dialog.png)
 
-Pruning runs `git worktree prune`. It deletes no files, branches or commits. If nothing is stale, the dialog says so.
+Pruning runs `git worktree prune`. It deletes no files or branches, only the records and empty folders left
+behind. If nothing is stale, the dialog says so. To clear a single stale worktree, click **Remove** on its row instead.
 
 A folder on a drive that is not connected also counts as missing. Connect the drive before you prune if you still need that
 worktree.

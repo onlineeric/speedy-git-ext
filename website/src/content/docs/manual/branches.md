@@ -22,8 +22,8 @@ setting, the name starts with that prefix.
 
 ## Rename a branch
 
-Right-click the badge of a local branch, choose **Rename Branch...** type the new name
-and click **OK**.
+Right-click the badge of a local branch, choose **Rename Branch...**, type the new name and
+click **OK**.
 
 ![The Rename Branch dialog](../../../assets/manual/branches/rename.png)
 

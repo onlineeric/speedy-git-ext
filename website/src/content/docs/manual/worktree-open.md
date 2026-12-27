@@ -24,12 +24,13 @@ out without a branch.
 
 ## Open one from the graph
 
-A branch that is checked out in another worktree has a folder icon at the end of its badge. Right-click the badge and choose
+A branch that is checked out in a worktree, other than the main one, has an outline and the **Worktrees** icon at the end of
+its badge. Right-click the badge and choose
 **Open Worktree in New Window**.
 
 ![Open Worktree in New Window in a branch's right-click menu](../../../assets/manual/worktree-open/menu.png)
 
-A worktree without a branch has a badge of its own, with the name of its folder. Right-click it for the same commands.
+A worktree without a branch has a badge of its own, with **detached** and the name of its folder. Right-click it for the same commands.
 
 You can also choose a worktree in the [repository list](/manual/filter-repositories/) to see it in this graph, if it is part
 of your workspace.

@@ -23,10 +23,10 @@ description: 查看儲存庫的所有 worktree，並在獨立的視窗中開啟�
 
 ## 從圖形開啟
 
-如果 branch 已在另一個 worktree 中 checkout，它的標記最後會有資料夾圖示。在標記上按右鍵，選擇 **Open Worktree in New Window**（在新視窗中開啟工作目錄樹）。
+如果 branch 已在主要 worktree 以外的 worktree 中 checkout，它的標記會有外框，最後還有 **Worktrees** 圖示。在標記上按右鍵，選擇 **Open Worktree in New Window**（在新視窗中開啟工作目錄樹）。
 
 ![branch 右鍵選單中的 Open Worktree in New Window](../../../../assets/manual/worktree-open/menu.png)
 
-沒有 branch 的 worktree 有自己的標記，顯示資料夾名稱。在上面按右鍵可使用相同的指令。
+沒有 branch 的 worktree 有自己的標記，顯示 **detached** 和資料夾名稱。在上面按右鍵可使用相同的指令。
 
 如果 worktree 屬於你的工作區，也可以在[儲存庫清單](/zh-tw/manual/filter-repositories/)中選擇它，在這個圖形中查看。

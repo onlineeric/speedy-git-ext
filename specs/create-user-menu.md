@@ -189,11 +189,11 @@ A source without a path is a component in `webview-ui/src/components/`.
 | 2. Choose what to show | 5 | 5 | 0 | 0 |
 | 3. Explore history | 6 | 6 | 0 | 0 |
 | 4. Work with changes | 6 | 6 | 0 | 0 |
-| 5. Worktrees | 4 | 0 | 4 | 0 |
+| 5. Worktrees | 4 | 4 | 0 | 0 |
 | 6. Edit history | 10 | 0 | 0 | 0 |
 | 7. Remotes | 5 | 0 | 0 | 0 |
 | 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **21** | **4** | **0** |
+| **Total** | **46** | **25** | **0** | **0** |
 
 #### 1. Get started
 
@@ -240,10 +240,10 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 5.1 | Create a worktree | `worktree-create` | The Create worktree dialog, folder choice, copying `.env` files | `CreateWorktreeDialog` | review |
-| 5.2 | Open a worktree | `worktree-open` | The Worktrees panel, **Open**, **Reveal**, worktree badges | `WorktreeWidget`, `WorktreeMenuItems` | review |
-| 5.3 | Remove a worktree | `worktree-remove` | Remove a worktree and, if wanted, its branch | `RemoveWorktreeDialog` | review |
-| 5.4 | Prune worktrees | `worktree-prune` | Clean up worktrees whose folders are missing | `WorktreeWidget` | review |
+| 5.1 | Create a worktree | `worktree-create` | The Create worktree dialog, folder choice, copying `.env` files | `CreateWorktreeDialog` | done |
+| 5.2 | Open a worktree | `worktree-open` | The Worktrees panel, **Open**, **Reveal**, worktree badges | `WorktreeWidget`, `WorktreeMenuItems` | done |
+| 5.3 | Remove a worktree | `worktree-remove` | Remove a worktree and, if wanted, its branch | `RemoveWorktreeDialog` | done |
+| 5.4 | Prune worktrees | `worktree-prune` | Clean up worktrees whose folders are missing | `WorktreeWidget` | done |
 
 #### 6. Edit history
 

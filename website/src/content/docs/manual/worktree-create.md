@@ -22,11 +22,12 @@ your unfinished work stays untouched here.
 | Choice | What it does |
 | --- | --- |
 | **Use existing branch** | Checks out the local branch you clicked. Only for local branches |
-| **Create a new branch** | Creates a branch that starts there. Type its name below |
+| **Create a new branch** | Creates a branch that starts there. Type a new name below |
 | **Detached HEAD at** and a name | Checks out the commit without a branch. Good for looking at an old version |
 
-A branch can be checked out in only one worktree. If yours already is, **Use existing branch** is gray, and **Open the
-worktree in new window** takes you there.
+A branch can be checked out in only one worktree. If yours is already open in one, **Use existing branch** is gray, and
+**Open the worktree in new window** takes you there. Git also refuses the branch that is checked out in your main folder:
+choose **Create a new branch** instead.
 
 ## Choose the folder
 
@@ -40,8 +41,10 @@ slash, you can choose between two folders:
 
 ![An existing branch and a flat folder](../../../assets/manual/worktree-create/existing-branch.png)
 
-You can also type a path of your own. Changing the branch's name or the choice above it replaces what you typed. If the
-folder is taken, Speedy Git adds a number to the name.
+If a suggested folder already exists, Speedy Git adds a number to its name. You can also type a path of your own, to a folder
+that does not exist yet. Changing the branch's name or what to check out replaces what you typed.
+
+The dialog runs `git worktree add` and shows the full command.
 
 To keep a choice for next time, click **Use Flatten path by default** or **Use Nested path by default**. The link appears
 only when your choice differs from the saved one. To put worktrees somewhere else, change `speedyGit.worktree.basePath`
@@ -50,5 +53,6 @@ in the [settings](/manual/all-settings/).
 ## Copy your .env files
 
 A new worktree has only the files that Git knows. Check **Copy git ignored .env\* files into the new worktree** to bring
-your local settings along, such as `.env` and `.env.local`. The box is gray when there is nothing to copy. Install packages
-in the new folder yourself.
+your local settings along, such as `.env` and `.env.local`. Only
+files at the top of your repository are copied. The box is gray when there are none. Install packages in the new folder
+yourself.
