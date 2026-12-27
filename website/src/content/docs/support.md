@@ -18,7 +18,7 @@ Include these details, so that the problem can be found faster:
 
 :::caution
 Issues are public. Before you post a screenshot or a log, remove private repository names, branch names,
-addresses and code.
+web and email addresses, and code.
 :::
 
 ## Common problems

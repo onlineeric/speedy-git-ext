@@ -15,7 +15,7 @@ description: 在哪裡尋求 Speedy Git 的協助，以及常見問題的解答�
 - 重現問題的步驟。
 
 :::caution
-issue 是公開的。張貼螢幕截圖或記錄之前，請移除私人的儲存庫（repository）名稱、branch（分支）名稱、地址和程式碼。
+issue 是公開的。張貼螢幕截圖或記錄之前，請移除私人的儲存庫（repository）名稱、branch（分支）名稱、網址、電子郵件地址和程式碼。
 :::
 
 ## 常見問題

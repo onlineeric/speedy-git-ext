@@ -43,6 +43,8 @@ interface HomeText {
   readChapter: string;
   /** Text before and after the keyboard shortcut. */
   open: [string, string];
+  /** The same for the shortcut on a Mac. */
+  openMac: [string, string];
   highlights: { title: string; text: string }[];
   features: Record<FeatureId, { title: string; text: string; imageAlt: string }>;
 }
@@ -56,6 +58,7 @@ const en: HomeText = {
   readManual: 'Read the manual',
   readChapter: 'Read about it in the manual',
   open: ['Install it and press ', ''],
+  openMac: ['', ' on a Mac'],
   highlights: [
     { title: 'Fast on large repositories', text: 'Only the rows you see are drawn, and commits load in batches, so long histories stay responsive.' },
     { title: 'See the command first', text: 'The main dialogs show the exact Git command before you run it.' },
@@ -94,15 +97,16 @@ const zhTw: HomeText = {
   readManual: '閱讀使用手冊',
   readChapter: '在使用手冊中了解更多',
   open: ['安裝後按下 ', ''],
+  openMac: ['Mac 請按 ', ''],
   highlights: [
-    { title: '大型儲存庫也流暢', text: '只繪製畫面上看得到的列，commit（提交）分批載入，歷史再長也能順暢操作。' },
+    { title: '大型儲存庫（repository）也流暢', text: '只繪製畫面上看得到的列，commit（提交）分批載入，歷史再長也能順暢操作。' },
     { title: '先看指令再執行', text: '主要的對話框會先顯示即將執行的 Git 指令。' },
-    { title: '一個 branch，一個資料夾', text: '建立、開啟和移除 worktree，不必切換主要的工作目錄。' },
+    { title: '一個 branch（分支），一個資料夾', text: '建立、開啟和移除 worktree，不必切換主要的工作目錄。' },
   ],
   features: {
     search: {
       title: '搜尋與篩選',
-      text: '搜尋訊息、hash（雜湊值）、作者、branch（分支）和 tag（標籤），再依 branch、作者或 commit 日期縮小範圍。',
+      text: '搜尋訊息、hash（雜湊值）、作者、branch 和 tag（標籤），再依 branch、作者或 commit 日期縮小範圍。',
       imageAlt: '搜尋 commit',
     },
     compare: {
@@ -132,15 +136,16 @@ const ja: HomeText = {
   readManual: 'マニュアルを読む',
   readChapter: 'マニュアルで詳しく見る',
   open: ['インストールしたら ', ' を押すだけ'],
+  openMac: ['Mac では ', ''],
   highlights: [
-    { title: '大きなリポジトリでも高速', text: '表示中の行だけを描画し、コミット（commit）を分割して読み込むため、長い履歴でも快適に操作できます。' },
+    { title: '大きなリポジトリ（repository）でも高速', text: '表示中の行だけを描画し、コミット（commit）を分割して読み込むため、長い履歴でも快適に操作できます。' },
     { title: '実行前にコマンドを確認', text: '主なダイアログでは、実行される Git コマンドを事前に確認できます。' },
-    { title: 'ブランチごとに一つのフォルダー', text: 'メインの作業ツリーを切り替えずに、ワークツリーを作成、表示、削除できます。' },
+    { title: 'ブランチ（branch）ごとに一つのフォルダー', text: 'メインの作業ツリーを切り替えずに、ワークツリーを作成、表示、削除できます。' },
   ],
   features: {
     search: {
       title: '検索とフィルター',
-      text: 'メッセージ、ハッシュ（hash）、作者、ブランチ（branch）、タグ（tag）を検索し、ブランチ、作者、コミット日で絞り込めます。',
+      text: 'メッセージ、ハッシュ（hash）、作者、ブランチ、タグ（tag）を検索し、ブランチ、作者、コミット日で絞り込めます。',
       imageAlt: 'コミットの検索',
     },
     compare: {

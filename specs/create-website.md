@@ -253,13 +253,13 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | Part | State | Left to do |
 | --- | --- | --- |
 | Style, header, footer, selectors, search | Ready for inspection | |
-| Home page | Ready for inspection, in all three languages | Link **Compare** and **Worktrees** to their chapters once they exist |
+| Home page | Ready for inspection, in all three languages | |
 | Changelog | Ready for inspection, generated from `CHANGELOG.md` in English | |
-| Support | Ready for inspection, in all three languages | Move the common problems to the `troubleshooting` chapter and link to it |
+| Support | Ready for inspection, in all three languages | |
 | Privacy | Ready for inspection, in all three languages; matches 5.27.2 | |
 | 404 | Ready for inspection, in all three languages | |
 | Preview picture for shared links | Ready for inspection: `website/public/social.png` | |
-| Manual | 10 of 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
+| Manual | All 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
 | Accessibility and speed check | Lighthouse on 27 December 2026, on the home page and two chapters: accessibility 100, performance 97 to 98 | Repeat at the end of phase 4, with a keyboard test |
 | Hosting, domain and automatic deployment | Not in this phase | Phase 5 |
 

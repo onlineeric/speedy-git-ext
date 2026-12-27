@@ -7,11 +7,13 @@ description: What the Speedy Git extension and this website collect, and how to 
 
 ### Usage statistics
 
-Speedy Git collects anonymous usage statistics to find errors and to decide what to improve. They contain:
+Speedy Git collects anonymous usage statistics to find errors and to decide what to improve. They go to Microsoft's
+Azure Application Insights service, and contain:
 
-- which features are used, whether they succeeded, and standard error codes
-- how long operations take, with commit counts only as rough ranges
-- the versions of the editor, the operating system and Speedy Git
+- which features are used, whether they succeeded or were canceled, and standard error codes
+- how long operations and starting up take, with commit counts only as rough ranges
+- how many repositories and folders are open, and roughly how many graphs
+- the editor, the operating system and Speedy Git, with their versions, and whether the editor runs on your computer, on the web or remotely
 - your choices for some Speedy Git settings
 - the anonymous machine and session identifiers that VS Code provides
 
@@ -28,6 +30,7 @@ They never contain:
 editor. Either one stops all collection at once.
 
 **To check what is sent,** open the **Speedy Git Telemetry** output channel, which records every event.
+The editor, version and identifier values are added to each event when it is sent.
 [telemetry.json](https://github.com/onlineeric/speedy-git-ext/blob/main/telemetry.json) lists all possible events.
 
 ### Connections to other services
@@ -38,9 +41,12 @@ editor. Either one stops all collection at once.
 | GitHub | To find author pictures, if `origin` is on github.com | The repository's name and the hash of a commit by that author |
 | Gravatar | To find author pictures that GitHub has not provided | An MD5 hash of the author's email address |
 
-Set `speedyGit.avatars.enabled` to off to show no pictures. Speedy Git then does not ask GitHub or Gravatar for them.
+Set `speedyGit.avatars.enabled` to off to show no pictures. Speedy Git then starts no new requests for them.
 
-Signing in to GitHub is optional. Speedy Git uses it only to find author pictures.
+The release notes under **News** can show the GitHub pictures of people who contributed. They are loaded from GitHub when you open the notes.
+
+Signing in to GitHub is optional. GitHub asks you to give access to your repositories, private ones included, because it
+offers no smaller permission that works for them. Speedy Git sends the sign-in to GitHub with each picture request, and uses it for nothing else.
 
 ## This website
 

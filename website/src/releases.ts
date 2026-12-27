@@ -16,7 +16,7 @@ export function releasesLoader(): Loader {
       const changelog = await readFile(fileURLToPath(new URL('../CHANGELOG.md', config.root)), 'utf8');
       store.clear();
       for (const release of changelog.split(/^(?=## \[)/m)) {
-        const [, version, date] = /^## \[([\d.]+)\] - (\S+)/.exec(release) ?? [];
+        const [, version, date] = /^## \[([\d.]+)\] - (?:pre-release - )?(\S+)/.exec(release) ?? [];
         if (!version?.startsWith(`${MAJOR_VERSION}.`)) continue;
         const sections = release.split(/^(?=### )/m).slice(1).filter((section) => !HIDDEN_SECTIONS.test(section));
         if (sections.length === 0) continue;

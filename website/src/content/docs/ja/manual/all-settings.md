@@ -50,7 +50,7 @@ description: Speedy Git のすべての設定と初期値です。
 | --- | --- | --- |
 | `speedyGit.avatars.enabled` | [作者の画像](/ja/manual/avatars/)を表示します | オン |
 | `speedyGit.avatars.refreshDays` | 画像を保存しておく日数です。過ぎると問い合わせ直します。1 から 365 まで指定できます | `30` |
-| `speedyGit.autolinks.remoteProvider.enabled` | GitHub と GitLab の参照を[リンク](/ja/manual/autolinks/)にします | オン |
+| `speedyGit.autolinks.remoteProvider.enabled` | GitHub と GitLab の参照を[自動リンク](/ja/manual/autolinks/)にします | オン |
 | `speedyGit.autolinks.custom` | 自分で作ったリンクの規則です | 空 |
 
 リンクの規則は、`settings.json` では次のように書きます。

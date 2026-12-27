@@ -67,7 +67,7 @@ Right-click a branch badge. The first group acts on the branch. Below it are the
 ![The right-click menu of a tag](../../../assets/manual/right-click-menus/tag.png)
 
 A tag's menu has [**Merge into Current Branch**](/manual/merge/), [**Push Tag**](/manual/tags/), [**Delete Tag**](/manual/tags/), [**Create worktree…**](/manual/worktree-create/), the two compare
-commands and **Copy Tag Name**, and the same commands for the commit as a branch.
+commands and [**Copy Tag Name**](/manual/copy/), and the same commands for the commit as a branch.
 
 ## Stash
 
@@ -95,8 +95,8 @@ commands and **Copy Tag Name**, and the same commands for the commit as a branch
 
 ## Worktree
 
-A worktree that has a commit checked out instead of a branch has a badge of its own. Its menu has **Open Worktree in New
-Window** and **Remove Worktree…**.
+A worktree that has a commit checked out instead of a branch has a badge of its own. Its menu has
+[**Open Worktree in New Window**](/manual/worktree-open/) and [**Remove Worktree…**](/manual/worktree-remove/).
 
 ## Authors, dates and the toolbar
 

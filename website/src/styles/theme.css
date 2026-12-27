@@ -72,3 +72,9 @@
 /* Notes stay neutral, so that colour is left for warnings. */
 .starlight-aside--note { background: var(--sl-color-gray-6); border-color: var(--sl-color-gray-4); --sl-color-asides-text-accent: var(--sl-color-white); color: var(--sl-color-white); }
 .starlight-aside--note .starlight-aside__title { color: var(--sl-color-white); }
+
+/* On a phone, a long setting name would leave no room for the columns beside it. */
+@media (max-width: 50rem) {
+  .sl-markdown-content td code { overflow-wrap: anywhere; }
+  .sl-markdown-content td:first-child { min-width: 7rem; }
+}
