@@ -57,7 +57,7 @@ The manual's text and pictures are part of the website (`website/`); `tools/demo
 screenshot scripts. Before any manual work read
 `specs/create-user-menu.md` (plan, progress, where to resume), then `tools/demo-env-screenshots/README.md` (the environment). In short: `./tools/demo-env-screenshots/start.sh [name]` builds the current
 source into a Docker demo, `./tools/demo-env-screenshots/shoot.sh [--name <name>] <chapter>` retakes a chapter's screenshots. Each agent
-uses its own named environment. A change to a menu, dialog or toolbar item makes that chapter's screenshots out of date.
+uses its own named environment.
 
 ### Website
 
@@ -71,6 +71,18 @@ pnpm dev       # live preview, without search
 pnpm build     # build to website/dist/
 pnpm preview   # serve the build as Cloudflare does, with search
 ```
+
+### Keep the Website Current (required)
+
+When a change affects what users see or do (a menu, dialog, button, setting, shortcut or behavior), update the website in
+the same change: the manual chapter in all three languages, its screenshots, and the home, Support or Privacy page if
+affected. If nothing needs updating, say so in the summary.
+
+- The "Chapters" tables in `specs/create-user-menu.md` show which chapter covers which component.
+- Retake only the affected chapters' screenshots. Commit hashes in the demo differ every time, so retaking all of them
+  changes every picture for nothing.
+- Internal refactors and tests need no website update.
+- The Changelog page is built from `CHANGELOG.md`; never edit it separately.
 
 ## Architecture
 
