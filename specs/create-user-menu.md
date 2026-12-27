@@ -192,8 +192,8 @@ A source without a path is a component in `webview-ui/src/components/`.
 | 5. Worktrees | 4 | 4 | 0 | 0 |
 | 6. Edit history | 10 | 10 | 0 | 0 |
 | 7. Remotes | 5 | 5 | 0 | 0 |
-| 8. Customize and reference | 6 | 0 | 0 | 0 |
-| **Total** | **46** | **40** | **0** | **0** |
+| 8. Customize and reference | 6 | 0 | 6 | 0 |
+| **Total** | **46** | **40** | **6** | **0** |
 
 #### 1. Get started
 
@@ -274,12 +274,12 @@ A source without a path is a component in `webview-ui/src/components/`.
 
 | No. | Chapter | File name | Covers | Main source | Status |
 | --- | --- | --- | --- | --- | --- |
-| 8.1 | View settings | `view-settings` | The View dialog: columns, order and widths, the Git tab | `ViewSettingsDialog`, `GitSettingsSection` | todo |
-| 8.2 | Avatars | `avatars` | Author pictures, GitHub sign-in, cache | `AvatarSettingsSection` | todo |
-| 8.3 | Autolinks | `autolinks` | Links for issues, pull requests and tickets | `AutolinkSettingsSection` | todo |
-| 8.4 | All settings | `all-settings` | Every VS Code setting | `package.json` (configuration) | todo |
-| 8.5 | Keyboard shortcuts | `keyboard-shortcuts` | Every key in the graph, panels and dialogs | `webview-ui/src/App.tsx`, `package.json` (keybindings) | todo |
-| 8.6 | Troubleshooting | `troubleshooting` | Common problems; replaces that part of the Support page | `website/src/content/docs/support.md` | todo |
+| 8.1 | View settings | `view-settings` | The View dialog: columns, order and widths, the Git tab | `ViewSettingsDialog`, `GitSettingsSection` | review |
+| 8.2 | Avatars | `avatars` | Author pictures, GitHub sign-in, cache | `AvatarSettingsSection` | review |
+| 8.3 | Autolinks | `autolinks` | Links for issues, pull requests and tickets | `AutolinkSettingsSection` | review |
+| 8.4 | All settings | `all-settings` | Every VS Code setting | `package.json` (configuration) | review |
+| 8.5 | Keyboard shortcuts | `keyboard-shortcuts` | Every key in the graph, panels and dialogs | `webview-ui/src/App.tsx`, `package.json` (keybindings) | review |
+| 8.6 | Troubleshooting | `troubleshooting` | Common problems; replaces that part of the Support page | `website/src/content/docs/support.md` | review |
 
 Checked against the code: every item in the right-click menus and the toolbar, the main dialogs and all settings in
 `package.json` have a chapter. Initializing and updating a submodule exist only in the backend, without a button, so

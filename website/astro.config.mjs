@@ -116,6 +116,18 @@ export default defineConfig({
             'manual/manage-remotes',
           ],
         },
+        {
+          label: 'Customize and reference',
+          translations: { 'zh-TW': '自訂與參考', ja: 'カスタマイズとリファレンス' },
+          items: [
+            'manual/view-settings',
+            'manual/avatars',
+            'manual/autolinks',
+            'manual/all-settings',
+            'manual/keyboard-shortcuts',
+            'manual/troubleshooting',
+          ],
+        },
       ],
       customCss: ['./src/styles/theme.css'],
       components: {
