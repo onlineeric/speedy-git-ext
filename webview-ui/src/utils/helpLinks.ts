@@ -19,6 +19,9 @@ const REPOSITORY_URL = 'https://github.com/onlineeric/speedy-git-ext';
 /** The issues URL, shown verbatim in the dialog so it can be read and copied. */
 export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 
+/** Where contributors send a fix, linked from the 6.0.0 release notes. */
+export const PULL_REQUESTS_URL = `${REPOSITORY_URL}/pulls`;
+
 /**
  * The Help dialog's own slice of the closed telemetry catalog. `Extract` keeps
  * it tied to `UiAction` (renaming an action there is a compile error here) while

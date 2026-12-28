@@ -54,7 +54,7 @@ import {
   whatsNewBodyTextClassName,
   type ScreenshotPinSpec,
 } from './whatsNewBlocks';
-import { MANUAL_URL, WEBSITE_URL } from '../utils/helpLinks';
+import { ISSUES_URL, MANUAL_URL, PULL_REQUESTS_URL, WEBSITE_URL } from '../utils/helpLinks';
 import {
   ADDED_COLOR,
   DELETED_COLOR,
@@ -98,7 +98,7 @@ export interface WhatsNewEntry {
    */
   version: string;
   /** One line under the title saying what the release is about; the hero's big type. */
-  headline: string;
+  headline: ReactNode;
   /** Optional decorative visual shown beside the headline in the dialog's hero. */
   illustration?: ReactNode;
   content: ReactNode;
@@ -113,7 +113,15 @@ export interface WhatsNewEntry {
 export const WHATS_NEW_ENTRIES: readonly WhatsNewEntry[] = [
   {
     version: '6.0.0',
-    headline: 'Speedy Git has a website, and a manual for every feature.',
+    headline: (
+      <>
+        Speedy Git has a website:{' '}
+        <ExternalLink url={WEBSITE_URL} telemetryAction="whatsNewOpenWebsite">
+          <span className="font-bold">speedygit.com</span>
+        </ExternalLink>
+        , and a manual for every feature.
+      </>
+    ),
     illustration: <WebsiteIllustration />,
     content: (
       <div className="space-y-6">
@@ -156,6 +164,24 @@ export const WHATS_NEW_ENTRIES: readonly WhatsNewEntry[] = [
               opens the manual at any time. <UiLabel>Help</UiLabel> now starts with a link to the website.
             </p>
           </div>
+        </WhatsNewSection>
+
+        <WhatsNewSection title="Native Japanese or German speaker?">
+          <p className={`${bodyTextClassName} mb-3`}>
+            Please check the user manual in your language. If you find a translation problem, report it on{' '}
+            <ExternalLink url={ISSUES_URL}>GitHub Issues</ExternalLink>. You are also welcome to fix it yourself, send a{' '}
+            <ExternalLink url={PULL_REQUESTS_URL}>pull request</ExternalLink> and become a contributor.
+          </p>
+          <FeatureGrid>
+            <FeatureCard mark="あ" title="日本語" accent={SHOWCASE_RED_COLOR}>
+              日本語が母語の方へ：マニュアルの翻訳をぜひご確認ください。おかしな訳を見つけたら、GitHub の Issue でお知らせください。修正の
+              Pull Request も歓迎します。
+            </FeatureCard>
+            <FeatureCard mark="ß" title="Deutsch" accent={SHOWCASE_ORANGE_COLOR}>
+              Ist Deutsch Ihre Muttersprache? Dann prüfen Sie bitte das Handbuch. Übersetzungsfehler können Sie als Issue
+              auf GitHub melden oder selbst mit einem Pull Request beheben.
+            </FeatureCard>
+          </FeatureGrid>
         </WhatsNewSection>
       </div>
     ),

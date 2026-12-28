@@ -22,14 +22,25 @@ import { HeartIcon } from './icons';
 
 export const whatsNewBodyTextClassName = 'text-xs leading-relaxed text-[var(--vscode-descriptionForeground)]';
 
+/** Which link was opened: the website, the manual, or anything on GitHub. */
+type WhatsNewLinkAction = Extract<UiAction, 'whatsNewOpenContribution' | 'whatsNewOpenWebsite' | 'whatsNewOpenManual'>;
+
 /** A link out of the dialog; the webview cannot navigate itself. */
-export function ExternalLink({ url, children }: { url: string; children: ReactNode }) {
+export function ExternalLink({
+  url,
+  telemetryAction = 'whatsNewOpenContribution',
+  children,
+}: {
+  url: string;
+  telemetryAction?: WhatsNewLinkAction;
+  children: ReactNode;
+}) {
   return (
     <button
       type="button"
       className="font-medium underline decoration-dotted underline-offset-2 text-[var(--vscode-textLink-foreground)] hover:text-[var(--vscode-textLink-activeForeground)]"
       onClick={() => {
-        trackUiInteraction('whatsNewDialog', 'whatsNewOpenContribution');
+        trackUiInteraction('whatsNewDialog', telemetryAction);
         rpcClient.openExternal(url);
       }}
     >
@@ -153,7 +164,7 @@ interface LinkCardProps {
   /** The address as shown on the card, without `https://`. */
   address: string;
   url: string;
-  telemetryAction: Extract<UiAction, 'whatsNewOpenWebsite' | 'whatsNewOpenManual'>;
+  telemetryAction: WhatsNewLinkAction;
   /** A `SHOWCASE_*` color; the card's border, wash and tile all derive from it. */
   accent: string;
   children: ReactNode;

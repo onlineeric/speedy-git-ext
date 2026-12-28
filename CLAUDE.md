@@ -309,7 +309,7 @@ Menu/dialog composition:
 
   **What's New Design requirements — the 5.16.0 entry is the reference implementation; match it.** The dialog advertises a feature, so it must look like a poster, not a wall of text a user reflexively closes:
 
-  - **Hero**: version as a small pill, the headline in large bold type over the gradient, and an `illustration` beside it when the feature can be shown — ideally a small animated miniature of the real UI (`AutosquashIllustration`), static under reduced motion.
+  - **Hero**: version as a large pill, the headline in large bold type over the gradient, and an `illustration` beside it when the feature can be shown — ideally a small animated miniature of the real UI (`AutosquashIllustration`), static under reduced motion.
   - **Compose from `whatsNewBlocks.tsx`, never paragraphs**: `ContributorThanks` (avatar ribbon) first when a contributor was involved, `WhatsNewSection` captions, `FeatureCard`s in a `FeatureGrid` for parallel options, `StepFlow`/`Step` for a workflow. Keep each card's text to a sentence or two.
   - **Name the git flag** on a card that maps to one (`gitFlag="--fixup"`), so git users can connect the UI to what they already know.
   - **Every menu item or control name is a `UiLabel`** — the orange marker highlight, which wraps rather than overflowing a narrow card — so readers can spot the exact text in the real UI. Spell it exactly as the menu does.

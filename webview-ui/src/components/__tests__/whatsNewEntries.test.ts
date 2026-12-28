@@ -31,7 +31,7 @@ describe('whatsNewEntries', () => {
 
   it('gives every entry a headline and content', () => {
     for (const entry of WHATS_NEW_ENTRIES) {
-      expect(entry.headline.trim(), `${entry.version} headline`).not.toBe('');
+      expect(entry.headline, `${entry.version} headline`).toBeTruthy();
       expect(entry.content, `${entry.version} content`).toBeTruthy();
     }
   });
