@@ -65,7 +65,7 @@ function button(label, { width, color, icon = '', first = false }) {
 
 /** The small line under the buttons. */
 const editors = {
-  html: '<p>Other editors: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and more, via Open VSX Registry.</p>',
+  html: '<p>Other editors: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and more, via the Open VSX Registry.</p>',
   css: '#slice { padding-bottom: 20px; } p { margin: 0; max-width: 690px; color: #969d9d; font-size: 15px; }',
 };
 

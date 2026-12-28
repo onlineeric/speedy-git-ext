@@ -8,7 +8,8 @@ test-repo/**
 .claude/**
 .codex/**
 .specify/**
-resources/readme/**
+resources/**
+!resources/speedy-git-ext-icon-128.png
 docs/**
 !docs/signing-verification.md
 !docs/telemetry.md

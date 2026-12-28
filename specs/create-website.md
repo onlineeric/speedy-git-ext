@@ -58,7 +58,7 @@ Agreed with Eric:
 | Languages | English, Traditional Chinese, Simplified Chinese, Japanese and German, with a selector. Every page exists in all of them, except the changelog |
 | Versions | A version selector like Biome's, with one entry per major version only. Each version shows its own content, above all in the manual |
 | Cursor's name | Always "Grok Build (Cursor)", because Cursor was [renamed](https://grok.com/news/cursor-is-now-grok-build) but is still the better-known name. |
-| Other editors | One "Install for other editors" button to Open VSX, with a small line naming the most used ones, by our telemetry: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf). Taglines say "VS Code, Grok Build (Cursor) and other compatible editors". Windsurf was [renamed](https://devin.ai/blog/windsurf-is-now-devin-desktop) Devin Desktop |
+| Other editors | One "Install for other editors" button to the Open VSX Registry, with a small line naming the most used ones, by our telemetry: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf). Taglines say "VS Code, Grok Build (Cursor) and other compatible editors". Windsurf was [renamed](https://devin.ai/blog/windsurf-is-now-devin-desktop) Devin Desktop |
 | Editor icons | On buttons and in tables, the editor's own icon comes before its name: `vscode-icon`, `cursor-icon` and `antigravity-icon`, each a `<span class="…">`. The button for other editors shows the last two, the most used ones |
 | License link | Stays in the footer |
 | Links | A link to another website opens in a new tab, one within the website in the same tab. `src/middleware.ts` does this on every page, so write links as usual |
@@ -99,7 +99,7 @@ selector, version selector. On a phone, the links and selectors move into a menu
    command, and worktrees.
 4. **Feature sections,** each with a picture and a link to its chapter: search and filter, compare, history
    editing, worktrees.
-5. **Install:** links to the VS Code Marketplace and Open VSX (for other editors), and the shortcut `Ctrl+Shift+G`.
+5. **Install:** links to the VS Code Marketplace and the Open VSX Registry (for other editors), and the shortcut `Ctrl+Shift+G`.
 6. **Footer:** GitHub, support, changelog, privacy and license.
 
 Take the feature texts from `README.md`. Do not invent user numbers, ratings, customer logos or quotes.

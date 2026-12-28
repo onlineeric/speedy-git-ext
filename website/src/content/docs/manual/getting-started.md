@@ -13,7 +13,7 @@ compatible editors. This page takes you from installing it to seeing your first 
 | Editor | Install from |
 | --- | --- |
 | <span class="vscode-icon"></span>VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
-| <span class="cursor-icon"></span>Grok Build (Cursor), <span class="antigravity-icon"></span>Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and other compatible editors | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
+| <span class="cursor-icon"></span>Grok Build (Cursor), <span class="antigravity-icon"></span>Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and other compatible editors | [Open VSX Registry](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 The easiest way is to open the **Extensions** view in your editor and search for `Speedy Git`. Git itself must be installed on
 your computer.

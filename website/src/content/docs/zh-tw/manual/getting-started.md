@@ -12,7 +12,7 @@ Speedy Git 在 VS Code、Grok Build (Cursor) 及其他相容編輯器中，以�
 | 編輯器 | 安裝來源 |
 | --- | --- |
 | <span class="vscode-icon"></span>VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=onlineeric.speedy-git-ext) |
-| <span class="cursor-icon"></span>Grok Build (Cursor)、<span class="antigravity-icon"></span>Antigravity IDE、Kiro、code-server、Devin Desktop (Windsurf) 及其他相容編輯器 | [Open VSX](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
+| <span class="cursor-icon"></span>Grok Build (Cursor)、<span class="antigravity-icon"></span>Antigravity IDE、Kiro、code-server、Devin Desktop (Windsurf) 及其他相容編輯器 | [Open VSX Registry](https://open-vsx.org/extension/onlineeric/speedy-git-ext) |
 
 最簡單的方法是在編輯器開啟 **Extensions**（延伸模組）檢視，然後搜尋 `Speedy Git`。電腦必須已安裝 Git。
 
