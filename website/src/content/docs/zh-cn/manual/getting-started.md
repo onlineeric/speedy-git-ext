@@ -45,4 +45,4 @@ Speedy Git 在 VS Code 或 Grok Build (Cursor) 中，以图形显示 Git 仓库�
 
 对 commit、branch 或 tag 能做的事，几乎都在它的[右键菜单](/zh-cn/manual/right-click-menus/)中。
 
-本手册说明的是 Speedy Git 5.27.2。较新版本的界面可能略有不同，[更新日志](/zh-cn/changelog/)列出了变更内容。如果遇到问题，请参阅[疑难解答](/zh-cn/manual/troubleshooting/)。
+本手册说明的是 Speedy Git 6.0.0。较新版本的界面可能略有不同，[更新日志](/zh-cn/changelog/)列出了变更内容。如果遇到问题，请参阅[疑难解答](/zh-cn/manual/troubleshooting/)。

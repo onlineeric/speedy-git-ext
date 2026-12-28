@@ -51,6 +51,6 @@ Viele Editoren verwenden `Ctrl+Shift+G` auch für die Ansicht **Source Control**
 Fast alles, was Sie mit einem Commit, einem Branch oder einem Tag tun können, steht in seinem
 [Kontextmenü](/de/manual/right-click-menus/).
 
-Dieses Handbuch beschreibt Speedy Git 5.27.2. Eine neuere Version kann etwas anders aussehen; der
+Dieses Handbuch beschreibt Speedy Git 6.0.0. Eine neuere Version kann etwas anders aussehen; der
 [Changelog](/de/changelog/) führt die Änderungen auf. Wenn etwas nicht funktioniert, hilft die
 [Problembehandlung](/de/manual/troubleshooting/).

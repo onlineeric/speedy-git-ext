@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const MAJOR_VERSION = '5';
+const MAJOR_VERSION = '6';
 /** Thanks to named people, and changes that users never notice. Both stay in the repository's file. */
 const HIDDEN_SECTIONS = /^### (Credits|Internal)\b/;
 

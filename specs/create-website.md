@@ -187,9 +187,9 @@ How to use it:
 The version selector on an unversioned page should lead to that version's manual, not to a missing page.
 Check this when the plugin is added.
 
-**At the version 6 release,** two things still say version 5 and must change together with the extension: `MAJOR_VERSION` in
-`src/releases.ts`, which the changelog page needs once `CHANGELOG.md` has a version 6 entry, and "5.27.2" in
-`getting-started` and `select-files`, in every language.
+**Done for the version 6 release:** `MAJOR_VERSION` in `src/releases.ts`, so the changelog page lists version 6 only; the
+version in that page's text; and "6.0.0" in `getting-started` and `select-files`, in every language. Change the same
+places for the next major version.
 
 ## Languages and theme
 
@@ -270,7 +270,7 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | Home page | Ready for inspection, in all five languages | |
 | Changelog | Ready for inspection, generated from `CHANGELOG.md` in English | |
 | Support | Ready for inspection, in all five languages | |
-| Privacy | Ready for inspection, in all five languages; matches 5.27.2 | |
+| Privacy | Ready for inspection, in all five languages; matches 6.0.0 | |
 | 404 | Ready for inspection, in all five languages | |
 | Preview picture for shared links | Ready for inspection: `website/public/social.png` | |
 | Manual | All 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
@@ -300,6 +300,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Moved the site to version 6.0.0, together with the extension's changelog and What's New notes. `/manual/`, which the
+  README and the What's New window show, now redirects to `getting-started` in every language (`public/_redirects`).
 - 2026-12-28: Eric agreed on the deployment rules. Added the workflow; nothing is deployed or configured in Cloudflare yet.
 - 2026-12-28: Eric asked for Simplified Chinese and German. Added both to the selector, with every page and all
   46 manual chapters.

@@ -39,7 +39,7 @@ Git kann eine gestagte Umbenennung nicht zusammen mit nur einigen Dateien stashe
 
 :::caution
 Verwerfen Sie geänderte Dateien und neue Dateien (gekennzeichnet mit **U**) in zwei getrennten Schritten. Verwerfen Sie beide zusammen,
-löscht Version 5.27.2 die neuen Dateien, lässt aber die Änderungen in den anderen bestehen.
+löscht Version 6.0.0 die neuen Dateien, lässt aber die Änderungen in den anderen bestehen.
 :::
 
 :::danger

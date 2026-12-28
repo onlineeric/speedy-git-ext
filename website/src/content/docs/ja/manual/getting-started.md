@@ -45,4 +45,4 @@ Speedy Git は、Git リポジトリ（repository）の履歴を VS Code や Gro
 
 コミット、ブランチ、タグに対する操作のほとんどは、[右クリックメニュー](/ja/manual/right-click-menus/)にあります。
 
-このマニュアルは Speedy Git 5.27.2 について説明しています。新しいバージョンでは、画面が少し異なることがあります。変更点は[変更履歴](/ja/changelog/)をご覧ください。うまく動かない場合は、[トラブルシューティング](/ja/manual/troubleshooting/)をご覧ください。
+このマニュアルは Speedy Git 6.0.0 について説明しています。新しいバージョンでは、画面が少し異なることがあります。変更点は[変更履歴](/ja/changelog/)をご覧ください。うまく動かない場合は、[トラブルシューティング](/ja/manual/troubleshooting/)をご覧ください。

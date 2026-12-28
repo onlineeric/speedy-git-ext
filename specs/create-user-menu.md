@@ -40,7 +40,7 @@ Agreed with Eric:
 - `toolbar` and `commit-details` are good. They are the standard for every other chapter.
 - Every chapter exists in English, Traditional Chinese, Simplified Chinese, Japanese and German.
 - Eric says how many chapters to complete before each inspection. Stop there and show him.
-- The manual describes version 5.27.2.
+- The manual describes version 6.0.0. Its pictures were taken from 5.27.2 plus the **Manuals** button, which look the same.
 - `avatars` describes GitHub sign-in in words, without a picture.
 - Translated pages follow the rules under [Translations](#translations), in every language, including any added later.
 - The agent checks the Simplified Chinese, Japanese and German text; Eric checks the Traditional Chinese. In these three languages, the

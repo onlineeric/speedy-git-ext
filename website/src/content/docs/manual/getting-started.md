@@ -49,5 +49,5 @@ The lightning icon returns you to a graph of that repository, or opens a new one
 
 Almost everything you can do with a commit, a branch or a tag is in its [right-click menu](/manual/right-click-menus/).
 
-This manual describes Speedy Git 5.27.2. A newer version may look slightly different; the [changelog](/changelog/) lists what changed.
+This manual describes Speedy Git 6.0.0. A newer version may look slightly different; the [changelog](/changelog/) lists what changed.
 If something does not work, see [Troubleshooting](/manual/troubleshooting/).

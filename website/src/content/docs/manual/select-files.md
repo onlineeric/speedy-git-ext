@@ -36,7 +36,7 @@ If you have renamed a file, use [Stash Everything…](/manual/stashes/#create-a-
 rename together with only some files.
 
 :::caution
-Discard changed files and new files (marked **U**) in two separate steps. In version 5.27.2, discarding both together deletes
+Discard changed files and new files (marked **U**) in two separate steps. In version 6.0.0, discarding both together deletes
 the new files but leaves the changes in the others.
 :::
 
