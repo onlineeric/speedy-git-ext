@@ -1,0 +1,68 @@
+# Deploys website/ when the version in the root package.json changes:
+# main to speedygit.com, dev to dev.speedygit.com. "Run workflow" deploys either one without a new version.
+name: Deploy website
+
+on:
+  push:
+    branches: [main, dev]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website-${{ github.ref }}
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check whether the version changed
+        id: version
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          current=$(jq -r .version ../package.json)
+          previous=
+          # Without a readable previous commit (manual run, new branch), deploy.
+          if [ -n "$BEFORE" ] && git fetch --quiet --depth=1 origin "$BEFORE"; then
+            previous=$(git show "$BEFORE:package.json" | jq -r .version)
+          fi
+          echo "Previous: ${previous:-none}, current: $current"
+          if [ "$current" != "$previous" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.changed
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Build
+        if: steps.version.outputs.changed
+        run: |
+          corepack enable
+          node scripts/set-version.mjs
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Keep the dev site out of search engines
+        if: steps.version.outputs.changed && github.ref_name == 'dev'
+        run: printf '/*\n  X-Robots-Tag: noindex\n' > dist/_headers
+
+      - name: Deploy
+        if: steps.version.outputs.changed
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ github.ref_name == 'dev' && 'dev' || '' }}
+        run: |
+          version=$(jq -r .version package.json)
+          pnpm exec wrangler deploy --env="$TARGET" --message "v$version ($GITHUB_SHA)"

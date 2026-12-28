@@ -7,8 +7,8 @@ own plan, chapter by chapter, is in [`create-user-menu.md`](create-user-menu.md)
 ## Resume here
 
 **Next action:** wait. The whole website, with the complete manual, is ready for Eric's inspection. Apply his comments first.
-The chapters are tracked in [`create-user-menu.md`](create-user-menu.md#chapters). Do not plan or do any deployment work until
-he is happy with the website.
+The chapters are tracked in [`create-user-menu.md`](create-user-menu.md#chapters). Deployment (phase 5) is being
+set up with Eric in a separate chat.
 
 **Branch:** `feature/user-manual-env`. The website and the manual are both built there. Do not create
 another branch, and do not merge it until Eric asks. It was rebased on `main` (5.27.2) on 27 December 2026.
@@ -64,7 +64,8 @@ Agreed with Eric:
 | Changelog | English only. Readers can use their browser's translation |
 | Simplified Chinese, Japanese and German text | Checked by the agent. In these languages, the footer asks readers to report a wrong translation, with a correction, as a GitHub issue |
 | Manual | Published as web pages on this site, still written in Markdown |
-| Deployment | Automatic through GitHub Actions when `main` changes, but only if the website version number changed. Its own phase, after Eric is happy with the website |
+| Deployment | Automatic through GitHub Actions when the version in the root `package.json` changes: `main` goes straight to production, `dev` to the dev site. See [Hosting](#hosting-on-cloudflare-workers) |
+| Website version number | Same minor and patch as the extension, own major: Speedy Git 6.1.3 is website 1.1.3. The deployment sets it with `website/scripts/set-version.mjs`; the number in `website/package.json` is not kept current |
 | Statistics | Only what Cloudflare provides by itself. No analytics code in the website |
 
 Working defaults, until Eric says otherwise:
@@ -75,7 +76,6 @@ Working defaults, until Eric says otherwise:
 | Translations | `/zh-tw/`, `/zh-cn/`, `/ja/` and `/de/`, as separate pages. Nothing is translated while the site runs. Simplified Chinese was converted from the Traditional Chinese text that Eric checks, with mainland terms, then corrected |
 | Theme at first visit | Follow the visitor's system setting |
 | Screenshots | One English set shared by all languages, because the extension's interface is English |
-| Website version number | `version` in `website/package.json`, separate from the extension's version |
 | Code location | `website/` in this repository, on the branch above |
 
 ## Page layouts
@@ -237,8 +237,12 @@ The configuration is `website/wrangler.jsonc`.
 
 - **Domain:** at launch, add `speedygit.com` as a custom domain and remove any temporary redirect to the
   Marketplace. Send `www.speedygit.com` to the root address.
-- **Deployment:** not planned yet; it is phase 5. Do not
-  deploy or change DNS without his approval in that chat.
+- **Deployment:** `.github/workflows/deploy-website.yml` builds and deploys when `version` in the root `package.json` changes:
+  `main` to `speedygit.com`, `dev` to `dev.speedygit.com` (kept out of search engines). Its "Run workflow" button deploys
+  without a new version, for example for a text fix; GitHub shows the button once the file is on `main`.
+- **Secrets:** the workflow needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repository's GitHub Actions
+  secrets. Only Eric handles the token.
+- **Do not change DNS or Cloudflare settings** without Eric's approval in that chat.
 - **Extension link:** the commit `dcf6b03` on `claude/project-thread-obramd` already sets `homepage` in
   `package.json`. It takes effect with the next extension release that contains it.
 - **Statistics:** add no code. Cloudflare may insert its own small Web Analytics script, because it turns this
@@ -271,7 +275,7 @@ answered a HEAD request with 200, and a missing page with 404. Nothing was deplo
 | Preview picture for shared links | Ready for inspection: `website/public/social.png` | |
 | Manual | All 46 chapters ready for inspection | See [`create-user-menu.md`](create-user-menu.md#chapters) |
 | Accessibility and speed check | Done on 28 December 2026: accessibility, best practices and SEO 100 on four pages, every page checked at three widths, keyboard and search tested | |
-| Hosting, domain and automatic deployment | Not in this phase | Phase 5 |
+| Hosting, domain and automatic deployment | Workflow written, not run yet | Cloudflare token, GitHub secrets, domain, first launch |
 
 ## Plan and progress
 
@@ -283,7 +287,7 @@ Status values: `todo`, `doing`, `review`, `done`. Stop after each phase and show
 | 2. Look and feel | Build two or three style prototypes of the home page and a manual page | Eric has chosen one, and its colours, type and spacing are written into this file | done |
 | 3. First draft | A draft of the whole website in the chosen style, with the manual pages of any two features. Eric reviews and improves them before more are written | Eric approves the draft and the chapter style | done |
 | 4. Complete the website | Every page and all 46 chapters in all three languages, the preview picture, and the accessibility and speed check. Eric says how much to complete before each inspection | Eric has inspected it and thinks it is good | doing |
-| 5. Deployment | Plan and build the deployment with GitHub Actions, the domain and the first launch. Not planned yet | `speedygit.com` answers 200 over HTTPS without a redirect, and later releases deploy automatically | todo |
+| 5. Deployment | Plan and build the deployment with GitHub Actions, the domain and the first launch | `speedygit.com` answers 200 over HTTPS without a redirect, and later releases deploy automatically | doing |
 | 6. Verified publisher request | Eric sends it from the Marketplace publisher page, any time from 25 June 2027, once the site is live | The badge is granted | todo |
 
 ## Tracking progress
@@ -296,6 +300,7 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
+- 2026-12-28: Eric agreed on the deployment rules. Added the workflow; nothing is deployed or configured in Cloudflare yet.
 - 2026-12-28: Eric asked for Simplified Chinese and German. Added both to the selector, with every page and all
   46 manual chapters.
 - 2026-12-28: Links to other websites open in a new tab.

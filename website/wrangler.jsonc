@@ -1,5 +1,14 @@
 {
   "name": "speedygit-website",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "speedygit.com", "custom_domain": true }],
+  "env": {
+    // The `dev` branch, as a separate Worker named speedygit-website-dev.
+    "dev": {
+      "routes": [{ "pattern": "dev.speedygit.com", "custom_domain": true }]
+    }
+  }
 }

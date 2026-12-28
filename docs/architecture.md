@@ -545,7 +545,8 @@ tools/demo-env-screenshots/       # Demo environment and screenshots for the use
 ```
 website/                          # speedygit.com (Astro + Starlight); never packaged. Plan: specs/create-website.md
 ├── astro.config.mjs              # Languages, sidebar (the manual's table of contents), component overrides, per-language 404 pages
-├── wrangler.jsonc                # Cloudflare Workers, static files only
+├── wrangler.jsonc                # Cloudflare Workers, static files only; production and `dev` addresses
+├── scripts/set-version.mjs       # Website version from the extension's, run by .github/workflows/deploy-website.yml
 ├── public/                       # Files served as they are (favicon, social.png for shared links)
 └── src/
     ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
