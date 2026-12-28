@@ -7,7 +7,7 @@ the demo environment works. The manual is published on the website, which has it
 
 ## Resume here
 
-**Next action:** wait. All 46 chapters are written and checked in all three languages, and ready for Eric's inspection. Apply his
+**Next action:** wait. All 46 chapters are written and checked in all five languages, and ready for Eric's inspection. Apply his
 comments. After a new Speedy Git version, follow [After a new Speedy Git version](#after-a-new-speedy-git-version).
 
 **Branch:** `feature/user-manual-env`, rebased on `main` (5.27.2) on 27 December 2026. Do not merge it until Eric asks.
@@ -43,8 +43,8 @@ Agreed with Eric:
 - The manual describes version 5.27.2.
 - `avatars` describes GitHub sign-in in words, without a picture.
 - Translated pages follow the rules under [Translations](#translations), in every language, including any added later.
-- The agent checks the Simplified Chinese, Japanese and German text; Eric checks the Traditional Chinese. When Japanese is selected, the footer of every
-  page asks readers to report a wrong translation, with a correction, as a GitHub issue.
+- The agent checks the Simplified Chinese, Japanese and German text; Eric checks the Traditional Chinese. In these three languages, the
+  footer of every page asks readers to report a wrong translation, with a correction, as a GitHub issue.
 
 Working defaults, until Eric says otherwise:
 
@@ -320,6 +320,8 @@ At the end of every session, or when a chapter changes status:
 
 ### Log
 
+- 2026-12-28: Added Simplified Chinese and German, one commit per group, each checked by a sub-agent. Simplified Chinese was
+  converted from the Traditional Chinese text and corrected; German was written from the English.
 - 2026-12-28: The extension got a **Manuals** button and a website link in **Help**. Updated `toolbar` and `help-and-news`, and
   retook the pictures that show the right end of the toolbar.
 - 2026-12-28: Renamed the environment's folder from `tools/manual/` to `tools/demo-env-screenshots/`, and tested it.

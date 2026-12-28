@@ -296,7 +296,8 @@ At the end of every session, or when a phase changes status:
 
 ### Log
 
-- 2026-12-28: Eric asked for Simplified Chinese and German. Added both to the selector, with every page except the manual.
+- 2026-12-28: Eric asked for Simplified Chinese and German. Added both to the selector, with every page and all
+  46 manual chapters.
 - 2026-12-28: Links to other websites open in a new tab.
 - 2026-12-28: The version selector says v6.x, because the website launches with version 6. Added the VS Code icon.
 - 2026-12-28: Added GitHub to the home page buttons and the footer, and a label to its header icon. Cursor is now called
