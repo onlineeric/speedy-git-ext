@@ -55,7 +55,8 @@ jobs:
 
       - name: Keep the dev site out of search engines
         if: steps.version.outputs.changed && github.ref_name == 'dev'
-        run: printf '/*\n  X-Robots-Tag: noindex\n' > dist/_headers
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex\n' > dist/_headers
 
       - name: Deploy
         if: steps.version.outputs.changed
