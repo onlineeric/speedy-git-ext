@@ -26,6 +26,7 @@ export async function openGraph({ width = 1280, height = 800 } = {}) {
     await hideSideBar(page);
     await statusBarButton.click();
     const graph = await waitForGraph(page);
+    await closeWhatsNew(graph);
     await showTestRepo(page, graph);
     return { page, graph, close: () => browser.close() };
   } catch (error) {
@@ -37,6 +38,16 @@ export async function openGraph({ width = 1280, height = 800 } = {}) {
 async function hideSideBar(page) {
   const activeView = page.locator('.activitybar .action-item.checked').first();
   if (await activeView.isVisible()) await activeView.click();
+}
+
+/** A version with release notes shows them over its first graph; Close works after a short countdown. */
+async function closeWhatsNew(graph) {
+  const notes = graph.getByRole('dialog', { name: /^What’s new/ });
+  // They can appear just after the graph, and a version without notes shows nothing.
+  const isShown = await notes.waitFor({ timeout: 3000 }).then(() => true, () => false);
+  if (!isShown) return;
+  await notes.getByRole('button', { name: 'Close', exact: true }).click();
+  await notes.waitFor({ state: 'hidden' });
 }
 
 /** VS Code finds the repositories in any order, and the graph opens the first. */
