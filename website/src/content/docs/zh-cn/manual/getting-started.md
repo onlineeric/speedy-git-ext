@@ -30,7 +30,7 @@ Speedy Git 在 VS Code 或 Grok Build (Cursor) 中，以图形显示 Git 仓库�
 图形会在编辑器标签页中打开。如果已有打开的图形，前三种方法会回到你最后使用的那一个；闪电图标则会回到该仓库的图形，没有的话就打开新的。
 
 :::note
-许多编辑器也用 `Ctrl+Shift+G` 打开 **Source Control** 查看。若要改用其他快捷键，请在编辑器中打开 **Keyboard Shortcuts**（键盘快捷键），然后搜索 `Speedy Git`。
+许多编辑器也用 `Ctrl+Shift+G` 打开 **Source Control** 视图。若要改用其他快捷键，请在编辑器中打开 **Keyboard Shortcuts**（键盘快捷键），然后搜索 `Speedy Git`。
 :::
 
 ## 认识界面
