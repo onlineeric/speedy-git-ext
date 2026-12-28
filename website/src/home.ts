@@ -38,7 +38,9 @@ interface HomeText {
   summary: string;
   imageAlt: string;
   installVsCode: string;
-  installCursor: string;
+  installOtherEditors: string;
+  /** The small line under the install buttons. */
+  otherEditors: string;
   readManual: string;
   viewOnGitHub: string;
   readChapter: string;
@@ -52,10 +54,11 @@ interface HomeText {
 
 const en: HomeText = {
   title: 'See your whole Git history, fast',
-  summary: 'A Git graph, history editor and worktree manager for VS Code and Grok Build (Cursor).',
+  summary: 'A Git graph, history editor and worktree manager for VS Code, Grok Build (Cursor) and other compatible editors.',
   imageAlt: 'The Speedy Git graph of a sample repository',
   installVsCode: 'Install for VS Code',
-  installCursor: 'Install for Grok Build (Cursor)',
+  installOtherEditors: 'Install for other editors',
+  otherEditors: 'Other editors: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and more, via Open VSX Registry.',
   readManual: 'Read the manual',
   viewOnGitHub: 'View on GitHub',
   readChapter: 'Read about it in the manual',
@@ -92,10 +95,11 @@ const en: HomeText = {
 
 const zhTw: HomeText = {
   title: '快速看清\n整個 Git 歷史',
-  summary: '適用於 VS Code 與 Grok Build (Cursor) 的 Git 圖形、歷史編輯與 worktree（工作目錄樹）管理工具。',
+  summary: '適用於 VS Code、Grok Build (Cursor) 及其他相容編輯器的 Git 圖形、歷史編輯與 worktree（工作目錄樹）管理工具。',
   imageAlt: '範例儲存庫的 Speedy Git 圖形',
   installVsCode: '安裝到 VS Code',
-  installCursor: '安裝到 Grok Build (Cursor)',
+  installOtherEditors: '安裝到其他編輯器',
+  otherEditors: '其他編輯器：Grok Build (Cursor)、Antigravity IDE、Kiro、code-server、Devin Desktop (Windsurf) 等，透過 Open VSX Registry 安裝。',
   readManual: '閱讀使用手冊',
   viewOnGitHub: '在 GitHub 上查看',
   readChapter: '在使用手冊中了解更多',
@@ -132,10 +136,11 @@ const zhTw: HomeText = {
 
 const zhCn: HomeText = {
   title: '快速看清\n整个 Git 历史',
-  summary: '适用于 VS Code 与 Grok Build (Cursor) 的 Git 图形、历史编辑与 worktree（工作树）管理工具。',
+  summary: '适用于 VS Code、Grok Build (Cursor) 及其他兼容编辑器的 Git 图形、历史编辑与 worktree（工作树）管理工具。',
   imageAlt: '示例仓库的 Speedy Git 图形',
   installVsCode: '安装到 VS Code',
-  installCursor: '安装到 Grok Build (Cursor)',
+  installOtherEditors: '安装到其他编辑器',
+  otherEditors: '其他编辑器：Grok Build (Cursor)、Antigravity IDE、Kiro、code-server、Devin Desktop (Windsurf) 等，通过 Open VSX Registry 安装。',
   readManual: '阅读使用手册',
   viewOnGitHub: '在 GitHub 上查看',
   readChapter: '在使用手册中了解更多',
@@ -172,10 +177,11 @@ const zhCn: HomeText = {
 
 const ja: HomeText = {
   title: 'Git の履歴全体を、すばやく見渡す',
-  summary: 'VS Code と Grok Build (Cursor) のための Git グラフ、履歴編集、ワークツリー（worktree）管理ツール。',
+  summary: 'VS Code、Grok Build (Cursor)、その他の互換エディターのための Git グラフ、履歴編集、ワークツリー（worktree）管理ツール。',
   imageAlt: 'サンプルリポジトリの Speedy Git グラフ',
   installVsCode: 'VS Code にインストール',
-  installCursor: 'Grok Build (Cursor) にインストール',
+  installOtherEditors: 'その他のエディターにインストール',
+  otherEditors: 'その他のエディター：Grok Build (Cursor)、Antigravity IDE、Kiro、code-server、Devin Desktop (Windsurf) など（Open VSX Registry からインストール）。',
   readManual: 'マニュアルを読む',
   viewOnGitHub: 'GitHub で見る',
   readChapter: 'マニュアルで詳しく見る',
@@ -212,10 +218,11 @@ const ja: HomeText = {
 
 const de: HomeText = {
   title: 'Die ganze\nGit-Historie\nauf einen Blick',
-  summary: 'Git-Graph, Bearbeitung der Historie und Verwaltung von Worktrees (Arbeitsverzeichnissen) für VS Code und Grok Build (Cursor).',
+  summary: 'Git-Graph, Bearbeitung der Historie und Verwaltung von Worktrees (Arbeitsverzeichnissen) für VS Code, Grok Build (Cursor) und andere kompatible Editoren.',
   imageAlt: 'Der Graph von Speedy Git mit einem Beispiel-Repository',
   installVsCode: 'Für VS Code installieren',
-  installCursor: 'Für Grok Build (Cursor) installieren',
+  installOtherEditors: 'Für andere Editoren installieren',
+  otherEditors: 'Andere Editoren: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) und weitere, über Open VSX Registry.',
   readManual: 'Handbuch lesen',
   viewOnGitHub: 'Auf GitHub ansehen',
   readChapter: 'Mehr dazu im Handbuch',

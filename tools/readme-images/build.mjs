@@ -18,6 +18,7 @@ const output = join(root, 'resources/readme');
 const font = pathToFileURL(join(root, 'website/node_modules/@fontsource-variable/onest/index.css'));
 const cursorIcon = readFileSync(join(root, 'website/src/assets/cursor.svg'), 'utf8')
   .replace('<svg', '<svg width="17" height="19" fill="currentColor"');
+const antigravityIcon = `<img src="${pathToFileURL(join(root, 'website/src/assets/antigravity.svg'))}" width="21" height="21">`;
 const vsCodeIcon = `<img src="${pathToFileURL(join(root, 'website/src/assets/vscode.svg'))}" width="18" height="18">`;
 
 const WIDTH = 838;
@@ -42,7 +43,7 @@ const styles = `
 `;
 
 const title = {
-  html: '<i class="dot"></i><h1>See your whole Git history, fast</h1><p>A Git graph, history editor and worktree manager for VS Code and Grok Build (Cursor).</p>',
+  html: '<i class="dot"></i><h1>See your whole Git history, fast</h1><p>A Git graph, history editor and worktree manager for VS Code, Grok Build (Cursor) and other compatible editors.</p>',
   css: `#slice { padding-top: 36px; padding-bottom: 22px; border-radius: 20px 20px 0 0; } .line { top: 62px; }
     .dot { left: 21px; top: 50px; width: 31px; height: 31px; background: ${RED}; box-shadow: 0 0 0 5px ${BACKGROUND}, 0 0 0 9px ${RED}; }`,
 };
@@ -62,6 +63,12 @@ function button(label, { width, color, icon = '', first = false }) {
   };
 }
 
+/** The small line under the buttons. */
+const editors = {
+  html: '<p>Other editors: Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and more, via Open VSX Registry.</p>',
+  css: '#slice { padding-bottom: 20px; } p { margin: 0; max-width: 690px; color: #969d9d; font-size: 15px; }',
+};
+
 /** A feature on its own branch. `height` cuts off the bottom of the screenshot. */
 function branch(color, heading, text, screenshot, height) {
   return {
@@ -76,8 +83,9 @@ function branch(color, heading, text, screenshot, height) {
 const slices = {
   'title-dark': title,
   'button-vscode-dark': button('Install for VS Code', { width: 328, color: RED, icon: vsCodeIcon, first: true }),
-  'button-cursor-dark': button('Install for Grok Build (Cursor)', { width: 294, color: BUTTON, icon: cursorIcon }),
-  'button-manual-dark': button('Read the manual', { width: 216, color: BUTTON }),
+  'button-editors-dark': button('Install for other editors', { width: 275, color: BUTTON, icon: cursorIcon + antigravityIcon }),
+  'button-manual-dark': button('Read the manual', { width: 235, color: BUTTON }),
+  'editors-dark': editors,
   'lane-details-dark': branch(GREEN, 'Read any commit', 'Message, author, signature and every changed file. Click a file to open its diff.', 'details'),
   'lane-menu-dark': branch(YELLOW, 'Right-click to act', 'Cherry-pick, merge, rebase, revert, reset or drop, from the commit itself.', 'menu'),
   'lane-search-dark': branch(BLUE, 'Find any commit', 'Search messages, hashes, authors, branches and tags.', 'search', 330),
