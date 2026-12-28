@@ -539,7 +539,9 @@ tools/demo-env-screenshots/       # Demo environment and screenshots for the use
 ├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store
 ├── container/                    # Runs inside: boot, build the extension from a copy of the source, generate test-repo, reset the demo
 ├── demo/                         # Demo repositories: DemoRepo (repo.mjs), test-repo.mjs (adds to the generated history), user-docs.mjs
-└── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter, plus home for the home page)
+└── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter, plus home for the home page and readme* for README.md)
+tools/readme-images/              # Builds README.md's pictures (graph slices, animated tour) from screenshots/; never packaged. README.md there is the guide
+resources/readme/                 # The built pictures; excluded from the package, the Marketplace loads them from `main`
 ```
 
 ```

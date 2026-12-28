@@ -1,2 +1,4 @@
 # Output of the smoke test. Chapter images are committed.
 /src/assets/manual/smoke/
+# Screenshots for the repository's README, copied to tools/readme-images/.
+/src/assets/manual/readme*/

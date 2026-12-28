@@ -47,8 +47,8 @@ tools/demo-env-screenshots/
     └── chapters/                 # One script per manual chapter
 ```
 
-Screenshots go to `website/src/assets/manual/<chapter>/` and are committed, except `smoke/`. The chapter
-text is in `website/src/content/docs/manual/`.
+Screenshots go to `website/src/assets/manual/<chapter>/` and are committed, except `smoke/` and
+`readme*/` (for the repository's README, see `tools/readme-images/README.md`). The chapter text is in `website/src/content/docs/manual/`.
 
 ## Write a chapter's screenshots
 
