@@ -322,7 +322,7 @@ All use `dialogStyles.ts` for sizing and `useDialogTelemetry` for outcome report
 │                                 #   opened from the toolbar's What's New button, no countdown
 ├── whatsNewEntries.tsx           # Per-version release-note content. A patch with no entry inherits its series'
 │                                 #   notes (5.18.1 → 5.18.0) unless already seen; a series with no entry shows nothing
-├── whatsNewBlocks.tsx            # Poster pieces entries compose: ContributorThanks, FeatureCard/Grid, Step/StepFlow,
+├── whatsNewBlocks.tsx            # Poster pieces entries compose: ContributorThanks, FeatureCard/Grid, LinkCard, Step/StepFlow,
 │                                 #   UiLabel, ToolbarButtonSample, WhatsNewSection, ExternalLink, Screenshot (+ numbered
 │                                 #   pins in percent) and ScreenshotPinLegend/Item. Screenshots live in `resources/`
 ├── AuthorPrefetchIllustration.tsx # 5.24.0 hero: Filter panel Authors row ready, a just-fetched author joining the list
@@ -335,6 +335,7 @@ All use `dialogStyles.ts` for sizing and `useDialogTelemetry` for outcome report
 ├── GitTimeoutIllustration.tsx    # 5.23.0 hero: animated miniature of a slow push running past the old 60s limit
 ├── QuietMenusIllustration.tsx    # 5.25.0 hero: animated miniature of Copy Branch Name leaving the details panel closed
 ├── CommitDateIllustration.tsx    # 5.26.0 hero: animated miniature of the Commit Date column and a diff's Open File button
+├── WebsiteIllustration.tsx       # 6.0.0 hero: animated miniature of the Manuals button opening the manual in a browser
 └── HelpDialog.tsx                # "Help & Feedback": website link + Badge Legend + GitHub Issues + docs/changelog/marketplace + version
 ```
 
@@ -549,7 +550,7 @@ website/                          # speedygit.com (Astro + Starlight); never pac
 ├── astro.config.mjs              # Languages, sidebar (the manual's table of contents), component overrides, per-language 404 pages
 ├── wrangler.jsonc                # Cloudflare Workers, static files only; production and `dev` addresses
 ├── scripts/set-version.mjs       # Website version from the extension's, run by .github/workflows/deploy-website.yml
-├── public/                       # Files served as they are (favicon, social.png for shared links)
+├── public/                       # Files served as they are (favicon, social.png for shared links, _redirects for /manual/)
 └── src/
     ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
     ├── components/

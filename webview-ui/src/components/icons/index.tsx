@@ -562,6 +562,19 @@ export function BookIcon({ className, style }: IconProps) {
   );
 }
 
+/** Globe — 12×12, for the website. Inherits text color via currentColor */
+export function GlobeIcon({ className, style }: IconProps) {
+  return (
+    <svg width={12} height={12} viewBox="0 0 12 12" fill="none" className={className} style={style} aria-hidden>
+      <g stroke="currentColor" strokeWidth={1.1} strokeLinecap="round" strokeLinejoin="round">
+        <circle cx={6} cy={6} r={4.8} />
+        <ellipse cx={6} cy={6} rx={2.1} ry={4.8} />
+        <line x1={1.2} y1={6} x2={10.8} y2={6} />
+      </g>
+    </svg>
+  );
+}
+
 /** Heart — 12×12, for thanking a contributor. Inherits text color via currentColor */
 export function HeartIcon({ className, style }: IconProps) {
   return (

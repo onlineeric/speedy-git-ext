@@ -4,10 +4,16 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [6.0.0] - 2026-12-28
 
 ### Added
-- **The user manual is one click away.** The new **Manuals** button in the toolbar, between **News** and **Help**, opens the manual on [speedygit.com](https://speedygit.com). The **Help** dialog now starts with a link to the website.
+- **Speedy Git has a website: [speedygit.com](https://speedygit.com).** It shows what the extension does and holds the user manual, this changelog, support and privacy information.
+- **A complete user manual.** [The manual](https://speedygit.com/manual/getting-started/) explains every feature step by step, with screenshots and search. It is available in English, Traditional Chinese, Simplified Chinese, Japanese and German.
+- **Manuals button in the toolbar.** The new **Manuals** button, between **News** and **Help**, opens the user manual in your browser.
+- **Website link in Help.** The **Help** dialog now starts with a link to [speedygit.com](https://speedygit.com).
+
+### Changed
+- **A new README.** The extension's page now shows the main features in an animated tour and screenshots. The detailed feature guide moved to the user manual.
 
 ## [5.27.2] - 2026-12-28
 

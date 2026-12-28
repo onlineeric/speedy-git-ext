@@ -10,6 +10,7 @@ import { GitTimeoutIllustration } from './GitTimeoutIllustration';
 import { MultiTabIllustration } from './MultiTabIllustration';
 import { OpenChangesIllustration } from './OpenChangesIllustration';
 import { QuietMenusIllustration } from './QuietMenusIllustration';
+import { WebsiteIllustration } from './WebsiteIllustration';
 import autolinksRowScreenshot from '../../../resources/autolinks.png';
 import settingsAutolinksScreenshot from '../../../resources/settings-autolinks.png';
 import filtersShowBadgedScreenshot from '../../../resources/Filters_show-badged.png';
@@ -19,12 +20,14 @@ import revealCommitScreenshot from '../../../resources/reveal-commit.png';
 import showChangesCommitScreenshot from '../../../resources/show-changes-commit.png';
 import showChangesUncommittedScreenshot from '../../../resources/show-changes-uncommitted.png';
 import {
+  BookIcon,
   BranchIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CloudIcon,
   ColumnsIcon,
   FilterIcon,
+  GlobeIcon,
   GoToHeadIcon,
   NewTabIcon,
   GiftIcon,
@@ -39,6 +42,7 @@ import {
   ExternalLink,
   FeatureCard,
   FeatureGrid,
+  LinkCard,
   Screenshot,
   ScreenshotPinLegend,
   ScreenshotPinLegendItem,
@@ -50,6 +54,7 @@ import {
   whatsNewBodyTextClassName,
   type ScreenshotPinSpec,
 } from './whatsNewBlocks';
+import { MANUAL_URL, WEBSITE_URL } from '../utils/helpLinks';
 import {
   ADDED_COLOR,
   DELETED_COLOR,
@@ -106,6 +111,55 @@ export interface WhatsNewEntry {
  * with nothing worth interrupting for needs no other opt-out.
  */
 export const WHATS_NEW_ENTRIES: readonly WhatsNewEntry[] = [
+  {
+    version: '6.0.0',
+    headline: 'Speedy Git has a website, and a manual for every feature.',
+    illustration: <WebsiteIllustration />,
+    content: (
+      <div className="space-y-6">
+        <WhatsNewSection title="Now online">
+          <FeatureGrid>
+            <LinkCard
+              icon={<GlobeIcon className="h-5 w-5" />}
+              title="Website"
+              address="speedygit.com"
+              url={WEBSITE_URL}
+              telemetryAction="whatsNewOpenWebsite"
+              accent={SHOWCASE_BLUE_COLOR}
+            >
+              See what Speedy Git can do, read the changelog, and find support.
+            </LinkCard>
+            <LinkCard
+              icon={<BookIcon className="h-5 w-5" />}
+              title="User manual"
+              address="speedygit.com/manual"
+              url={MANUAL_URL}
+              telemetryAction="whatsNewOpenManual"
+              accent={SHOWCASE_PURPLE_COLOR}
+            >
+              Every feature step by step, with screenshots and search. In English, 繁體中文, 简体中文, 日本語 and Deutsch.
+            </LinkCard>
+          </FeatureGrid>
+        </WhatsNewSection>
+
+        <WhatsNewSection title="Always one click away">
+          <div className="flex items-start gap-3">
+            <span className="shrink-0">
+              <ToolbarButtonSample
+                icon={<BookIcon className="h-6 w-6" />}
+                label="Manuals"
+                accent={SHOWCASE_PURPLE_COLOR}
+              />
+            </span>
+            <p className={bodyTextClassName}>
+              The new <UiLabel>Manuals</UiLabel> button, between <UiLabel>News</UiLabel> and <UiLabel>Help</UiLabel>,
+              opens the manual at any time. <UiLabel>Help</UiLabel> now starts with a link to the website.
+            </p>
+          </div>
+        </WhatsNewSection>
+      </div>
+    ),
+  },
   {
     version: '5.26.0',
     headline: 'See when a commit was written and when it landed, and jump from a diff to the real file.',

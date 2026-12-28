@@ -157,7 +157,7 @@ export const UI_ACTIONS = [
   'helpCopyIssuesUrl',
   // "What's new" dialog: which release-note link the user followed, and the
   // footer arrows that browse to an older / newer release's notes
-  'whatsNewOpenContribution', 'whatsNewOlderVersion', 'whatsNewNewerVersion',
+  'whatsNewOpenContribution', 'whatsNewOpenWebsite', 'whatsNewOpenManual', 'whatsNewOlderVersion', 'whatsNewNewerVersion',
   // Commit context menu
   'compareCommits', 'setCompareBase', 'compareWithBase',
   'checkoutCommit', 'createBranch', 'createTag', 'createWorktree',

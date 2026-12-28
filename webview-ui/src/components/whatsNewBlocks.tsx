@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
+import type { UiAction } from '@shared/telemetry';
 import { rpcClient } from '../rpc/rpcClient';
 import { trackUiInteraction } from '../utils/telemetry';
 import {
@@ -134,9 +135,61 @@ export function ToolbarButtonSample({ icon, label, accent }: ToolbarButtonSample
   );
 }
 
+function featureCardStyle(accent: string): CSSProperties {
+  return {
+    borderColor: tint(accent, 35),
+    background: `linear-gradient(150deg, ${tint(accent, 16)}, transparent 75%)`,
+  };
+}
+
 /** A grid of feature cards that collapses to one column in a narrow panel. */
 export function FeatureGrid({ children }: { children: ReactNode }) {
   return <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">{children}</div>;
+}
+
+interface LinkCardProps {
+  icon: ReactNode;
+  title: string;
+  /** The address as shown on the card, without `https://`. */
+  address: string;
+  url: string;
+  telemetryAction: Extract<UiAction, 'whatsNewOpenWebsite' | 'whatsNewOpenManual'>;
+  /** A `SHOWCASE_*` color; the card's border, wash and tile all derive from it. */
+  accent: string;
+  children: ReactNode;
+}
+
+/** A `FeatureCard` that is one big link: the whole card opens the address it shows. */
+export function LinkCard({ icon, title, address, url, telemetryAction, accent, children }: LinkCardProps) {
+  return (
+    <button
+      type="button"
+      className="flex h-full w-full flex-col items-start rounded-lg border p-4 text-left transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--vscode-focusBorder)]"
+      style={featureCardStyle(accent)}
+      onClick={() => {
+        trackUiInteraction('whatsNewDialog', telemetryAction);
+        rpcClient.openExternal(url);
+      }}
+    >
+      <span className="flex items-center gap-2.5">
+        <span
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-md"
+          style={{ background: accent, color: ON_ACCENT_COLOR }}
+        >
+          {icon}
+        </span>
+        <span>
+          <span className="block text-sm font-semibold" style={{ color: FOREGROUND_COLOR }}>
+            {title}
+          </span>
+          <span className="block text-[13px] font-medium underline underline-offset-2 text-[var(--vscode-textLink-foreground)]">
+            {address}
+          </span>
+        </span>
+      </span>
+      <span className={`${whatsNewBodyTextClassName} mt-2.5 block`}>{children}</span>
+    </button>
+  );
 }
 
 interface FeatureCardProps {
@@ -151,13 +204,8 @@ interface FeatureCardProps {
 }
 
 export function FeatureCard({ mark, title, gitFlag, accent, children }: FeatureCardProps) {
-  const style: CSSProperties = {
-    borderColor: tint(accent, 35),
-    background: `linear-gradient(150deg, ${tint(accent, 16)}, transparent 75%)`,
-  };
-
   return (
-    <div className="rounded-lg border p-3 transition-transform duration-150 hover:-translate-y-0.5" style={style}>
+    <div className="rounded-lg border p-3 transition-transform duration-150 hover:-translate-y-0.5" style={featureCardStyle(accent)}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span
           className="grid h-6 w-6 shrink-0 place-items-center rounded-md font-mono text-xs font-bold"

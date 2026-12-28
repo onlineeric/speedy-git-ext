@@ -9,9 +9,9 @@ import type { UiAction } from '@shared/telemetry';
  */
 declare const __EXTENSION_VERSION__: string | undefined;
 
-const WEBSITE_URL = 'https://speedygit.com';
+export const WEBSITE_URL = 'https://speedygit.com';
 
-/** The manual's first page, opened by the toolbar's Manuals button. */
+/** The manual's first page, opened by the toolbar's Manuals button and the 6.0.0 release notes. */
 export const MANUAL_URL = `${WEBSITE_URL}/manual/getting-started/`;
 
 const REPOSITORY_URL = 'https://github.com/onlineeric/speedy-git-ext';
