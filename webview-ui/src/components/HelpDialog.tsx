@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { rpcClient } from '../rpc/rpcClient';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { trackUiInteraction } from '../utils/telemetry';
-import { HELP_LINKS, ISSUES_URL, VERSION_LABEL, type HelpLinkAction } from '../utils/helpLinks';
+import { HELP_LINKS, ISSUES_URL, VERSION_LABEL, WEBSITE_LINK, type HelpLink } from '../utils/helpLinks';
 import {
   buttonSecondaryClassName,
   dialogContentClassName,
@@ -21,21 +21,34 @@ interface HelpDialogProps {
 const linkRowClass =
   'w-full text-left px-3 py-2 rounded border border-[var(--vscode-panel-border)] hover:bg-[var(--vscode-list-hoverBackground)] focus:outline-none focus:border-[var(--vscode-focusBorder)]';
 
+function HelpLinkRow({ link }: { link: HelpLink }) {
+  return (
+    <button
+      type="button"
+      className={linkRowClass}
+      onClick={() => {
+        trackUiInteraction('helpDialog', link.telemetryAction);
+        rpcClient.openExternal(link.url);
+      }}
+    >
+      <span className="block text-sm text-[var(--vscode-textLink-foreground)]">{link.label}</span>
+      <span className="block text-xs text-[var(--vscode-descriptionForeground)]">
+        {link.description}
+      </span>
+    </button>
+  );
+}
+
 /**
  * "Help & Feedback" dialog reached from the toolbar Help button.
  *
- * Its purpose is to route every question, suggestion and bug report to one
+ * It starts with the website. Otherwise its purpose is to route every question, suggestion and bug report to one
  * place — GitHub Issues — so the URL is shown verbatim (and copyable) as well as
  * being clickable. Links open in the user's browser through the `openExternal`
  * RPC; the webview cannot navigate itself.
  */
 export function HelpDialog({ open, onClose }: HelpDialogProps) {
   const { copied, copy } = useCopyFeedback();
-
-  const handleOpenLink = (url: string, telemetryAction: HelpLinkAction) => {
-    trackUiInteraction('helpDialog', telemetryAction);
-    rpcClient.openExternal(url);
-  };
 
   const handleCopyIssuesUrl = () => {
     trackUiInteraction('helpDialog', 'helpCopyIssuesUrl');
@@ -56,7 +69,10 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
 
           {/* Only the body scrolls, so the version and Close stay reachable however long it grows. */}
           <div className="mt-4 flex-1 overflow-y-auto">
-            <RefBadgeLegend />
+            <h3 className={dialogSectionLabelClassName}>Website</h3>
+            <HelpLinkRow link={WEBSITE_LINK} />
+
+            <RefBadgeLegend className="mt-6" />
             <p className="mt-3 text-xs text-[var(--vscode-descriptionForeground)]">
               Double-click a local branch badge to switch without pulling. A remote badge with a local
               counterpart opens the Pull/No pull checkout dialog; otherwise it creates a tracking branch.
@@ -90,19 +106,7 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
 
             <div className="mt-4 flex flex-col gap-2">
               {HELP_LINKS.map((link) => (
-                <button
-                  key={link.telemetryAction}
-                  type="button"
-                  className={linkRowClass}
-                  onClick={() => handleOpenLink(link.url, link.telemetryAction)}
-                >
-                  <span className="block text-sm text-[var(--vscode-textLink-foreground)]">
-                    {link.label}
-                  </span>
-                  <span className="block text-xs text-[var(--vscode-descriptionForeground)]">
-                    {link.description}
-                  </span>
-                </button>
+                <HelpLinkRow key={link.telemetryAction} link={link} />
               ))}
             </div>
 

@@ -1,0 +1,15 @@
+{
+  "site.features": "功能",
+  "site.manual": "使用手册",
+  "site.changelog": "更新日志",
+  "site.links": "网站",
+  "site.version": "选择版本",
+  "site.latest": "最新",
+  "site.support": "支持",
+  "site.privacy": "隐私",
+  "site.license": "许可证",
+  "site.openSource": "Speedy Git 是免费的开源软件。",
+  "site.footer": "页脚",
+  "site.translationNote": "如果发现简体中文翻译有误，请告诉我们，并附上正确的译文。",
+  "site.translationReport": "在 GitHub Issue 中反馈"
+}

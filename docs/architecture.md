@@ -5,7 +5,7 @@ Complete annotated file map of the codebase. **This file is not loaded into agen
 explicitly pointed at it.
 
 > **Accuracy warning.** This map drifts whenever files are added, renamed, or deleted. It was
-> last reconciled against the filesystem on **2026-12-27**. If an entry here disagrees with the
+> last reconciled against the filesystem on **2026-12-28**. If an entry here disagrees with the
 > filesystem, the filesystem wins — verify with `Glob`/`find` before relying on it.
 
 For the architecture that *doesn't* change file-by-file — data flow, RPC conventions, telemetry
@@ -214,7 +214,7 @@ webview-ui/src/assets.d.ts        # `*.png` imports are `data:` URLs — vite.co
 
 ```
 ├── ControlBar.tsx                # Top toolbar with actions, incl. "Open New Graph Tab" beside Go to HEAD, News
-│                                 #   (What's New; between Settings and Help) and the peer-activity notice (informational; it disables nothing)
+│                                 #   (What's New) and Manuals (opens the website's manual) between Settings and Help, and the peer-activity notice (informational; it disables nothing)
 ├── ResponsiveToolbar.tsx         # Measures visible action widths; collapses right, then the left group in two
 │                                 #   phases (unpinned items first, then pinned Refresh/Fetch/HEAD) into More
 │                                 #   dropdowns, which reuse `menuPanelClass` and hide separators by
@@ -322,7 +322,7 @@ All use `dialogStyles.ts` for sizing and `useDialogTelemetry` for outcome report
 │                                 #   opened from the toolbar's What's New button, no countdown
 ├── whatsNewEntries.tsx           # Per-version release-note content. A patch with no entry inherits its series'
 │                                 #   notes (5.18.1 → 5.18.0) unless already seen; a series with no entry shows nothing
-├── whatsNewBlocks.tsx            # Poster pieces entries compose: ContributorThanks, FeatureCard/Grid, Step/StepFlow,
+├── whatsNewBlocks.tsx            # Poster pieces entries compose: ContributorThanks, FeatureCard/Grid, LinkCard, Step/StepFlow,
 │                                 #   UiLabel, ToolbarButtonSample, WhatsNewSection, ExternalLink, Screenshot (+ numbered
 │                                 #   pins in percent) and ScreenshotPinLegend/Item. Screenshots live in `resources/`
 ├── AuthorPrefetchIllustration.tsx # 5.24.0 hero: Filter panel Authors row ready, a just-fetched author joining the list
@@ -335,7 +335,8 @@ All use `dialogStyles.ts` for sizing and `useDialogTelemetry` for outcome report
 ├── GitTimeoutIllustration.tsx    # 5.23.0 hero: animated miniature of a slow push running past the old 60s limit
 ├── QuietMenusIllustration.tsx    # 5.25.0 hero: animated miniature of Copy Branch Name leaving the details panel closed
 ├── CommitDateIllustration.tsx    # 5.26.0 hero: animated miniature of the Commit Date column and a diff's Open File button
-└── HelpDialog.tsx                # "Help & Feedback": Badge Legend + GitHub Issues + docs/changelog/marketplace + version
+├── WebsiteIllustration.tsx       # 6.0.0 hero: animated miniature of the Manuals button opening the manual in a browser
+└── HelpDialog.tsx                # "Help & Feedback": website link + Badge Legend + GitHub Issues + docs/changelog/marketplace + version
 ```
 
 ### Shared inputs & file views
@@ -445,7 +446,7 @@ utils/
 ├── refNameField.ts               # Live ref-name validation state (error suppressed while empty or still the prefill) + late-prefill merge
 ├── gitCommandBuilder.ts          # Constructs git command strings for preview display (rebase and fixup previews wrap
 │                                 #   the backend's shared arg builders)
-├── helpLinks.ts                  # Help dialog links + build-time version (__EXTENSION_VERSION__)
+├── helpLinks.ts                  # Help dialog links, the manual's URL + build-time version (__EXTENSION_VERSION__)
 ├── commitTableLayout.ts          # Column layout persistence & manipulation
 ├── fileTreeBuilder.ts            # Flat file list → tree structure
 ├── radioAvailability.ts          # Enable/disable logic for mutually-exclusive options
@@ -530,6 +531,47 @@ shared/
 
 telemetry.json                    # Machine-readable event manifest for VS Code telemetry inspection
 esbuild.config.mjs                # Production-only telemetry destination injection; empty in dev/test builds
+```
+
+```
+tools/demo-env-screenshots/       # Demo environment and screenshots for the user manual; never packaged (.vscodeignore). README.md there is the guide
+├── start.sh, shoot.sh, stop.sh   # Start a named demo environment, take a chapter's screenshots, remove it
+├── image.sh, common.sh           # Prepare/publish the tools image; host-side helpers (image tag = hash of its build files)
+├── Dockerfile                    # Tools only: code-server, Chrome, Playwright, Node.js, warm pnpm store
+├── container/                    # Runs inside: boot, build the extension from a copy of the source, generate test-repo, reset the demo
+├── demo/                         # Demo repositories: DemoRepo (repo.mjs), test-repo.mjs (adds to the generated history), user-docs.mjs
+└── shots/                        # run.mjs (chapter runner), lib/ (editor, actions, camera), chapters/ (one per manual chapter, plus home for the home page and readme* for README.md)
+tools/readme-images/              # Builds README.md's pictures (graph slices, animated tour) from screenshots/; never packaged. README.md there is the guide
+resources/readme/                 # The built pictures; excluded from the package, the Marketplace loads them from `main`
+```
+
+```
+website/                          # speedygit.com (Astro + Starlight); never packaged. Plan: specs/create-website.md
+├── astro.config.mjs              # Languages, sidebar (the manual's table of contents), component overrides, per-language 404 pages
+├── wrangler.jsonc                # Cloudflare Workers, static files only; production and `dev` addresses
+├── scripts/set-version.mjs       # Website version from the extension's, run by .github/workflows/deploy-website.yml
+├── public/                       # Files served as they are (favicon, social.png for shared links, _redirects for /manual/)
+└── src/
+    ├── content.config.ts         # Content collections; declares our own `site.*` interface strings
+    ├── components/
+    │   ├── Header.astro          # Replaces Starlight's header; one row when wide, a menu when narrow
+    │   ├── Home.astro            # The home page, drawn as a commit graph
+    │   ├── ThemeImage.astro      # A picture with a light and a dark version
+    │   ├── Releases.astro        # The changelog page's list of releases
+    │   ├── Footer.astro, SiteFooter.astro # Starlight's footer plus our support, changelog, privacy and license links
+    │   ├── Hero.astro            # Leaves out Starlight's hero on a home page that draws its own title
+    │   ├── HeaderLinks.astro     # Features, Manual, Changelog, in the current language
+    │   ├── Selectors.astro       # GitHub link, then the theme, language and version selectors
+    │   ├── SiteMenu.astro        # Links and selectors for the narrow menus (also Starlight's MobileMenuFooter)
+    │   └── VersionSelect.astro   # One entry per major version; replaced by starlight-versions at version 6
+    ├── home.ts                  # The home page's words (per language), pictures and links; add a feature here
+    ├── homePath.ts              # Home address of the current language
+    ├── releases.ts              # Content loader: the current major version's releases from CHANGELOG.md
+    ├── styles/                  # theme.css (colours, type, every page) and home.css (home page only)
+    ├── content/i18n/             # `site.*` strings per language
+    ├── content/docs/             # Pages: English at the root, translations in zh-tw/, zh-cn/, ja/ and de/
+    │   └── manual/               # Manual chapters
+    └── assets/manual/            # Committed screenshots, one folder per chapter (smoke/ is ignored)
 ```
 
 Tests live in `__tests__/` directories beside the code they cover (Vitest).

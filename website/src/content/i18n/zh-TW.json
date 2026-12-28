@@ -1,0 +1,13 @@
+{
+  "site.features": "功能",
+  "site.manual": "使用手冊",
+  "site.changelog": "更新紀錄",
+  "site.links": "網站",
+  "site.version": "選擇版本",
+  "site.latest": "最新",
+  "site.support": "支援",
+  "site.privacy": "隱私權",
+  "site.license": "授權條款",
+  "site.openSource": "Speedy Git 是免費的開放原始碼軟體。",
+  "site.footer": "頁尾"
+}

@@ -1,0 +1,13 @@
+{
+  "site.features": "Features",
+  "site.manual": "Manual",
+  "site.changelog": "Changelog",
+  "site.links": "Site",
+  "site.version": "Select version",
+  "site.latest": "latest",
+  "site.support": "Support",
+  "site.privacy": "Privacy",
+  "site.license": "License",
+  "site.openSource": "Speedy Git is free and open source.",
+  "site.footer": "Footer"
+}

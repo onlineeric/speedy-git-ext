@@ -1,0 +1,14 @@
+---
+/** A picture with a light and a dark version. Both are lazy, so only the one matching the theme is downloaded. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: { light: ImageMetadata; dark: ImageMetadata };
+  alt: string;
+}
+const { image, alt } = Astro.props;
+---
+
+<Image src={image.light} alt={alt} loading="lazy" class="shot dark:sl-hidden" />
+<Image src={image.dark} alt={alt} loading="lazy" class="shot light:sl-hidden" />

@@ -1,0 +1,15 @@
+{
+  "site.features": "機能",
+  "site.manual": "マニュアル",
+  "site.changelog": "変更履歴",
+  "site.links": "サイト",
+  "site.version": "バージョンの選択",
+  "site.latest": "最新",
+  "site.support": "サポート",
+  "site.privacy": "プライバシー",
+  "site.license": "ライセンス",
+  "site.openSource": "Speedy Git は無料のオープンソースソフトウェアです。",
+  "site.footer": "フッター",
+  "site.translationNote": "日本語訳に誤りを見つけたら、正しい訳を添えてお知らせください。",
+  "site.translationReport": "GitHub Issue で報告する"
+}

@@ -51,6 +51,39 @@ pnpm vitest                              # watch mode
 
 To debug: use VS Code launch configs "Run Extension" or "Run Extension (Watch)" in `.vscode/launch.json`.
 
+### User Manual
+
+The manual's text and pictures are part of the website (`website/`); `tools/demo-env-screenshots/` holds its demo environment and
+screenshot scripts. Before any manual work read
+`specs/create-user-menu.md` (plan, progress, where to resume), then `tools/demo-env-screenshots/README.md` (the environment). In short: `./tools/demo-env-screenshots/start.sh [name]` builds the current
+source into a Docker demo, `./tools/demo-env-screenshots/shoot.sh [--name <name>] <chapter>` retakes a chapter's screenshots. Each agent
+uses its own named environment.
+
+### Website
+
+`website/` is the Astro + Starlight site for `speedygit.com`: the home page and the user manual. It has its own
+`package.json` and lockfile, and never ships with the extension. Before any website work read `specs/create-website.md`
+(rules, decisions, progress). No personal information may appear on it. Run in `website/`:
+
+```bash
+pnpm install   # once
+pnpm dev       # live preview, without search
+pnpm build     # build to website/dist/
+pnpm preview   # serve the build as Cloudflare does, with search
+```
+
+### Keep the Website Current (required)
+
+When a change affects what users see or do (a menu, dialog, button, setting, shortcut or behavior), update the website in
+the same change: the manual chapter in every language of the website, its screenshots, and the home, Support or Privacy page if
+affected. If nothing needs updating, say so in the summary.
+
+- The "Chapters" tables in `specs/create-user-menu.md` show which chapter covers which component.
+- Retake only the affected chapters' screenshots. Commit hashes in the demo differ every time, so retaking all of them
+  changes every picture for nothing.
+- Internal refactors and tests need no website update.
+- The Changelog page is built from `CHANGELOG.md`; never edit it separately.
+
 ## Architecture
 
 VS Code extension with **backend** (Node.js extension host) and **frontend** (React webview), communicating via VS Code's message passing API (`postMessage`/`onDidReceiveMessage`).
@@ -61,6 +94,7 @@ VS Code extension with **backend** (Node.js extension host) and **frontend** (Re
 | `src/services/` | One `Git<Domain>Service` per git area; all repo-bound, all returning `Result<T, GitError>`. `GitExecutor` is the only place git is actually spawned (one timeout for every command, `speedyGit.git.timeoutSeconds` via `services/gitCommandTimeout.ts` — no per-call overrides, 0 = none — and a no-op `GIT_EDITOR` by default, so no command can hang waiting on an editor — pass `env` to override where a real one is needed) |
 | `src/webview/` | Backend webview subsystem (see below) |
 | `webview-ui/src/` | Frontend — Vite + React → `dist/webview/` |
+| `website/` | speedygit.com — Astro + Starlight → `website/dist/`. Separate from the extension |
 | `shared/` | Types shared across the boundary: `types.ts`, `messages.ts` (RPC unions), `errors.ts` (`Result`/`GitError`), `gitRefValidation.ts`, `telemetry.ts` |
 
 **`@shared/*` → `shared/*`** (configured in webview tsconfig, Vite, and vitest).
@@ -275,7 +309,7 @@ Menu/dialog composition:
 
   **What's New Design requirements — the 5.16.0 entry is the reference implementation; match it.** The dialog advertises a feature, so it must look like a poster, not a wall of text a user reflexively closes:
 
-  - **Hero**: version as a small pill, the headline in large bold type over the gradient, and an `illustration` beside it when the feature can be shown — ideally a small animated miniature of the real UI (`AutosquashIllustration`), static under reduced motion.
+  - **Hero**: version as a large pill, the headline in large bold type over the gradient, and an `illustration` beside it when the feature can be shown — ideally a small animated miniature of the real UI (`AutosquashIllustration`), static under reduced motion.
   - **Compose from `whatsNewBlocks.tsx`, never paragraphs**: `ContributorThanks` (avatar ribbon) first when a contributor was involved, `WhatsNewSection` captions, `FeatureCard`s in a `FeatureGrid` for parallel options, `StepFlow`/`Step` for a workflow. Keep each card's text to a sentence or two.
   - **Name the git flag** on a card that maps to one (`gitFlag="--fixup"`), so git users can connect the UI to what they already know.
   - **Every menu item or control name is a `UiLabel`** — the orange marker highlight, which wraps rather than overflowing a narrow card — so readers can spot the exact text in the real UI. Spell it exactly as the menu does.

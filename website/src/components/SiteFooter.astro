@@ -1,0 +1,27 @@
+---
+/** Links that must be reachable from every page. The home page places it itself; `Footer` adds it elsewhere. */
+import { links } from '../home';
+import { homePath } from '../homePath';
+
+const { t } = Astro.locals;
+const { lang } = Astro.locals.starlightRoute;
+/** Only languages that the maintainer cannot check have this note. */
+const translationNote = lang !== 'en' && t.exists('site.translationNote') ? t('site.translationNote') : undefined;
+const home = homePath(Astro.locals.starlightRoute);
+---
+
+<div class="site-footer">
+  {translationNote && (
+    <p>
+      {translationNote} <a href={`${links.repository}/issues/new`}>{t('site.translationReport')}</a>
+    </p>
+  )}
+  <p>{t('site.openSource')}</p>
+  <nav aria-label={t('site.footer')}>
+    <a href={links.repository}>GitHub</a>
+    <a href={`${home}support/`}>{t('site.support')}</a>
+    <a href={`${home}changelog/`}>{t('site.changelog')}</a>
+    <a href={`${home}privacy/`}>{t('site.privacy')}</a>
+    <a href={`${links.repository}/blob/main/LICENSE.md`}>{t('site.license')}</a>
+  </nav>
+</div>

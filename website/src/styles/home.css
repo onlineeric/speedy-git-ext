@@ -1,0 +1,62 @@
+/* The home page. It fills the window; every other page uses Starlight's layout. */
+:root {
+  --wrap: 74rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+}
+
+:root:has(.home) {
+  --sl-content-width: 100%;
+  --sl-content-pad-x: 0rem;
+}
+
+:root:has(.home) .content-panel { padding: 0; border: 0; }
+:root:has(.home) main { padding: 0; }
+:root:has(.home) .sl-markdown-content > * + * { margin-top: 0; }
+
+.home { overflow-x: clip; line-height: 1.6; }
+.home :is(h1, h2, h3, p) { margin: 0; }
+.home h1 { text-wrap: balance; white-space: pre-line; }
+.home a { text-underline-offset: 0.2em; }
+.home .shot { width: 100%; height: auto; margin: 0; }
+.home .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.home .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.home .button { padding-inline: 1.4rem; text-decoration: none; font-weight: 600; }
+
+/* Home: --x is the main line's centre, --indent where the content starts. The dots are placed with the last two. */
+.home { --x: max(var(--gutter), (100vw - var(--wrap)) / 2 + 1rem); --indent: calc(var(--x) + clamp(2rem, 6vw, 6rem)); --head-top: clamp(3rem, 7vw, 6rem); --h2-size: clamp(1.6rem, 3vw, 2.25rem); }
+.home .row { position: relative; padding: 0 max(var(--gutter), (100vw - var(--wrap)) / 2) clamp(3.5rem, 8vw, 7rem) var(--indent); }
+.home .row::before { content: ''; position: absolute; inset: 0 auto 0 calc(var(--x) - 2px); width: 4px; background: var(--main); }
+.home h1 { max-width: 14ch; font-size: clamp(2.6rem, 6.5vw, 5rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; color: var(--sl-color-white); }
+.home h2 { font-size: var(--h2-size); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--sl-color-white); }
+.home .button { border-radius: 99px; background: var(--sl-color-white); color: var(--sl-color-black); }
+.home .actions a:not(.button), .home .words a { color: var(--sl-color-white); }
+.home .shot { border-radius: 10px; border: 1px solid var(--sl-color-gray-5); }
+.home .head { padding-top: var(--head-top); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.home .head::before { top: calc(var(--head-top) + clamp(1.4rem, 3.4vw, 2.6rem)); }
+.home .head::after { content: ''; position: absolute; left: calc(var(--x) - 13px); top: calc(var(--head-top) + clamp(1.4rem, 3.4vw, 2.6rem) - 13px); width: 26px; height: 26px; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 5px var(--sl-color-bg), 0 0 0 8px var(--main); }
+.home .summary { text-wrap: pretty; margin-block: 1.25rem 2rem; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.home .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 3rem; }
+.home .facts h2 { margin-bottom: 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
+
+.home .branch { --lane: #2f9e44; --turn: clamp(1.4rem, 3.6vw, 3.6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1.5rem 3rem; align-items: start; padding-top: 2.5rem; }
+.home #compare { --lane: #f2b705; }
+.home #history { --lane: #2196f3; }
+.home #worktrees { --lane: #9c36b5; }
+.home .branch::after { content: ''; position: absolute; left: calc(var(--x) + 2px); top: 1rem; bottom: 2.5rem; width: var(--turn); border: 4px solid var(--lane); border-left: 0; border-radius: 0 var(--turn) var(--turn) 0; }
+.home .words { position: relative; display: grid; gap: 0.75rem; justify-items: start; }
+.home .words::before { content: ''; position: absolute; left: calc(var(--x) + var(--turn) - var(--indent) - 9px); top: calc(0.55 * var(--h2-size) - 8px); width: 18px; height: 18px; border-radius: 50%; background: var(--lane); z-index: 1; }
+.home .end { padding-top: 2rem; padding-bottom: 2rem; }
+.home .end::before { bottom: auto; height: calc(2rem + 0.6 * var(--h2-size)); }
+.home .end::after { content: ''; position: absolute; left: calc(var(--x) - 10px); top: calc(2rem + 0.6 * var(--h2-size) - 10px); width: 20px; height: 20px; border: 4px solid var(--main); border-radius: 50%; background: var(--sl-color-bg); }
+.home .end .actions { margin-block: 1.5rem 5rem; }
+.home .end h2 + p { margin-top: 0.75rem; }
+.home kbd { font: inherit; border: 2px solid currentColor; border-radius: 8px; padding: 0 0.3em; white-space: nowrap; }
+
+/* Wide pictures lose their right side, not their size, where there is little room. */
+.home .branch .shot { aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; }
+@media (max-width: 50rem) {
+  .home .shot { aspect-ratio: 1; object-fit: cover; object-position: left top; }
+  .home { --x: 1.6rem; --indent: 4rem; --gutter: 1rem; }
+  .home .branch { --turn: 1rem; grid-template-columns: minmax(0, 1fr); }
+  .home h2:has(kbd) { line-height: 1.5; }
+}

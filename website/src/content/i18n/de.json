@@ -1,0 +1,16 @@
+{
+  "themeSelect.auto": "Auto",
+  "site.features": "Funktionen",
+  "site.manual": "Handbuch",
+  "site.changelog": "Changelog",
+  "site.links": "Website",
+  "site.version": "Version auswählen",
+  "site.latest": "aktuell",
+  "site.support": "Support",
+  "site.privacy": "Datenschutz",
+  "site.license": "Lizenz",
+  "site.openSource": "Speedy Git ist kostenlos und quelloffen.",
+  "site.footer": "Fußzeile",
+  "site.translationNote": "Haben Sie einen Fehler in der deutschen Übersetzung gefunden? Bitte melden Sie ihn mit einem Korrekturvorschlag.",
+  "site.translationReport": "Als GitHub Issue melden"
+}

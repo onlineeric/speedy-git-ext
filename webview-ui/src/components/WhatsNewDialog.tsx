@@ -144,17 +144,16 @@ export function WhatsNewDialog({ initialEntry, countdownSeconds, onClose }: What
 
               <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_17rem]">
                 <div>
-                  {/* The version is the same shape every release and says little, so it
-                      is a small pill; the headline is the one line worth reading and
-                      gets the poster-sized type. */}
+                  {/* The pill says at a glance what this window is and for which version;
+                      the headline under it says what the release is about. */}
                   <Dialog.Title
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em]"
+                    className="inline-flex items-center gap-2.5 rounded-full px-5 py-2 text-[22px] font-bold uppercase leading-none tracking-[0.06em]"
                     style={versionPillStyle}
                   >
-                    <SparkleIcon className="h-3 w-3" />
+                    <SparkleIcon className="h-6 w-6 shrink-0" />
                     What’s new · v{entry.version}
                   </Dialog.Title>
-                  <Dialog.Description className="mt-3 text-xl font-bold leading-tight tracking-tight text-[var(--vscode-foreground)]">
+                  <Dialog.Description className="mt-4 text-xl font-bold leading-tight tracking-tight text-[var(--vscode-foreground)]">
                     {entry.headline}
                   </Dialog.Description>
                 </div>

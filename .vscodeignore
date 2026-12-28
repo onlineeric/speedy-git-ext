@@ -8,12 +8,14 @@ test-repo/**
 .claude/**
 .codex/**
 .specify/**
+resources/readme/**
 docs/**
 !docs/signing-verification.md
 !docs/telemetry.md
 scripts/**
 tools/**
 website/**
+.github/**
 specs/**
 AGENTS.md
 AGENTS.create.sh
