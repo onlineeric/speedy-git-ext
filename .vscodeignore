@@ -8,6 +8,7 @@ test-repo/**
 .claude/**
 .codex/**
 .specify/**
+resources/readme/**
 docs/**
 !docs/signing-verification.md
 !docs/telemetry.md
