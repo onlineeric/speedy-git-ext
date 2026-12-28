@@ -1,11 +1,14 @@
 {
   "name": "speedy-git-ext",
   "displayName": "Speedy Git",
-  "description": "A performance-first, lightweight Git graph visualization extension for VS Code",
-  "version": "6.0.0",
+  "description": "A Git graph, history editor and worktree manager for VS Code, Grok Build (Cursor) and other compatible editors.",
+  "version": "6.0.1",
   "publisher": "onlineeric",
   "license": "MIT",
   "homepage": "https://speedygit.com",
+  "bugs": {
+    "url": "https://github.com/onlineeric/speedy-git-ext/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/onlineeric/speedy-git-ext"

@@ -79,8 +79,9 @@
   .sl-markdown-content td:first-child { min-width: 7rem; }
 }
 
-/* Editor icons, from code.visualstudio.com/brand and cursor.com/brand, before the editor's name. VS Code's must keep
-   its colours; the Cursor cube takes the colour of the name. */
-.vscode-icon, .cursor-icon { display: inline-block; flex: none; width: 1em; height: 1em; margin-inline-end: 0.4em; vertical-align: -0.125em; }
+/* Editor icons, from code.visualstudio.com/brand, cursor.com/brand and antigravity.google/press, before the editor's
+   name. VS Code's and Antigravity's must keep their colours; the Cursor cube takes the colour of the name. */
+.vscode-icon, .cursor-icon, .antigravity-icon { display: inline-block; flex: none; width: 1em; height: 1em; margin-inline-end: 0.4em; vertical-align: -0.125em; }
 .vscode-icon { background: url('../assets/vscode.svg') center / contain no-repeat; }
 .cursor-icon { background: currentColor; mask: url('../assets/cursor.svg') center / contain no-repeat; }
+.antigravity-icon { background: url('../assets/antigravity.svg') center / 118% no-repeat; } /* The file has a wide margin. */

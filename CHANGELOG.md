@@ -4,6 +4,11 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [6.0.1] - 2026-12-28
+
+### Changed
+- **The README and the website now name more of the editors Speedy Git works in.** The install button for Cursor is now **Install for other editors**. It covers Grok Build (Cursor), Antigravity IDE, Kiro, code-server, Devin Desktop (Windsurf) and other compatible editors, through the [Open VSX Registry](https://open-vsx.org/extension/onlineeric/speedy-git-ext). The extension itself works as before.
+
 ## [6.0.0] - 2026-12-28
 
 ### Added
