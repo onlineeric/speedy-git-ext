@@ -1,5 +1,5 @@
 ---
-/** Starlight's footer (previous and next links), then the site's own, which the home page places itself. */
+/** Starlight's footer (previous and next links), then the site's own, except on the home page, which places the site's itself. */
 import Footer from '@astrojs/starlight/components/Footer.astro';
 import SiteFooter from './SiteFooter.astro';
 
@@ -7,5 +7,4 @@ const { id, locale } = Astro.locals.starlightRoute;
 const isHome = id === (locale ?? '');
 ---
 
-<Footer />
-{!isHome && <SiteFooter />}
+{!isHome && <><Footer /><SiteFooter /></>}

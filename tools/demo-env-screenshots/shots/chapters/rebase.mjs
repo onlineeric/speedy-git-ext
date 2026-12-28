@@ -7,7 +7,7 @@ export const editor = { width: 1240, height: 860 };
 
 /** Clean files, and no stash: a stash would keep the old commits in the graph after the rebase. */
 export function prepare(repo) {
-  repo.git('stash', 'push', '--include-untracked');
+  repo.stashUnfinishedWork();
   repo.git('stash', 'clear');
 }
 

@@ -11,17 +11,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: deploy-website-${{ github.ref }}
-
 jobs:
-  deploy:
+  version:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: website
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.version.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
 
@@ -30,7 +26,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          current=$(jq -r .version ../package.json)
+          current=$(jq -r .version package.json)
           previous=
           # Without a readable previous commit (manual run, new branch), deploy.
           if [ -n "$BEFORE" ] && git fetch --quiet --depth=1 origin "$BEFORE"; then
@@ -39,14 +35,27 @@ jobs:
           echo "Previous: ${previous:-none}, current: $current"
           if [ "$current" != "$previous" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
+  deploy:
+    needs: version
+    if: needs.version.outputs.changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only here: GitHub cancels a waiting job when a newer one joins its group, so a push that
+    # doesn't change the version must not join, or it could cancel a deployment and then skip its own.
+    concurrency:
+      group: deploy-website-${{ github.ref }}
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
-        if: steps.version.outputs.changed
         with:
           node-version: 22
           package-manager-cache: false
 
       - name: Build
-        if: steps.version.outputs.changed
         run: |
           corepack enable
           node scripts/set-version.mjs
@@ -54,12 +63,11 @@ jobs:
           pnpm build
 
       - name: Keep the dev site out of search engines
-        if: steps.version.outputs.changed && github.ref_name == 'dev'
+        if: github.ref_name == 'dev'
         run: |
           printf '/*\n  X-Robots-Tag: noindex\n' > dist/_headers
 
       - name: Deploy
-        if: steps.version.outputs.changed
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

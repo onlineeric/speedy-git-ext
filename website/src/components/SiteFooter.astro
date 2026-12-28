@@ -12,7 +12,7 @@ const home = homePath(Astro.locals.starlightRoute);
 
 <div class="site-footer">
   {translationNote && (
-    <p class="translation-note">
+    <p>
       {translationNote} <a href={`${links.repository}/issues/new`}>{t('site.translationReport')}</a>
     </p>
   )}

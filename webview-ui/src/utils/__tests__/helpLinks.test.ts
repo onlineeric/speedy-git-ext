@@ -21,9 +21,9 @@ describe('HELP_LINKS', () => {
 });
 
 describe('website links', () => {
-  it('point to the website and the first page of its manual', () => {
+  it('point to the website and the stable address of its manual', () => {
     expect(WEBSITE_LINK.url).toBe('https://speedygit.com');
-    expect(MANUAL_URL).toBe('https://speedygit.com/manual/getting-started/');
+    expect(MANUAL_URL).toBe('https://speedygit.com/manual/');
   });
 });
 

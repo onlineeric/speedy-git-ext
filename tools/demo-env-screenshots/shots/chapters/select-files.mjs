@@ -1,10 +1,10 @@
 /** Select files: the dialog with two chosen files, and with the stash action. */
-import { chooseCommand, dialog, openMenu } from '../lib/actions.mjs';
+import { chooseCommand, dialog, openMenu, uncommittedChangesRow } from '../lib/actions.mjs';
 
 export const editor = { width: 1240, height: 860 };
 
 export default async function selectFiles({ graph, camera }) {
-  await openMenu(graph, graph.getByText(/^Uncommitted Changes/).first());
+  await openMenu(graph, uncommittedChangesRow(graph));
   await chooseCommand(graph, 'Select files for...');
   const picker = dialog(graph);
   for (const file of ['email.js', 'roadmap.md']) {

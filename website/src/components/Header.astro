@@ -27,6 +27,14 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   </div>
 </div>
 
+<script>
+  // A link to a section of the same page loads nothing, so the open menu would keep covering that section.
+  const menu = document.getElementById('site-menu');
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.hidePopover();
+  });
+</script>
+
 <style>
   .header {
     display: flex;

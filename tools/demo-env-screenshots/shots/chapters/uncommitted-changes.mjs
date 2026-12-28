@@ -1,10 +1,10 @@
 /** Uncommitted changes: the panel with its file buttons, the row's menu, and the two discard dialogs. */
-import { chooseCommand, dialog, dismiss, openMenu } from '../lib/actions.mjs';
+import { chooseCommand, dialog, dismiss, openMenu, uncommittedChangesRow } from '../lib/actions.mjs';
 
 export const editor = { width: 1240, height: 820 };
 
 export default async function uncommittedChanges({ page, graph, camera }) {
-  const row = graph.getByText(/^Uncommitted Changes/).first();
+  const row = uncommittedChangesRow(graph);
   await row.click();
   await graph.getByRole('button', { name: /^Staged Changes/ }).waitFor();
   await graph.getByTitle('src/styles/base.css').hover();

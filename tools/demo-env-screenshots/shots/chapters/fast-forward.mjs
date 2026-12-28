@@ -9,7 +9,7 @@ const NEWEST = 'Set version to 1.1.1';
 export const editor = { width: 1240, height: 860 };
 
 export function prepare(repo) {
-  repo.git('stash', 'push', '--include-untracked', '--message', 'Unfinished work');
+  repo.stashUnfinishedWork();
   repo.commitToRemote(BRANCH, [
     { by: bob, hoursAgo: 60, message: 'Fix rounding of shipping costs' },
     { by: david, hoursAgo: 56, message: NEWEST },

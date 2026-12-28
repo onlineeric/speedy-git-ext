@@ -2,7 +2,7 @@
 import { carol, david } from '../../demo/people.mjs';
 import { badge, chooseCommand, dismiss, openMenu } from '../lib/actions.mjs';
 
-const NEWEST = 'Fix cart badge on small screens';
+export const NEWEST = 'Fix cart badge on small screens';
 
 export const editor = { width: 1240, height: 860 };
 

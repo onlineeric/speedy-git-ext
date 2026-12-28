@@ -1,12 +1,12 @@
 /** Stashes: creating one, its details, its menu, and dropping it. */
-import { badge, chooseCommand, dialog, openMenu } from '../lib/actions.mjs';
+import { badge, chooseCommand, dialog, openMenu, uncommittedChangesRow } from '../lib/actions.mjs';
 
 const MESSAGE = 'Start on the roadmap';
 
 export const editor = { width: 1240, height: 820 };
 
 export default async function stashes({ page, graph, camera }) {
-  await openMenu(graph, graph.getByText(/^Uncommitted Changes/).first());
+  await openMenu(graph, uncommittedChangesRow(graph));
   await chooseCommand(graph, 'Stash Everything…');
   await graph.getByPlaceholder('Stash message...').fill(MESSAGE);
   await camera.around('create', dialog(graph));

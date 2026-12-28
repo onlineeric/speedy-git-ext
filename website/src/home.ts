@@ -22,8 +22,8 @@ export const links = {
 
 export const heroImage = { light: graphLight, dark: graphDark };
 
-/** In page order. `chapter` is the feature's manual page; leave it out until that page exists. */
-export const features: { id: FeatureId; image: { light: ImageMetadata; dark: ImageMetadata }; chapter?: string }[] = [
+/** In page order. `chapter` is the feature's manual page. */
+export const features: { id: FeatureId; image: { light: ImageMetadata; dark: ImageMetadata }; chapter: string }[] = [
   { id: 'search', image: { light: searchLight, dark: searchDark }, chapter: 'search' },
   { id: 'compare', image: { light: compareLight, dark: compareDark }, chapter: 'compare' },
   { id: 'history', image: { light: historyLight, dark: historyDark }, chapter: 'interactive-rebase' },

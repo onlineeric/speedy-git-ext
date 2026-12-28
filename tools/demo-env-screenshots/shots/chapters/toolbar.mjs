@@ -1,12 +1,12 @@
 /** Every toolbar button, then what a narrow window does with them. */
-import { dismiss } from '../lib/actions.mjs';
+import { dismiss, toolbarButton } from '../lib/actions.mjs';
 
 const PADDING = 8;
 
 export const editor = { width: 1440, height: 760 };
 
 export default async function toolbar({ page, graph, camera }) {
-  const button = (label) => graph.getByRole('button', { name: label, exact: true }).first();
+  const button = (label) => toolbarButton(graph, label);
 
   await camera.graph('overview', { height: 330 });
   await camera.around('views', [graph.getByRole('button', { name: 'Select repository' }), button('Worktrees')], { padding: PADDING });

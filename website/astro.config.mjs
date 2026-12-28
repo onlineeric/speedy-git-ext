@@ -3,7 +3,14 @@ import { defineConfig } from 'astro/config';
 import { rename } from 'node:fs/promises';
 
 const SITE = 'https://speedygit.com';
-const TRANSLATIONS = ['zh-tw', 'zh-cn', 'ja', 'de'];
+const LOCALES = {
+  root: { label: 'English', lang: 'en' },
+  'zh-tw': { label: '繁體中文', lang: 'zh-TW' },
+  'zh-cn': { label: '简体中文', lang: 'zh-CN' },
+  ja: { label: '日本語', lang: 'ja' },
+  de: { label: 'Deutsch', lang: 'de' },
+};
+const TRANSLATIONS = Object.keys(LOCALES).filter((locale) => locale !== 'root');
 
 /** Cloudflare answers a missing address with the nearest `404.html`; Astro writes only the English one there. */
 const translatedNotFoundPages = {
@@ -30,13 +37,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
       ],
       defaultLocale: 'root',
-      locales: {
-        root: { label: 'English', lang: 'en' },
-        'zh-tw': { label: '繁體中文', lang: 'zh-TW' },
-        'zh-cn': { label: '简体中文', lang: 'zh-CN' },
-        ja: { label: '日本語', lang: 'ja' },
-        de: { label: 'Deutsch', lang: 'de' },
-      },
+      locales: LOCALES,
       // The manual's table of contents: add each new chapter to its group. The groups still without
       // a chapter are listed in specs/create-user-menu.md.
       sidebar: [

@@ -95,6 +95,11 @@ export class DemoRepo {
     this.#run(['stash', 'push', '--message', message], identity(by, hoursAgo));
   }
 
+  /** Leave clean files, for commands that need them. */
+  stashUnfinishedWork() {
+    this.git('stash', 'push', '--include-untracked', '--message', 'Unfinished work');
+  }
+
   switchTo(branch) {
     this.git('switch', '--quiet', branch);
   }

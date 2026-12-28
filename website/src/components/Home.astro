@@ -20,7 +20,7 @@ const text = texts[Astro.locals.starlightRoute.lang];
       <a href={links.repository}>{text.viewOnGitHub}</a>
     </div>
   </section>
-  <section class="row picture"><ThemeImage image={heroImage} alt={text.imageAlt} eager /></section>
+  <section class="row picture"><ThemeImage image={heroImage} alt={text.imageAlt} /></section>
   <section class="row facts" id="features">
     {text.highlights.map(({ title, text }) => <div><h2>{title}</h2><p>{text}</p></div>)}
   </section>
@@ -29,7 +29,7 @@ const text = texts[Astro.locals.starlightRoute.lang];
       <div class="words">
         <h2>{text.features[id].title}</h2>
         <p>{text.features[id].text}</p>
-        {chapter && <a href={`${home}manual/${chapter}/`}>{text.readChapter}</a>}
+        <a href={`${home}manual/${chapter}/`}>{text.readChapter}</a>
       </div>
       <ThemeImage image={image} alt={text.features[id].imageAlt} />
     </section>

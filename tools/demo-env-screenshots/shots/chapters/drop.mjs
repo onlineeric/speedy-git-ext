@@ -5,7 +5,7 @@ export const editor = { width: 1240, height: 860 };
 
 /** Dropping needs clean files. */
 export function prepare(repo) {
-  repo.git('stash', 'push', '--include-untracked', '--message', 'Unfinished work');
+  repo.stashUnfinishedWork();
 }
 
 export default async function drop({ graph, camera }) {

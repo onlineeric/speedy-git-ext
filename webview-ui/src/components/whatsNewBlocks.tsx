@@ -25,6 +25,11 @@ export const whatsNewBodyTextClassName = 'text-xs leading-relaxed text-[var(--vs
 /** Which link was opened: the website, the manual, or anything on GitHub. */
 type WhatsNewLinkAction = Extract<UiAction, 'whatsNewOpenContribution' | 'whatsNewOpenWebsite' | 'whatsNewOpenManual'>;
 
+function openWhatsNewLink(url: string, telemetryAction: WhatsNewLinkAction) {
+  trackUiInteraction('whatsNewDialog', telemetryAction);
+  rpcClient.openExternal(url);
+}
+
 /** A link out of the dialog; the webview cannot navigate itself. */
 export function ExternalLink({
   url,
@@ -39,10 +44,7 @@ export function ExternalLink({
     <button
       type="button"
       className="font-medium underline decoration-dotted underline-offset-2 text-[var(--vscode-textLink-foreground)] hover:text-[var(--vscode-textLink-activeForeground)]"
-      onClick={() => {
-        trackUiInteraction('whatsNewDialog', telemetryAction);
-        rpcClient.openExternal(url);
-      }}
+      onClick={() => openWhatsNewLink(url, telemetryAction)}
     >
       {children}
     </button>
@@ -177,10 +179,7 @@ export function LinkCard({ icon, title, address, url, telemetryAction, accent, c
       type="button"
       className="flex h-full w-full flex-col items-start rounded-lg border p-4 text-left transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--vscode-focusBorder)]"
       style={featureCardStyle(accent)}
-      onClick={() => {
-        trackUiInteraction('whatsNewDialog', telemetryAction);
-        rpcClient.openExternal(url);
-      }}
+      onClick={() => openWhatsNewLink(url, telemetryAction)}
     >
       <span className="flex items-center gap-2.5">
         <span

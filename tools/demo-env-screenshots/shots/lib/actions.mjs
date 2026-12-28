@@ -9,16 +9,38 @@ export function badge(graph, text) {
   return graph.locator('span', { hasText: new RegExp(`^${escapeRegExp(text)}(synced to .*)?$`) }).first();
 }
 
+export function uncommittedChangesRow(graph) {
+  return graph.getByText(/^Uncommitted Changes/).first();
+}
+
+export function toolbarButton(graph, label) {
+  return graph.getByRole('button', { name: label, exact: true }).first();
+}
+
 export async function openMenu(graph, target) {
   await target.click({ button: 'right' });
   await graph.getByRole('menu').first().waitFor();
 }
 
-/** Choose a command, going through submenus: `chooseCommand(graph, 'Copy', 'Copy Short Hash')`. */
-export async function chooseCommand(graph, ...labels) {
-  for (const label of labels) {
-    await graph.getByRole('menuitem', { name: label, exact: true }).last().click();
-  }
+export async function chooseCommand(graph, label) {
+  await graph.getByRole('menuitem', { name: label, exact: true }).last().click();
+}
+
+/** Choose what the open Compare panel compares. `role` is `base` or `target`. */
+export async function pickRef(graph, role, ref) {
+  await graph.getByTitle(new RegExp(`^${role}: `, 'i')).click();
+  await graph.getByPlaceholder(/^Type a ref/).fill(ref);
+  await graph.locator('.flex-1.truncate.font-mono').getByText(ref, { exact: true }).last().click();
+}
+
+/** Switch the editor's color theme, by its name in the theme list. */
+export async function setTheme(page, colorTheme) {
+  await page.keyboard.press('Control+K');
+  await page.keyboard.press('Control+T');
+  await page.locator('.quick-input-widget input').first().fill(colorTheme);
+  await page.waitForTimeout(500);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1500);
 }
 
 /** Show a column that is hidden by default, through the View dialog. */

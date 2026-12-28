@@ -2,6 +2,7 @@ import { mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SETTLE_MS = 350;
+const DEFAULT_PADDING = 16;
 
 /** Saves the pictures of one chapter to `website/src/assets/manual/<chapter>/<name>.png`. */
 export class Camera {
@@ -29,17 +30,17 @@ export class Camera {
   }
 
   /** The area around one or more elements. */
-  async around(name, locators, { padding = 16 } = {}) {
+  async around(name, locators, { padding = DEFAULT_PADDING } = {}) {
     const boxes = await Promise.all([locators].flat().map((locator) => locator.boundingBox()));
     await this.#save(name, intersect(pad(union(boxes), padding), await this.#graphBox()));
   }
 
   /** An open menu with the rows beside it, from the graph's left edge. */
-  async menu(name, { padding = 16 } = {}) {
+  async menu(name) {
     const menus = await this.#graph.getByRole('menu').all();
     const boxes = await Promise.all(menus.map((menu) => menu.boundingBox()));
     const graphBox = await this.#graphBox();
-    const area = pad(union(boxes), padding);
+    const area = pad(union(boxes), DEFAULT_PADDING);
     const top = area.y - 28;
     await this.#save(name, intersect({
       x: graphBox.x,

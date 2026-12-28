@@ -1,11 +1,10 @@
-import { commit, dismiss, openMenu } from '../lib/actions.mjs';
+import { commit, dismiss, openMenu, pickRef, setTheme, toolbarButton } from '../lib/actions.mjs';
 
 export const editor = { width: 1100, height: 720 };
 
 /** The screenshots in the repository's README. `tools/readme-images/README.md` says what to do with them. */
 export default async function readme({ page, graph, camera }) {
-  await useDarkTheme(page);
-  const toolbarButton = (label) => graph.getByRole('button', { name: label, exact: true }).first();
+  await setTheme(page, 'Dark Modern');
   const shoot = async (name) => {
     await page.mouse.move(0, 0);
     await camera.graph(name);
@@ -26,34 +25,25 @@ export default async function readme({ page, graph, camera }) {
   await camera.graph('menu');
   await dismiss(page, graph);
 
-  await logClickPoint(graph, 'search', toolbarButton('Search'));
-  await toolbarButton('Search').click();
+  await logClickPoint(graph, 'search', toolbarButton(graph, 'Search'));
+  await toolbarButton(graph, 'Search').click();
   await graph.getByPlaceholder(/^Search commits/).fill('login');
   await shoot('search');
-  await toolbarButton('Search').click();
+  await toolbarButton(graph, 'Search').click();
 
-  await logClickPoint(graph, 'compare', toolbarButton('Compare'));
-  await toolbarButton('Compare').click();
+  await logClickPoint(graph, 'compare', toolbarButton(graph, 'Compare'));
+  await toolbarButton(graph, 'Compare').click();
   await pickRef(graph, 'base', 'v1.1.0');
   await pickRef(graph, 'target', 'main');
   await graph.getByRole('button', { name: 'Compare', exact: true }).last().click();
   await page.waitForTimeout(900);
   await shoot('compare');
   await graph.getByRole('button', { name: 'Reset', exact: true }).click();
-  await toolbarButton('Compare').click();
+  await toolbarButton(graph, 'Compare').click();
 
-  await logClickPoint(graph, 'worktrees', toolbarButton('Worktrees'));
-  await toolbarButton('Worktrees').click();
+  await logClickPoint(graph, 'worktrees', toolbarButton(graph, 'Worktrees'));
+  await toolbarButton(graph, 'Worktrees').click();
   await shoot('worktrees');
-}
-
-export async function useDarkTheme(page) {
-  await page.keyboard.press('Control+K');
-  await page.keyboard.press('Control+T');
-  await page.locator('.quick-input-widget input').first().fill('Dark Modern');
-  await page.waitForTimeout(500);
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(1500);
 }
 
 /** Prints where the README's animated tour clicks, for `steps` in `tools/readme-images/build.mjs`. */
@@ -63,10 +53,4 @@ async function logClickPoint(graph, screenshot, locator) {
   const x = Math.round(box.x + box.width / 2 - frame.x);
   const y = Math.round(box.y + box.height / 2 - frame.y);
   console.log(`  ${screenshot}: click [${x}, ${y}], screenshot width ${Math.round(frame.width)}`);
-}
-
-async function pickRef(graph, role, ref) {
-  await graph.getByTitle(new RegExp(`^${role}: `, 'i')).click();
-  await graph.getByPlaceholder(/^Type a ref/).fill(ref);
-  await graph.locator('.flex-1.truncate.font-mono').getByText(ref, { exact: true }).last().click();
 }

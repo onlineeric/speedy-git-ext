@@ -1,6 +1,6 @@
 /** Resolve conflicts: a rebase that stopped, its files, and the menu of a merge that stopped. */
 import { alice, carol } from '../../demo/people.mjs';
-import { badge, chooseCommand, commit, dialog, dismiss, openMenu } from '../lib/actions.mjs';
+import { badge, chooseCommand, commit, dialog, dismiss, openMenu, uncommittedChangesRow } from '../lib/actions.mjs';
 
 const BRANCH = 'docs/setup-steps';
 const FILE = 'README.md';
@@ -10,7 +10,7 @@ export const editor = { width: 1240, height: 860 };
 
 /** Both branches change the same line of the README, and add a file that does not conflict. */
 export function prepare(repo) {
-  repo.git('stash', 'push', '--include-untracked', '--message', 'Unfinished work');
+  repo.stashUnfinishedWork();
   repo.createBranch(BRANCH);
   repo.write(FILE, readme('pnpm install'));
   repo.commit({ by: carol, hoursAgo: 2, message: 'Use pnpm in the setup steps', files: { 'docs/pnpm.md': '# pnpm\n' } });
@@ -24,7 +24,7 @@ export default async function resolveConflicts({ page, graph, camera }) {
   await chooseCommand(graph, 'Rebase Current Branch onto This');
   await dialog(graph).getByRole('button', { name: 'Rebase', exact: true }).click();
   await graph.getByText(/^Rebase paused due to conflict. Conflicting/).waitFor();
-  await graph.getByText(/^Uncommitted Changes/).first().click();
+  await uncommittedChangesRow(graph).click();
   await graph.getByText(/^Rebase Conflicts/).first().waitFor();
   await page.waitForTimeout(5000);
   await camera.graph('rebase');

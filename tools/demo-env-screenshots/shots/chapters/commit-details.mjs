@@ -1,5 +1,5 @@
 /** The details panel: a commit, a merge, uncommitted changes, and the diffs opened from it. */
-import { commit } from '../lib/actions.mjs';
+import { commit, uncommittedChangesRow } from '../lib/actions.mjs';
 
 const LATEST = 'Document newsletter settings';
 
@@ -33,7 +33,7 @@ export default async function commitDetails({ page, graph, camera }) {
   await graph.getByText('Verified').first().waitFor();
   await camera.around('merge', information, { padding: 0 });
 
-  await graph.getByText(/^Uncommitted Changes/).first().click();
+  await uncommittedChangesRow(graph).click();
   await graph.getByRole('button', { name: /^Staged Changes/ }).waitFor();
   await camera.around('uncommitted', files, { padding: 0 });
 

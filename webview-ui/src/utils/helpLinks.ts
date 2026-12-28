@@ -11,8 +11,11 @@ declare const __EXTENSION_VERSION__: string | undefined;
 
 export const WEBSITE_URL = 'https://speedygit.com';
 
-/** The manual's first page, opened by the toolbar's Manuals button and the 6.0.0 release notes. */
-export const MANUAL_URL = `${WEBSITE_URL}/manual/getting-started/`;
+/**
+ * The manual, opened by the toolbar's Manuals button and the 6.0.0 release notes. The website redirects
+ * this address to the first chapter, so installed versions keep working if that chapter changes.
+ */
+export const MANUAL_URL = `${WEBSITE_URL}/manual/`;
 
 const REPOSITORY_URL = 'https://github.com/onlineeric/speedy-git-ext';
 
