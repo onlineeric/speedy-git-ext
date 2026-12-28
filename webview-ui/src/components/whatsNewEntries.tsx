@@ -168,18 +168,22 @@ export const WHATS_NEW_ENTRIES: readonly WhatsNewEntry[] = [
 
         <WhatsNewSection title="Native Japanese or German speaker?">
           <p className={`${bodyTextClassName} mb-3`}>
-            Please check the user manual in your language. If you find a translation problem, report it on{' '}
-            <ExternalLink url={ISSUES_URL}>GitHub Issues</ExternalLink>. You are also welcome to fix it yourself, send a{' '}
-            <ExternalLink url={PULL_REQUESTS_URL}>pull request</ExternalLink> and become a contributor.
+            I would really appreciate it if any native Japanese or German speaker could help me verify the user manual. It
+            was translated by AI, and no native speaker has checked it yet. If you find a translation issue, you are welcome
+            to report it on <ExternalLink url={ISSUES_URL}>GitHub Issues</ExternalLink>, ideally with the fix you suggest.
+            You are also welcome to fix it yourself, send a{' '}
+            <ExternalLink url={PULL_REQUESTS_URL}>pull request</ExternalLink> and become a contributor. Thank you for any
+            help!
           </p>
           <FeatureGrid>
             <FeatureCard mark="あ" title="日本語" accent={SHOWCASE_RED_COLOR}>
-              日本語が母語の方へ：マニュアルの翻訳をぜひご確認ください。おかしな訳を見つけたら、GitHub の Issue でお知らせください。修正の
-              Pull Request も歓迎します。
+              日本語版マニュアルは AI による翻訳で、まだ母語話者の確認を受けていません。ご確認いただけると大変ありがたいです。誤訳を見つけた場合は、GitHub
+              の Issue でお知らせください。修正案も添えていただけると助かります。Pull Request も歓迎します。ご協力ありがとうございます！
             </FeatureCard>
             <FeatureCard mark="ß" title="Deutsch" accent={SHOWCASE_ORANGE_COLOR}>
-              Ist Deutsch Ihre Muttersprache? Dann prüfen Sie bitte das Handbuch. Übersetzungsfehler können Sie als Issue
-              auf GitHub melden oder selbst mit einem Pull Request beheben.
+              Das deutsche Handbuch wurde von einer KI übersetzt und noch nicht von Muttersprachlern geprüft. Über Ihre
+              Hilfe würde ich mich sehr freuen: Melden Sie Übersetzungsfehler gern als Issue auf GitHub, am besten mit
+              einem Korrekturvorschlag, oder senden Sie einen Pull Request. Vielen Dank!
             </FeatureCard>
           </FeatureGrid>
         </WhatsNewSection>
