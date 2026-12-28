@@ -39,11 +39,11 @@ description: 认识 commit 图形的行、线条、标记和列。
 
 连续加载数次都没有符合筛选的 commit 时，图形下方会显示跳过了多少个。点击 **Load more commits**（加载更多提交）可以往更早的历史查找。
 
-## 选取多个 commit
+## 选择多个 commit
 
-按住 `Ctrl`（Mac 为 `Cmd`）再单击，可逐一加入 commit；按住 `Shift` 再单击，可选取一段范围。接着在其中一个上右键单击，即可[比较](/zh-cn/manual/compare/)或 cherry-pick（拣选）它们。
+按住 `Ctrl`（Mac 为 `Cmd`）再单击，可逐一加入 commit；按住 `Shift` 再单击，可选择一段范围。接着在其中一个上右键单击，即可[比较](/zh-cn/manual/compare/)或 cherry-pick（拣选）它们。
 
-![选取三个 commit](../../../../assets/manual/graph/selection.png)
+![选择三个 commit](../../../../assets/manual/graph/selection.png)
 
 ## 选择列
 

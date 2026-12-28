@@ -10,7 +10,7 @@ push（推送）会将 branch（分支）的 commit（提交）发送到 remote�
 ## Push 一个 branch
 
 1. 在 local（本地）branch 的标记上右键单击，选择 **Push Branch**（推送分支）。无需先 checkout（检出）。
-2. 选择 **Remote**（远程）。如果有 `origin`，会自动选取。
+2. 选择 **Remote**（远程）。如果有 `origin`，会自动选择。
 3. 点击 **Execute**（执行）。
 
 ![branch 菜单中的 Push Branch](../../../../assets/manual/push/menu.png)

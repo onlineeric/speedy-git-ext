@@ -17,7 +17,7 @@ description: Speedy Git 右键菜单中的所有命令。
 | --- | --- |
 | [**Checkout this commit**](/zh-cn/manual/checkout/)（检出此提交） | 把文件切换到这个 commit，不使用任何 branch（分支） |
 | [**Amend Last Commit...**](/zh-cn/manual/amend/)（修改上次提交） | 修改最后一个 commit |
-| [**Cherry-Pick Commit**](/zh-cn/manual/cherry-pick/)（拣选提交）或 **Cherry-Pick Selected Commits**（拣选所选的提交） | 把这个 commit 复制到当前的 branch。选取多个 commit 时，会全部复制 |
+| [**Cherry-Pick Commit**](/zh-cn/manual/cherry-pick/)（拣选提交）或 **Cherry-Pick Selected Commits**（拣选所选的提交） | 把这个 commit 复制到当前的 branch。选择多个 commit 时，会全部复制 |
 | [**Merge into Current Branch**](/zh-cn/manual/merge/)（合并到当前分支） | 合并这个 commit 及它之前的所有内容 |
 | [**Create Fixup Commit...**](/zh-cn/manual/fixup/)（创建修正提交） | 创建一个之后会并入这个 commit 的 commit |
 | [**Rebase Current Branch onto This Commit**](/zh-cn/manual/rebase/)（将当前分支变基到此提交） | 移动你的 branch，让它从这里开始 |

@@ -26,7 +26,7 @@ stash（储藏）只有一个命令：**Copy Commit Hash**。
 
 - 单击 commit、父 commit 或子 commit 的 hash，即可复制完整的 hash。
 - 将鼠标停在文件上，点击 **Copy relative path**（复制相对路径），可复制文件在仓库（repository）中的位置。
-- 要复制消息的其他部分，请选取文字，再按 `Ctrl+C`（Mac 为 `Cmd+C`）。
+- 要复制消息的其他部分，请选择文字，再按 `Ctrl+C`（Mac 为 `Cmd+C`）。
 
 ## 对话框中的 Git 命令
 

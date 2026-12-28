@@ -22,12 +22,12 @@ cherry-pick（拣选）会从另一个 branch（分支）复制 commit（提交�
 
 ## 复制多个 commit
 
-1. 按住 `Ctrl`（Mac 为 `Cmd`）并逐个点击 commit，或按住 `Shift` 并点击，选取一段范围。
+1. 按住 `Ctrl`（Mac 为 `Cmd`）并逐个点击 commit，或按住 `Shift` 并点击，选择一段范围。
 2. 在其中一个上右键单击，选择 **Cherry-Pick Selected Commits**（拣选所选的提交）。
 
-![选取两个 commit，以及复制它们的命令](../../../../assets/manual/cherry-pick/several.png)
+![选择两个 commit，以及复制它们的命令](../../../../assets/manual/cherry-pick/several.png)
 
-会从最旧的 commit 开始复制。如果选取范围包含 merge（合并），命令会显示为灰色，请单独复制该 merge。
+会从最旧的 commit 开始复制。如果选择范围包含 merge（合并），命令会显示为灰色，请单独复制该 merge。
 
 ## 复制一个 merge
 

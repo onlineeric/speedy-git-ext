@@ -47,6 +47,6 @@ description: 查看任意两个 commit、branch、tag 或你自己的文件之�
 
 ![branch 右键菜单中的 Compare with Base](../../../../assets/manual/compare/menu.png)
 
-你也可以用 `Ctrl` 或 `Shift` 选取多个 commit，在其中一个上右键单击，选择 **Compare these commits**（比较这些提交），比较其中最旧和最新的 commit。
+你也可以用 `Ctrl` 或 `Shift` 选择多个 commit，在其中一个上右键单击，选择 **Compare these commits**（比较这些提交），比较其中最旧和最新的 commit。
 
 stash（储藏）不能比较。
