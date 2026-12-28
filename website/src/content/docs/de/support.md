@@ -1,5 +1,5 @@
 ---
-title: Hilfe
+title: Support
 description: Wo Sie Hilfe zu Speedy Git bekommen, und Antworten auf häufige Probleme.
 ---
 

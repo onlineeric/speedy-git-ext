@@ -158,7 +158,7 @@ Eric approved the style of `toolbar` and `commit-details` on 27 December 2026:
 | Japanese | Katakana（English） | コミット（commit）, ブランチ（branch）, タグ（tag）, スタッシュ（stash）, ワークツリー（worktree）, リポジトリ（repository）, サブモジュール（submodule）, リベース（rebase）, マージ（merge）, チェリーピック（cherry-pick）, リバート（revert）, フェッチ（fetch） |
 
 - Links inside a translated page need its prefix, such as `/ja/`, and the translated heading in an anchor.
-- German addresses the reader as "Sie".
+- German addresses the reader as "Sie". A badge is "das Badge", because "Markierung" is the translation of tag.
 - To add a language, add its row here, its locale in `astro.config.mjs`, and a `site.translationNote` in its `i18n` file
   if nobody on the project can check it.
 
