@@ -240,6 +240,7 @@ The configuration is `website/wrangler.jsonc`.
 - **Deployment:** `.github/workflows/deploy-website.yml` builds and deploys when `version` in the root `package.json` changes:
   `main` to `speedygit.com`, `dev` to `dev.speedygit.com` (kept out of search engines). Its "Run workflow" button deploys
   without a new version, for example for a text fix; GitHub shows the button once the file is on `main`.
+  On `main`, a new version also tags the pushed commit (`v6.2.1`); a manual run never tags, and an existing tag is never moved.
 - **Secrets:** the workflow needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repository's GitHub Actions
   secrets. Only Eric handles the token.
 - **Do not change DNS or Cloudflare settings** without Eric's approval in that chat.

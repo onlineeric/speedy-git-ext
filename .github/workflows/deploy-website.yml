@@ -1,5 +1,6 @@
 # Deploys website/ when the version in the root package.json changes:
 # main to speedygit.com, dev to dev.speedygit.com. "Run workflow" deploys either one without a new version.
+# On main, a new version also tags the pushed commit, e.g. v6.2.1.
 name: Deploy website
 
 on:
@@ -18,6 +19,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       changed: ${{ steps.version.outputs.changed }}
+      current: ${{ steps.version.outputs.current }}
     steps:
       - uses: actions/checkout@v7
 
@@ -33,7 +35,30 @@ jobs:
             previous=$(git show "$BEFORE:package.json" | jq -r .version)
           fi
           echo "Previous: ${previous:-none}, current: $current"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
           if [ "$current" != "$previous" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+  tag:
+    needs: version
+    # Not on a manual run: main may have moved past the commit that changed the version.
+    if: needs.version.outputs.changed && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Tag the commit with the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.version.outputs.current }}
+        run: |
+          # An existing tag is never moved.
+          if gh api --silent "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" 2>/dev/null; then
+            echo "::notice::Tag $TAG already exists, nothing to do"
+            exit 0
+          fi
+          gh api --silent "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+          echo "Created $TAG on $GITHUB_SHA"
 
   deploy:
     needs: version
