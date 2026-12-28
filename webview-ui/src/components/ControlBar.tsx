@@ -14,6 +14,7 @@ import { ToolbarIconButton, RemoteButtonToggleItem, TOGGLE_BUTTON_TONES } from '
 import { useMinimumDuration } from '../hooks/useMinimumDuration';
 import { isDisplayedRepoFetching, useOperationInProgress } from '../stores/graphSelectors';
 import { peerActivityNotice } from '../utils/peerActivityNotice';
+import { MANUAL_URL } from '../utils/helpLinks';
 import { WARNING_COLOR } from '../utils/themeColors';
 import {
   CloudIcon,
@@ -27,6 +28,7 @@ import {
   NewTabIcon,
   HelpIcon,
   GiftIcon,
+  BookIcon,
   ToolbarSeparatorIcon,
   WorktreeIcon,
 } from './icons';
@@ -336,6 +338,19 @@ export function ControlBar() {
             aria-label="What's new in Speedy Git"
             {...TOGGLE_BUTTON_TONES.inactive}
             title="What's new: release notes for every version"
+            extraMenuItems={<RemoteButtonToggleItem />}
+          />
+
+          <ToolbarIconButton
+            label="Manuals"
+            icon={<BookIcon className={iconClass} />}
+            onClick={() => {
+              trackUiInteraction('toolbar', 'manuals');
+              rpcClient.openExternal(MANUAL_URL);
+            }}
+            aria-label="Open the user manual"
+            {...TOGGLE_BUTTON_TONES.inactive}
+            title="User manual on speedygit.com"
             extraMenuItems={<RemoteButtonToggleItem />}
           />
 

@@ -4,6 +4,17 @@ All notable changes to the "speedy-git-ext" extension will be documented in this
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [6.0.0] - 2026-12-28
+
+### Added
+- **Speedy Git has a website: [speedygit.com](https://speedygit.com).** It shows what the extension does and holds the user manual, this changelog, support and privacy information.
+- **A complete user manual.** [The manual](https://speedygit.com/manual/getting-started/) explains every feature step by step, with screenshots and search. It is available in English, Traditional Chinese, Simplified Chinese, Japanese and German.
+- **Manuals button in the toolbar.** The new **Manuals** button, between **News** and **Help**, opens the user manual in your browser.
+- **Website link in Help.** The **Help** dialog now starts with a link to [speedygit.com](https://speedygit.com).
+
+### Changed
+- **A new README.** The extension's page now shows the main features in an animated tour and screenshots. The detailed feature guide moved to the user manual.
+
 ## [5.27.2] - 2026-12-28
 
 ### Fixed
@@ -382,7 +393,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - **"Drop Commit" no longer disappears while a filter is active.** Whether a commit could be dropped was judged against the commits currently *on screen*, so switching on an author or search filter broke the chain between the branch tip and the commit and quietly removed the item from every menu — including commits that were perfectly droppable. The decision is now made against the repository's history rather than the filtered view, so filtering changes what you see and never what you can do.
 - **"Drop Commit" is no longer offered where dropping would flatten a merge.** A commit merged in from a side branch was treated as droppable, but dropping it replays the history above it and silently discards any merge commit along the way — the user asked to remove one commit and got a linearised branch. Drop is now offered only where the branch's history is linear from its tip down to the commit.
-- **Branches whose names contain a slash are no longer mistaken for remote branches.** A local branch such as `eric/wip` or `jira/PROJ-123` was classified by guessing whether the part before the slash was a remote name, using a hardcoded list of prefixes (`feature`, `bugfix`, `test`, …). Any prefix outside that list turned a local branch into a phantom remote branch — and when it was the branch you had checked out, the extension no longer recognised it as current, so its badge menu offered Checkout, Merge into Current Branch, and Delete Branch for the branch you were already on. Branch names are now read from Git in fully-qualified form (`refs/heads/…` / `refs/remotes/…`), so local branches, remote branches, and remotes with any name are told apart exactly rather than by pattern. The same applies to commit decorations, so a remote that isn't called `origin`, `upstream`, or `fork` now shows its branches as remote branches instead of local ones, and to the "contained in" branch list in the commit tooltip, which could not tell a local `eric/wip` from `origin/eric/wip` and dropped any local branch whose name ended in `/HEAD`.
+- **Branches whose names contain a slash are no longer mistaken for remote branches.** A local branch such as `alex/wip` or `jira/PROJ-123` was classified by guessing whether the part before the slash was a remote name, using a hardcoded list of prefixes (`feature`, `bugfix`, `test`, …). Any prefix outside that list turned a local branch into a phantom remote branch — and when it was the branch you had checked out, the extension no longer recognised it as current, so its badge menu offered Checkout, Merge into Current Branch, and Delete Branch for the branch you were already on. Branch names are now read from Git in fully-qualified form (`refs/heads/…` / `refs/remotes/…`), so local branches, remote branches, and remotes with any name are told apart exactly rather than by pattern. The same applies to commit decorations, so a remote that isn't called `origin`, `upstream`, or `fork` now shows its branches as remote branches instead of local ones, and to the "contained in" branch list in the commit tooltip, which could not tell a local `alex/wip` from `origin/alex/wip` and dropped any local branch whose name ended in `/HEAD`.
 
 - **"Go to HEAD" is no longer cancelled by an unrelated background error.** Any failing request — a commit's details, a signature check — quietly ended a navigation that was still loading commits, so the button stopped spinning, the graph never moved, and the only message shown was about something else entirely. Failures are now matched to the navigation that caused them.
 

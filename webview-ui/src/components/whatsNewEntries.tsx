@@ -10,6 +10,7 @@ import { GitTimeoutIllustration } from './GitTimeoutIllustration';
 import { MultiTabIllustration } from './MultiTabIllustration';
 import { OpenChangesIllustration } from './OpenChangesIllustration';
 import { QuietMenusIllustration } from './QuietMenusIllustration';
+import { WebsiteIllustration } from './WebsiteIllustration';
 import autolinksRowScreenshot from '../../../resources/autolinks.png';
 import settingsAutolinksScreenshot from '../../../resources/settings-autolinks.png';
 import filtersShowBadgedScreenshot from '../../../resources/Filters_show-badged.png';
@@ -19,12 +20,14 @@ import revealCommitScreenshot from '../../../resources/reveal-commit.png';
 import showChangesCommitScreenshot from '../../../resources/show-changes-commit.png';
 import showChangesUncommittedScreenshot from '../../../resources/show-changes-uncommitted.png';
 import {
+  BookIcon,
   BranchIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CloudIcon,
   ColumnsIcon,
   FilterIcon,
+  GlobeIcon,
   GoToHeadIcon,
   NewTabIcon,
   GiftIcon,
@@ -39,6 +42,7 @@ import {
   ExternalLink,
   FeatureCard,
   FeatureGrid,
+  LinkCard,
   Screenshot,
   ScreenshotPinLegend,
   ScreenshotPinLegendItem,
@@ -50,6 +54,7 @@ import {
   whatsNewBodyTextClassName,
   type ScreenshotPinSpec,
 } from './whatsNewBlocks';
+import { ISSUES_URL, MANUAL_URL, PULL_REQUESTS_URL, WEBSITE_URL } from '../utils/helpLinks';
 import {
   ADDED_COLOR,
   DELETED_COLOR,
@@ -93,7 +98,7 @@ export interface WhatsNewEntry {
    */
   version: string;
   /** One line under the title saying what the release is about; the hero's big type. */
-  headline: string;
+  headline: ReactNode;
   /** Optional decorative visual shown beside the headline in the dialog's hero. */
   illustration?: ReactNode;
   content: ReactNode;
@@ -106,6 +111,85 @@ export interface WhatsNewEntry {
  * with nothing worth interrupting for needs no other opt-out.
  */
 export const WHATS_NEW_ENTRIES: readonly WhatsNewEntry[] = [
+  {
+    version: '6.0.0',
+    headline: (
+      <>
+        Speedy Git has a website:{' '}
+        <ExternalLink url={WEBSITE_URL} telemetryAction="whatsNewOpenWebsite">
+          <span className="font-bold">speedygit.com</span>
+        </ExternalLink>
+        , and a manual for every feature.
+      </>
+    ),
+    illustration: <WebsiteIllustration />,
+    content: (
+      <div className="space-y-6">
+        <WhatsNewSection title="Now online">
+          <FeatureGrid>
+            <LinkCard
+              icon={<GlobeIcon className="h-5 w-5" />}
+              title="Website"
+              address="speedygit.com"
+              url={WEBSITE_URL}
+              telemetryAction="whatsNewOpenWebsite"
+              accent={SHOWCASE_BLUE_COLOR}
+            >
+              See what Speedy Git can do, read the changelog, and find support.
+            </LinkCard>
+            <LinkCard
+              icon={<BookIcon className="h-5 w-5" />}
+              title="User manual"
+              address="speedygit.com/manual"
+              url={MANUAL_URL}
+              telemetryAction="whatsNewOpenManual"
+              accent={SHOWCASE_PURPLE_COLOR}
+            >
+              Every feature step by step, with screenshots and search. In English, 繁體中文, 简体中文, 日本語 and Deutsch.
+            </LinkCard>
+          </FeatureGrid>
+        </WhatsNewSection>
+
+        <WhatsNewSection title="Always one click away">
+          <div className="flex items-start gap-3">
+            <span className="shrink-0">
+              <ToolbarButtonSample
+                icon={<BookIcon className="h-6 w-6" />}
+                label="Manuals"
+                accent={SHOWCASE_PURPLE_COLOR}
+              />
+            </span>
+            <p className={bodyTextClassName}>
+              The new <UiLabel>Manuals</UiLabel> button, between <UiLabel>News</UiLabel> and <UiLabel>Help</UiLabel>,
+              opens the manual at any time. <UiLabel>Help</UiLabel> now starts with a link to the website.
+            </p>
+          </div>
+        </WhatsNewSection>
+
+        <WhatsNewSection title="Native Japanese or German speaker?">
+          <p className={`${bodyTextClassName} mb-3`}>
+            I would really appreciate it if any native Japanese or German speaker could help me verify the user manual. It
+            was translated by AI, and no native speaker has checked it yet. If you find a translation issue, you are welcome
+            to report it on <ExternalLink url={ISSUES_URL}>GitHub Issues</ExternalLink>, ideally with the fix you suggest.
+            You are also welcome to fix it yourself, send a{' '}
+            <ExternalLink url={PULL_REQUESTS_URL}>pull request</ExternalLink> and become a contributor. Thank you for any
+            help!
+          </p>
+          <FeatureGrid>
+            <FeatureCard mark="あ" title="日本語" accent={SHOWCASE_RED_COLOR}>
+              日本語版マニュアルは AI による翻訳で、まだ母語話者の確認を受けていません。ご確認いただけると大変ありがたいです。誤訳を見つけた場合は、GitHub
+              の Issue でお知らせください。修正案も添えていただけると助かります。Pull Request も歓迎します。ご協力ありがとうございます！
+            </FeatureCard>
+            <FeatureCard mark="ß" title="Deutsch" accent={SHOWCASE_ORANGE_COLOR}>
+              Das deutsche Handbuch wurde von einer KI übersetzt und noch nicht von Muttersprachlern geprüft. Über Ihre
+              Hilfe würde ich mich sehr freuen: Melden Sie Übersetzungsfehler gern als Issue auf GitHub, am besten mit
+              einem Korrekturvorschlag, oder senden Sie einen Pull Request. Vielen Dank!
+            </FeatureCard>
+          </FeatureGrid>
+        </WhatsNewSection>
+      </div>
+    ),
+  },
   {
     version: '5.26.0',
     headline: 'See when a commit was written and when it landed, and jump from a diff to the real file.',

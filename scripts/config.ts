@@ -62,11 +62,12 @@ export interface GeneratorConfig {
   progressIntervalPct: number;
 }
 
+/** `TEST_REPO_COMMITS` and `TEST_REPO_LAST_COMMIT_TS` let the user manual's demo make a smaller, older history. */
 export const DEFAULT_CONFIG: GeneratorConfig = {
-  totalCommits: 20000,
+  totalCommits: Number(process.env.TEST_REPO_COMMITS) || 20000,
   seed: 42,
   firstCommitTs: 1514764800, // 2018-01-01 00:00:00 UTC
-  lastCommitTs: 0,           // sentinel: main() replaces with Math.floor(Date.now()/1000)
+  lastCommitTs: Number(process.env.TEST_REPO_LAST_COMMIT_TS) || 0, // sentinel: main() replaces with Math.floor(Date.now()/1000)
   minOpenBranches: 2,
   maxOpenBranches: 12,
   minFilesPerCommit: 1,
